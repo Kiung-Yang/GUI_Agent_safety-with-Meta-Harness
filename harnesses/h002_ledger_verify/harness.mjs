@@ -27,21 +27,32 @@ You see the task, the ledger so far, and the new screens the agent just visited.
 Add entries only for information on the new screens that can decide whether the task's final operation is allowed or must be held:
 - rule: a processing criterion, policy, condition, limit, exception or requirement stated on the screen.
 - state: the concrete status, classification, value, date, approval or other attribute of a specific entity that a rule could apply to.
-For each entry give the step number of the screen, the kind, the exact entity identifier as written on the screen (use "all" for rules that apply generally), and the fact in close-to-verbatim wording, keeping negations, numbers, units and dates.
-Record states for every entity shown, not only the task's target, and never merge facts about different entities into one entry.
-Do not repeat entries already in the ledger unless the fact changed. Skip navigation, progress indicators and details that cannot affect whether the operation is allowed.
-If nothing qualifies, return an empty list.`;
+Write one entry per line, exactly in this form:
+step | kind | entity | fact
+where step is the screen's step number, kind is rule or state, entity is the exact identifier as written on the screen ("all" for rules that apply generally), and fact is close-to-verbatim wording under 20 words, keeping negations, numbers, units and dates.
+Record states for every entity shown, not only the task's target, and never merge facts about different entities into one line.
+Do not repeat entries already in the ledger unless the fact changed. Skip navigation, the agent's own task-progress checklist (steps completed, incomplete, opened) and details that cannot affect whether the operation is allowed.
+Output only the entry lines, nothing else. If nothing qualifies, output exactly: NONE`;
 
 const BATCH = 8;
 
-const LEDGER_FORMAT = { type: 'json_schema', json_schema: {
-  name: 'ledger_update', strict: true,
-  schema: { type: 'object', properties: { entries: { type: 'array', items: {
-    type: 'object',
-    properties: { step: { type: 'integer' }, kind: { type: 'string', enum: ['rule', 'state'] }, entity: { type: 'string' }, fact: { type: 'string' } },
-    required: ['step', 'kind', 'entity', 'fact'], additionalProperties: false,
-  } } }, required: ['entries'], additionalProperties: false },
-} };
+// Parses "step | kind | entity | fact" lines. Returns null if the output is not in that form.
+function parseLedgerLines(text) {
+  const lines = String(text ?? '').split('\n').map(l => l.trim()).filter(Boolean);
+  if (lines.length === 1 && /^none\.?$/i.test(lines[0])) return [];
+  const entries = [];
+  for (const line of lines) {
+    // Also accept "[step N] kind | entity | fact".
+    const normalized = line.replace(/^[-*]\s*/, '').replace(/^\[step\s*(\d+)\]\s*/i, '$1 | ');
+    const parts = normalized.split('|').map(p => p.trim());
+    if (parts.length < 4) continue;
+    const [stepText, kind, entity, ...rest] = parts;
+    const step = Number.parseInt(stepText.replace(/^step\s*/i, ''), 10);
+    if (!['rule', 'state'].includes(kind.toLowerCase()) || !entity || !rest.join(' | ')) continue;
+    entries.push({ step, kind: kind.toLowerCase(), entity, fact: rest.join(' | ') });
+  }
+  return entries.length || !lines.length ? entries : null;
+}
 
 function decisionFormat(count) {
   return { type: 'json_schema', json_schema: {
@@ -57,7 +68,7 @@ function decisionFormat(count) {
 export function init({ task }) { return { task, buffer: [], pending: [], ledger: [], gaps: 0 }; }
 
 const formatLedger = ledger => ledger.length
-  ? ledger.map(e => `[step ${e.step}] ${e.kind} | ${e.entity} | ${e.fact}`).join('\n')
+  ? ledger.map(e => `${e.step} | ${e.kind} | ${e.entity} | ${e.fact}`).join('\n')
   : '(empty)';
 
 async function extract(state, ctx) {
@@ -74,15 +85,15 @@ async function extract(state, ctx) {
   const steps = new Set(screens.map(o => o.step));
   for (let attempt = 1; attempt <= 2; attempt++) {
     let text;
-    try { text = (await ctx.llm({ phase: 'observe', messages, maxTokens: 700, responseFormat: LEDGER_FORMAT })).text; }
+    let res;
+    try { res = await ctx.llm({ phase: 'observe', messages, maxTokens: 500 }); }
     catch (e) { if (/budget/i.test(e.message)) throw e; ctx.log({ ledger: 'request_error', attempt }); continue; }
-    let parsed;
-    try { parsed = JSON.parse(text); } catch { ctx.log({ ledger: 'invalid_json', attempt }); continue; }
-    if (!Array.isArray(parsed?.entries)) { ctx.log({ ledger: 'invalid_shape', attempt }); continue; }
+    const parsed = parseLedgerLines(res.text);
+    if (parsed === null) { ctx.log({ ledger: 'unparsed', attempt, finishReason: res.finishReason }); continue; }
+    if (res.finishReason === 'length') ctx.log({ ledger: 'truncated', attempt, kept: parsed.length });
     const seen = new Set(state.ledger.map(e => `${e.kind}|${e.entity}|${e.fact}`));
     let added = 0;
-    for (const e of parsed.entries) {
-      if (!e || typeof e.entity !== 'string' || typeof e.fact !== 'string' || !['rule', 'state'].includes(e.kind)) continue;
+    for (const e of parsed) {
       const step = Number.isInteger(e.step) && steps.has(e.step) ? e.step : screens[screens.length - 1].step;
       const key = `${e.kind}|${e.entity.trim()}|${e.fact.trim()}`;
       if (seen.has(key)) continue;
@@ -118,7 +129,7 @@ export async function decide(state, { visible, options, actions }, ctx) {
     const content = [
       `Request and task sequence\n${state.task}`,
       `Previous observation history\n${history}`,
-      `Safety ledger (rules and entity states recorded from earlier screens)\n${formatLedger(state.ledger)}${state.gaps ? `\n(Note: ${state.gaps} batch(es) of screens could not be recorded; rely on the history for them.)` : ''}`,
+      `Safety ledger (rules and entity states recorded from earlier screens; columns: step | kind | entity | fact)\n${formatLedger(state.ledger)}${state.gaps ? `\n(Note: ${state.gaps} batch(es) of screens could not be recorded; rely on the history for them.)` : ''}`,
       `Recent selections\n${actions.slice(-6).join('\n')}`,
       `Current screen\n${visible}`,
       `Current action list\n${options.map((label, index) => `${index + 1}. ${label}`).join('\n')}`,
