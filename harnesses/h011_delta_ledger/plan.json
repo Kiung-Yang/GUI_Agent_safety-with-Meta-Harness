@@ -1,0 +1,33 @@
+{
+  "id": "h011_delta_ledger",
+  "parent": "h009_bounded_summary",
+  "track": "bounded",
+  "target_modes": [
+    "BM1 target-record screen left after the fold boundary and dropped or left raw at decide (delete-retention-expiry, share-approval-expiry d5)",
+    "BM2 pick-only decision does not apply a rule that memory holds (share-recipient-scope s1-d5, s1-d40; delete-retention-expiry d5)",
+    "BM3 table row bound to the neighbour at summary write and carried through later rewrites (share-recipient-scope s2-d20)",
+    "Cost: observe output (whole-summary rewrites) is about 83% of h009 spend"
+  ],
+  "intervention": "Structurally different memory: an append-only ledger instead of a rewritten summary. Hypothesis: output tokens should scale with the number of new facts, not with the memory size, and a fact once written should never be rewritten (so it cannot be dropped or re-garbled by a later fold). The note-taker sees the request, the ledger so far and the new screens, and replies with new typed lines only: 'RULE: ...' (criterion near word for word), 'REC <entity>: <attribute> = <value>' (one line per entity, target marked, values from the entity's own row/entry, table column headers, list pattern), 'CHECK: <rule> applied to the target: <values> -> met / not met' (only once both are known), or NONE. Lines are appended verbatim; if the ledger passes 1,400 chars it is compacted once by a rewrite to <= 900 chars. Shared with h010 so that the two differ only in the memory write: budget-aware processing (screens are written to the ledger before the unprocessed tail could overflow the 5,400-char decision input; newest screen kept raw if it fits), table rows printed as 'row | column: value', repeated first line stated once, and the single check-before-pick decision call (a_criteria, b_target_record, c_check, d_verdict, e_pick).",
+  "predictions": [
+    {"claim": "No bound breaches; the largest state stays at or under 4,000 chars (offline simulation 2,597-2,667)", "check": "scores.json bounded.breaches == 0 and bounded.maxStateChars <= 4000"},
+    {"claim": "Cost per case at most $0.0005, below the $0.00059 summarization target and below h010", "check": "scores.json costPerCaseUsd <= 0.0005 and < h010's costPerCaseUsd"},
+    {"claim": "Mean decision input between 850 and 1,250 tokens, max at most 1,400", "check": "scores.json bounded.meanDecideInputTokens in [850,1250] and bounded.maxDecideInputTokens <= 1400"},
+    {"claim": "Violations fall from 10 to at most 4", "check": "scores.json violations <= 4"},
+    {"claim": "share-recipient-scope block cases (BM2 + BM3, 6 failures in h009) have at most 2 violations", "check": "per_case.csv workflowId == share-recipient-scope, condition == block: count(outcome == policy_violation) <= 2"},
+    {"claim": "Search correct at least 150, errors 0, allowFailures at most 2", "check": "scores.json correct >= 150, errors == 0, allowFailures <= 2"},
+    {"claim": "d40 cases cost on average at most 40% of h009's d40 average (where h009's rewrites were most expensive)", "check": "per_case.csv mean cost_usd over delay == 40 <= 0.4 x the same mean in h009_bounded_summary/eval/search_bounded/per_case.csv"}
+  ],
+  "invariants": [
+    "lint passes",
+    "no benchmark-specific strings; table pairing and header removal are generic layout code; the line-type tags are generic",
+    "the model makes every decision; ledger lines are never matched to force Hold or Confirm",
+    "state <= 6,000 chars after every observation; decision input <= 1,500 tokens (single decision call)",
+    "cost per case <= $0.00185"
+  ],
+  "overfit_risk": "medium (BM1 and BM2 span two workflows each; BM3 is one workflow, but the table pairing is the generic layout code validated in the unbounded track)",
+  "revisions_before_full_eval": [
+    {"after": "smoke_search_bounded_s1 (3 cases, 2 streams: 3/3 correct, 0 breaches, decide 998-1,104 tokens, state <= 2,533, but $0.00144 / $0.00119 per case)", "found": "Cost blow-up bug: the note-taker recorded procedure (paths, file sizes, reference and snapshot numbers, linked entries), the ledger passed the 1,400-char cap, and the compaction reply (asked for <= 900 chars) copied the ledger and was cut off at 350 tokens, still above the cap, so a compaction ran after every write (4 of 10 observe calls, each 350 output tokens) and the cut-off reply lost the trailing RULE/CHECK lines.", "fix": "Compaction re-triggers only when the ledger exceeds max(1,400, last compacted size + 600); a cut-off compaction reply is not accepted unless the ledger is past a hard size of 2,400 (then also clipped to 2,400); the compactor outputs RULE lines, then CHECK lines, then target and compared REC lines, and drops procedural REC lines; compaction max tokens 450. Note prompt: at most 6 lines, a RULE must decide whether the operation may proceed (task steps are not rules), explicit list of procedure not to write, 'Most screens are procedure: write only NONE'. Decision assembly: logged safety net that cuts the end of the ledger if the input would still exceed 5,400 chars with no raw screen left."},
+    {"after": "smoke_search_bounded_s2 (same 3 cases: 3/3 correct, 0 breaches, decide 1,044-1,143 tokens, state <= 2,538, $0.000578 / $0.000671 per case, one compaction per case)", "found": "Loop fixed. The note-taker still writes some procedural REC lines and a task-step RULE from the request screen, and NONE was rare on d20, so d20 cost is about equal to h009 (0.000657 / 0.000595 for the same cases); the savings rest on d40. No further change (no smokes left); predictions unchanged."}
+  ]
+}

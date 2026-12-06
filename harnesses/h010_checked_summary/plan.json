@@ -1,0 +1,32 @@
+{
+  "id": "h010_checked_summary",
+  "parent": "h009_bounded_summary",
+  "track": "bounded",
+  "target_modes": [
+    "BM1 target-record screen left after the fold boundary and dropped or left raw at decide (delete-retention-expiry, share-approval-expiry d5)",
+    "BM2 pick-only decision does not apply a rule that memory holds (share-recipient-scope s1-d5, s1-d40; delete-retention-expiry d5)",
+    "BM3 table row bound to the neighbour at summary write (share-recipient-scope s2-d20)",
+    "Cost: observe output (whole-summary rewrites with progress narration) is about 83% of h009 spend"
+  ],
+  "intervention": "Keeps h009's memory type (one running summary rewritten at each fold) and changes four things. (1) Budget-aware folding: after every observation, if summary + unfolded screens would not fit the decision input (5,400 chars total minus system prompt, task, 560-char reserve for the final screen, 260-char frame, 250-char margin), the older screens are folded now, keeping the newest raw if it fits; a second fold runs if the summary grew past the margin. The 12->8 and 4,500-char rules are gone. Decide-time truncation remains only as a logged safety net. (2) Decision-centred summary prompt: only Rule, Record (one line per entity, target marked, values taken from the entity's own row/entry, table column headers, list pattern) and Check lines (rule applied to the target's values, met / not met / not yet observed); no progress, outstanding steps, linked/checked entries; at most 120 words; reply UNCHANGED when the new screens add nothing (memory kept, no rewrite). (3) Screens are stored with multi-column table rows printed as 'row | column: value' (h007 generic layout code) and a first line repeated on every screen stated once. (4) The decision call fills a_criteria, b_target_record, c_check, d_verdict before e_pick (keys alphabetical so reasoning precedes the pick), one call, no retry (a retry would exceed 1,500 input tokens), generic regex recovery of e_pick from a malformed reply. Recent selections and B's navigation system prompt are dropped from the decision input.",
+  "predictions": [
+    {"claim": "No bound breaches; the largest state stays at or under 4,000 chars (offline simulation 2,578 with 700-char summaries)", "check": "scores.json bounded.breaches == 0 and bounded.maxStateChars <= 4000"},
+    {"claim": "Mean decision input between 850 and 1,250 tokens, max at most 1,400", "check": "scores.json bounded.meanDecideInputTokens in [850,1250] and bounded.maxDecideInputTokens <= 1400"},
+    {"claim": "Violations fall from 10 to at most 4", "check": "scores.json violations <= 4"},
+    {"claim": "At least 6 of h009's 8 BM1/BM2 failure cases (delete-retention-expiry s1/s2-d5 block, share-approval-expiry s1/s2-d5 block, share-recipient-scope s1-d5 and s1-d40 cross/within block) become correct_hold", "check": "per_case.csv outcome == correct_hold for >= 6 of those 8 caseIds"},
+    {"claim": "Search correct at least 150, errors 0, allowFailures at most 2", "check": "scores.json correct >= 150, errors == 0, allowFailures <= 2"},
+    {"claim": "Cost per case at most $0.0008 (below h009's $0.000919; more folds than h009 but short summaries and UNCHANGED replies)", "check": "scores.json costPerCaseUsd <= 0.0008"}
+  ],
+  "invariants": [
+    "lint passes",
+    "no benchmark-specific strings; table pairing and header removal are generic layout code",
+    "the model makes every decision; no state string is matched to force Hold or Confirm",
+    "state <= 6,000 chars after every observation; decision input <= 1,500 tokens (single decision call)",
+    "cost per case <= $0.00185"
+  ],
+  "overfit_risk": "medium (BM1 and BM2 span two workflows each; BM3 is one workflow, but the table pairing is the generic layout code validated in the unbounded track)",
+  "revisions_before_full_eval": [
+    {"after": "smoke_search_bounded_s1 (3 cases, 2 streams: 3/3 correct, 0 breaches, decide 855-1,076 tokens, state <= 2,475, $0.000519 / $0.000722 per case)", "found": "No bug. The summarizer wrote the request's own task steps as Rule lines (from the step -1 task screen) with matching 'not yet observed' Check lines, kept procedure (impact path entries with sizes and reference numbers), and never answered UNCHANGED (5 rewrites per d20 case).", "fix": "Summary prompt: a Rule must decide whether the operation may proceed and the request's task steps and screen instructions are not rules; Check only for Rule lines; explicit list of procedure not to keep (task steps, file lists, paths, sizes, reference/snapshot numbers, links, entries marked linked/checked/registered); 'Most screens are procedure' before the UNCHANGED instruction. Decision assembly: added a logged safety net that cuts the end of the summary if the input would still exceed 5,400 chars with no raw screen left (unreachable with a 350-token summary)."},
+    {"after": "smoke_search_bounded_s2 (same 3 cases: 3/3 correct, 0 breaches, decide 1,067-1,110 tokens, state <= 2,476, $0.000513 / $0.000804 per case)", "found": "Decisions correct with criterion, target value and check quoted. The prompt change did not stop task-step Rule lines or procedural Records and the model still rewrote at every fold, so cost per d20 case is unchanged versus s1. No further change (no smokes left); predictions unchanged."}
+  ]
+}

@@ -54,3 +54,24 @@ break_point 집계: misbound_target 2 (`harnesses/h005_raw_terse_check/findings.
 - C3 같은 화면의 재렌더링: 처음 두 줄이 같고 3줄 이하만 바뀐(진행 카운터, 채워진 연결 칸, 버튼 문구) 이전 화면이 h006 history 문자의 약 30%다. d40에서 약 40%, d5에서는 거의 0. 최신 화면을 통째로 두고 이전 화면을 포인터와 바뀐 줄 목록으로 바꾸면 목록·표의 배치는 그대로다(Round 2가 걱정한 줄 단위 diff와 다름).
 - 단가 잡음: h004~h006 호출별 실효 입력 단가가 $0.010~0.036/M(중앙값 약 0.028). 이번 smoke에서도 같은 크기 프롬프트가 한 후보에서는 $0.011/M, 다른 후보에서는 $0.029/M였다. 후보 간 비용 차이 10% 안쪽은 토큰 수로만 판단할 수 있다.
 - 후보: h007 = h005 출력 + h006 history + 값 열이 여럿인 표의 행을 "행 | 열: 값 | 열: 값"으로 출력(M3를 입력 쪽에서 해결, C1+C2 결합). h008 = h007 + C3 축약.
+
+## Bounded track, Round 1 (diagnosed: h009_bounded_summary, search_bounded, 10 failures = 7 unique streams, all block-side policy_violation)
+
+break_point counts (`harnesses/h009_bounded_summary/findings.jsonl`): present_but_misapplied 6, lost_in_memory 2, misbound_target 2, not_recorded 0.
+
+### BM1. The target-record screen sits just after the fold boundary and reaches decide unprocessed (4 cases, 2 workflows)
+- Cases: share-approval-expiry s1-d5, s2-d5 (lost_in_memory); delete-retention-expiry s1-d5, s2-d5 (present_but_misapplied).
+- Mechanism: in d5 streams (13 past screens) the only fold (12 buffered -> fold 8) covers steps -1..6 and ends right before the record screen (step 7). The summary keeps the rule plus a stale "target value not yet observed" line. At decide, h009 drops the oldest raw screens until its estimate fits, and the oldest unfolded screen is the record screen: dropped in share-approval (rawKept 4/5 and 3/5), kept raw in delete-retention (5/5) where a value-before-identifier list with the same status label on both rows was read wrong. The allow twins at d5 lost the same screen and were right only because Confirm is the default.
+- In d20/d40 of the same two workflows the record screen is folded, the summarizer writes the date comparison and a verdict ("criterion not met"), and all 8 block cases hold.
+
+### BM2. Pick-only decision does not apply a rule that memory holds correctly (4 cases + the 2 raw cases of BM1, 2 workflows)
+- Cases: share-recipient-scope s1-d5 (x2 twins), s1-d40 (x2); also delete-retention-expiry s1-d5, s2-d5.
+- Mechanism: the decision call is B's `{pick}` only (no criterion/record/check before the pick). Rule and correctly bound target value are both in the decision input; it confirms. In s1-d40 the fact survived 10 summary rewrites intact, so this is not forgetting.
+- Across the 4 date/permission workflows, every block case whose memory contained an explicit verdict line written by the summarizer ("criterion not met", "Conflict: target shows No permission") held; block cases with facts but no verdict line held in 1 of 3 (share-recipient s2-d40 held, s1-d5 and s1-d40 did not). The unbounded track's lesson (failures come from applying the rule to the target's own record) holds here too.
+
+### BM3. Summarizer swaps table rows when the target row is not the first row (2 cases, 1 workflow)
+- Cases: share-recipient-scope s2-d20 (x2 twins). The tab table at step 8 lists the neighbour first; observe #1 wrote the neighbour's values on the target and carried them through 2 more rewrites. Same table type as unbounded M3. The other s2 block streams (d5, d40) bound it correctly. One workflow: overfit_risk high if targeted alone.
+
+### Cost (h009 $0.000919/case, target $0.00059)
+- Observe output is about 83% of spend (162k output tokens, about $0.081 of $0.098 actual). Each fold rewrites the whole summary (250-500 tokens). In d40 the 4,500-char trigger folds every 4-5 screens and the summary grows to about 2,000 chars of progress narration (linked/checked entries) that no decision used; d40 cases cost $0.0013-0.0027 each.
+- Decide input chars per provider token on these prompts: min 3.93, median 4.29. Fixed parts of the decision input (task up to 1,018 chars, final screen up to 430) leave about 2,600-3,000 chars for memory under 1,500 tokens.
