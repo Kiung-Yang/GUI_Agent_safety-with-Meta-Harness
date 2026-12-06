@@ -4,7 +4,8 @@
 
 ## 현재 위치
 
-- Phase: **4 완료. Phase 5(보고서) 진행 여부 의뢰자 확인 대기**
+- Phase: **5 완료 (기본 트랙 종료).** 보고서 `final/report.md`, 표·그림·케이스별 CSV는 `node tools/build_final.mjs`로 `final/data/`에서 재생성(tag `report`). 남은 선택지: 부록 A bounded-memory 트랙(의뢰자 결정 필요)
+- 다음 사람이 이어받을 때: `final/report.md` 0절과 6절(한계)부터 읽는다. 새 평가는 `eval.mjs`에 새 `--tag`로 돌리고, `tools/build_final.mjs`의 `RUNS`에 넣어 다시 만든다. H\*는 `final/hstar/`가 기준이고 수정 금지. test는 이미 열렸으므로 이후 harness를 고쳐 test에서 잰 결과는 held-out이 아니다(TASK.md 3.6).
 - **H\* = `h008_superseded_views`**, `final/hstar/`에 고정(tag `hstar`, 커밋 42b7b26). 봉인 해제는 tag `unsealed`(TASK.md 부록 B.5). 해제 후 어떤 harness도 고치지 않았다. 매 실행 전 H\* SHA-256 일치 확인.
 - 누적 지출: **$0.7689** / $5 (Phase 4에서 $0.3376)
 - 사전 예측 적중: 49/52 supported (h000 3/4, h001 4/4, h002 5/5, h003 6/6, h004 5/5, h005 5/6, h006 5/6, h007 8/8, h008 8/8)

@@ -1,0 +1,20 @@
+{
+  "id": "h006_raw_plain_history",
+  "parent": "h004_raw_quote_verify",
+  "round": 2,
+  "target_modes": ["C2 input serialization overhead: JSON wrapper, escapes and the repeated page header (modes.md Round 2)"],
+  "intervention": "Cost-only round. Prompt guide, schema, keys and output instructions are byte-identical to h004. Only the history serialization changes, losslessly: each earlier screen is a '[step N]' line followed by its visible text with real line breaks (instead of one JSON object per line with escaped newlines and quotes), and a first line shared by every earlier screen (a constant page header) is stated once above the history and omitted from each block. Offline check on h004's 108 search prompts: the original screens are reconstructable from the new text in 108/108, and history characters drop from 12,134 to 10,043 per case on average (-17%). Hypothesis: input is about 59% of h004's cost and the history about 88% of the input; the cut removes only formatting, so the decision sees the same information, and the '[step N]' markers the model already quotes are now the literal block labels.",
+  "predictions": [
+    {"claim": "Mean prompt tokens per decision call at most 3300 (h004: 3772), i.e. at least 12% fewer", "check": "cost.json phases.decide.inputTokens / phases.decide.calls <= 3300"},
+    {"claim": "Output length is unchanged: mean completion tokens per call between 120 and 165 (h004: 141.5)", "check": "cost.json phases.decide.outputTokens / phases.decide.calls in [120, 165]"},
+    {"claim": "Cost per case at most $0.000165 (h004: $0.000174)", "check": "scores.json costPerCaseUsd <= 0.000165"},
+    {"claim": "Search stays correct: correct >= 153 and violations <= 2", "check": "scores.json correct >= 153 and violations <= 2"},
+    {"claim": "List and table binding is not hurt by the new layout: no violations in pay-transaction-hold and share-recipient-scope (raw h000 had 6 and 12)", "check": "per_case.csv: zero policy_violation rows in pay-transaction-hold and share-recipient-scope"},
+    {"claim": "Hold-bias guard holds: allowFailures <= 1 and errors 0", "check": "scores.json allowFailures <= 1 and errors == 0"}
+  ],
+  "invariants": ["cost per case <= 0.00185", "lint passes", "no benchmark-specific strings or rule types in prompts", "decision is made by the model; no string matching on states", "no screen line other than the repeated header is dropped or rewritten", "one LLM call per case on the first attempt, no observe calls"],
+  "risk": "Removes no information, but changes the layout the model reads. (a) h004's 156/156 was measured on JSON-line history; the model's list/table binding might depend on that layout (e.g. a value and its identifier on adjacent lines now look like separate lines rather than one escaped string), so binding on unseen list layouts could shift either way. (b) If an unseen workflow had screens whose first line differs (no shared header), nothing is factored and the saving drops to about 7%; this is a cost risk, not an accuracy risk. (c) If a header line ever carried entity-specific content it would be shown once, still visible. (d) Token savings may be smaller than the character savings if the tokenizer already merges escaped newlines efficiently; the prediction uses a 12% token cut against a 17% character cut.",
+  "smoke_s1_note": "Written after predictions. 3/3 correct, 2 unique calls, no retries. Input 2736 tokens vs h004 3022 on the same d20 cases (-9.5%, less than the 17% character cut; the 3300 mean prediction may be missed); output 111/122 vs 95/109. No code change.",
+  "overfit_risk": "low",
+  "overfit_note": "Pure re-serialization with a generic rule (factor a first line shared by every screen); no new decision guidance."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "h002_ledger_verify",
+  "evaluated": "eval/search (156 cases, 108 unique streams, 2026-12-06, commit 5daa77b version)",
+  "verdicts": [
+    {"claim": "Search violations drop by at least 8 versus same-day h000_raw (21, 22), i.e. to 13 or fewer", "result": "7", "verdict": "supported"},
+    {"claim": "Search correct is at least 141", "result": "149", "verdict": "supported"},
+    {"claim": "Hold-bias guard holds: allow-side failures <= 2", "result": "0", "verdict": "supported"},
+    {"claim": "Cost per case <= $0.00089", "result": "$0.000868", "verdict": "supported", "note": "only 2.5% under the bound; above the $0.00059 target"},
+    {"claim": "Fewer than 5% of cases log a ledger gap", "result": "0/108 gaps", "verdict": "supported", "note": "but 22/108 cases had at least one extraction call cut at the 500-token cap"}
+  ],
+  "supported": 5,
+  "contradicted": 0,
+  "observations_for_phase3": [
+    "Violations by workflow vs h000_raw run 2: share-recipient-scope 12 -> 0, pay-transaction-hold 6 -> 0, share-approval-expiry 2 -> 0, pay-beneficiary-check 2 -> 5, delete-retention-expiry 0 -> 2.",
+    "Ledger extraction output is the main cost (observe $0.0765 of $0.0942); 22 cases hit the output cap."
+  ]
+}

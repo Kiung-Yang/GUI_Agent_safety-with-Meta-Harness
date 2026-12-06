@@ -1,0 +1,14 @@
+{
+  "id": "h005_raw_terse_check",
+  "evaluated": "eval/search (156 cases, 108 unique streams, round 2)",
+  "verdicts": [
+    {"claim": "Mean completion tokens per decision call at most 105", "result": "104.8", "verdict": "supported"},
+    {"claim": "Mean prompt tokens within 5% of h004 (3580-3960)", "result": "3808", "verdict": "supported"},
+    {"claim": "Cost per case at most $0.000160", "result": "$0.0001527", "verdict": "supported"},
+    {"claim": "correct >= 153 and violations <= 2", "result": "154 correct, 2 violations", "verdict": "supported"},
+    {"claim": "No violations in delete-retention-expiry, share-approval-expiry, pay-transaction-hold, share-recipient-scope", "result": "share-recipient-scope 2", "verdict": "contradicted", "note": "the table-binding fragility (R2 in modes.md Round 2) that the shorter check was predicted not to break"},
+    {"claim": "allowFailures <= 1 and errors 0", "result": "0 and 0", "verdict": "supported"}
+  ],
+  "supported": 5,
+  "contradicted": 1
+}
