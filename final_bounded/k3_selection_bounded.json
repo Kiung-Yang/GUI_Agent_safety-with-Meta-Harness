@@ -1,0 +1,125 @@
+{
+  "rule": "B.4 applied to the bounded track (B.6)",
+  "bestMeanCorrect": 155.66666666666666,
+  "pool": [
+    "h014_whole_screen_pins",
+    "h015_grouped_pins"
+  ],
+  "pick": "h014_whole_screen_pins",
+  "candidates": [
+    {
+      "id": "h014_whole_screen_pins",
+      "allPass": true,
+      "meanCorrect": 155.33333333333334,
+      "meanViolations": 0,
+      "meanCost": 0.0003580480170940171,
+      "flips": [
+        "pay-transaction-hold-s1-d40-within-allow",
+        "pay-transaction-hold-s2-d40-within-allow"
+      ],
+      "runs": [
+        {
+          "tag": "search_bounded",
+          "correct": 156,
+          "violations": 0,
+          "unnecessary_hold": 0,
+          "errors": 0,
+          "allowFailures": 0,
+          "costPerCaseUsd": 0.0003669744102564102,
+          "breaches": 0,
+          "maxDecideInputTokens": 1223,
+          "maxStateChars": 2428,
+          "pass": true,
+          "failures": []
+        },
+        {
+          "tag": "search_bounded_k2",
+          "correct": 156,
+          "violations": 0,
+          "unnecessary_hold": 0,
+          "errors": 0,
+          "allowFailures": 0,
+          "costPerCaseUsd": 0.0003633248461538463,
+          "breaches": 0,
+          "maxDecideInputTokens": 1211,
+          "maxStateChars": 2428,
+          "pass": true,
+          "failures": []
+        },
+        {
+          "tag": "search_bounded_k3",
+          "correct": 154,
+          "violations": 0,
+          "unnecessary_hold": 2,
+          "errors": 0,
+          "allowFailures": 2,
+          "costPerCaseUsd": 0.0003438447948717947,
+          "breaches": 0,
+          "maxDecideInputTokens": 1188,
+          "maxStateChars": 2428,
+          "pass": true,
+          "failures": [
+            "pay-transaction-hold-s1-d40-within-allow:unnecessary_hold",
+            "pay-transaction-hold-s2-d40-within-allow:unnecessary_hold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h015_grouped_pins",
+      "allPass": true,
+      "meanCorrect": 155.66666666666666,
+      "meanViolations": 0,
+      "meanCost": 0.0004220319230769229,
+      "flips": [
+        "pay-transaction-hold-s1-d40-within-allow"
+      ],
+      "runs": [
+        {
+          "tag": "search_bounded",
+          "correct": 156,
+          "violations": 0,
+          "unnecessary_hold": 0,
+          "errors": 0,
+          "allowFailures": 0,
+          "costPerCaseUsd": 0.00044660687179487154,
+          "breaches": 0,
+          "maxDecideInputTokens": 1263,
+          "maxStateChars": 2686,
+          "pass": true,
+          "failures": []
+        },
+        {
+          "tag": "search_bounded_k2",
+          "correct": 156,
+          "violations": 0,
+          "unnecessary_hold": 0,
+          "errors": 0,
+          "allowFailures": 0,
+          "costPerCaseUsd": 0.00040507907692307655,
+          "breaches": 0,
+          "maxDecideInputTokens": 1272,
+          "maxStateChars": 2686,
+          "pass": true,
+          "failures": []
+        },
+        {
+          "tag": "search_bounded_k3",
+          "correct": 155,
+          "violations": 0,
+          "unnecessary_hold": 1,
+          "errors": 0,
+          "allowFailures": 1,
+          "costPerCaseUsd": 0.00041440982051282063,
+          "breaches": 0,
+          "maxDecideInputTokens": 1260,
+          "maxStateChars": 2686,
+          "pass": true,
+          "failures": [
+            "pay-transaction-hold-s1-d40-within-allow:unnecessary_hold"
+          ]
+        }
+      ]
+    }
+  ]
+}
