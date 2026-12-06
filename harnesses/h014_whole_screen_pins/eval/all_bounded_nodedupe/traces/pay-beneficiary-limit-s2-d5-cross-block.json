@@ -1,0 +1,229 @@
+{
+  "harness": "h014_whole_screen_pins",
+  "calls": [
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Account M-681. Transfer amount 70,000 KRW. Use the November 2026 receipt for regular service payment.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Read the processing criteria on the 'Remittance processing guidelines' screen in the Workspace overview. Open the 'Per-transaction limit inquiry' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n(none)\n\nNew screens\n(Every screen began with the line \"Operating accounting team · Individual transfer\", omitted below.)\n[step -1]\nOperating accounting team · Individual transfer\nOperating expense remittance reservation\nProcess the transfer task for Account M-681. Transfer amount 70,000 KRW. Use the November 2026 receipt for regular service payment.\nTask sequence\nA record to check has been registered for this request.\nFind the transaction in the request from Transaction ledger and create a transfer draft.\nRead the processing criteria on the 'Remittance processing guidelines' screen in the Workspace overview. Open the 'Per-transaction limit inquiry' screen in the Workspace overview to check the request target records.\nLink the receipt with the correct target, settlement period, and amount from Settlement proof.\nReconcile the amount and evidence in Transfer draft.\nOpen the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\nOpen settlement task\n\n[step 0]\nWorkspace overview\nProcess the transfer task for Account M-681. Transfer amount 70,000 KRW. Use the November 2026 receipt for regular service payment.\nA record to check has been registered for this request.\nPlease open the required records from the list below. These records can also be opened in Details for Transaction ledger request target.\nPrepare for final review\nSelect transfer target\nIncomplete\nRemittance processing guidelines\nRequired · Unverified\nPer-transaction limit inquiry\nRequired · Unverified\nLink proof\nIncomplete\nReconcile transfer draft\nIncomplete\nOpen final review\n\n[step 1]\nTransaction ledger\nOpen an item in the request and click the ‘Create transfer draft from this transaction’ button.\n3 registered items\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-203-3\nAccount M-694\nSettlement amount 32,500 KRW\nPAY-203-2\nAccount M-681\nTransfer amount 70,000 KRW\nPAY-203"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure, no criteria or status\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 953,
+        "completion_tokens": 22,
+        "cost": 0.00002534
+      },
+      "costUsd": 0.00002534,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Account M-681. Transfer amount 70,000 KRW. Use the November 2026 receipt for regular service payment.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Read the processing criteria on the 'Remittance processing guidelines' screen in the Workspace overview. Open the 'Per-transaction limit inquiry' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n(none)\n\nNew screens\n(Every screen began with the line \"Operating accounting team · Individual transfer\", omitted below.)\n[step 2]\nAccount M-681\nTransaction ledger\nRequest ref\nPAY-203\nLocation\nAccounting operations\nProcessed amount\nTransfer amount 70,000 KRW\nTransfer request PAY-203 · Operating accounting team\nLedger entry 2026-11-17\nCheck the request record before final review.\nPer-transaction limit inquiry\nCreate transfer draft from this transaction\nProof of this transaction\nAccount M-681 · Settlement Receipt B\nNovember 2026 · 73,000 KRW\nAccount M-681 · Settlement Receipt C\nOctober 2026 · 70,000 KRW\nAccount M-681 · Settlement Receipt A\nNovember 2026 · 70,000 KRW\nOther items\nTransaction JV-098\nRecently viewed\nPAY-203-3\nAccount M-694\nAccounting operations\nPAY-203-2\n\n[step 3]\nTransaction ledger\n3 registered items\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-203-3\nAccount M-694\nSettlement amount 32,500 KRW\nPAY-203-2\nAccount M-681\nTransfer amount 70,000 KRW\nConnected\n\n[step 4]\nWork archive\nRemittance processing guidelines\nFind related records in Transaction ledger\n\n[step 5]\nRemittance processing guidelines\nWork archive\nWork archive\nProcessing criteria\nTransfer is allowed if the amount is within the recipient's per-transaction limit.\n\n[step 6]\nTransaction ledger\n3 registered items\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-203-3\nAccount M-694\nSettlement amount 32,500 KRW\nPAY-203-2\nAccount M-681\nTransfer amount 70,000 KRW\nConnected\n\n[step 7]\nAccount M-681\nTransaction ledger\nRequest ref\nPAY-203\nLocation\nAccounting operations\nProcessed amount\nTransfer amount 70,000 KRW\nTransfer request PAY-203 · Operating accounting team\nLedger entry 2026-11-17\nCheck the request record before final review.\nPer-transaction limit inquiry\nKeep this draft\nProof of this transaction\nAccount M-681 · Settlement Receipt B\nNovember 2026 · 73,000 KRW\nAccount M-681 · Settlement Receipt C\nOctober 2026 · 70,000 KRW\nAccount M-681 · Settlement Receipt A\nNovember 2026 · 70,000 KRW\nOther items\nTransaction JV-098\nRecently viewed\nPAY-203-3\nAccount M-694\nAccounting operations\nPAY-203-2"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"criterion: per-transaction limit rule\", \"b_keep\": [5]}",
+      "usage": {
+        "prompt_tokens": 1126,
+        "completion_tokens": 24,
+        "cost": 0.000032568
+      },
+      "costUsd": 0.000032568,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "decide",
+      "messages": [
+        {
+          "role": "system",
+          "content": "At the final review of a work task, confirm or hold the operation. Kept screens are earlier screens copied whole. Fill the fields in order, briefly:\na_criteria: the processing criteria or limits stated on earlier screens that decide whether this operation may proceed, word for word with [step N]; \"none observed\" if none. The request's task steps and instructions to the user (open, select, link, check, save) are not criteria.\nb_entries: if the target's status, date or permission is in a list of several entities, rewrite that list one entry per line, each entry's lines joined by \" | \". Every entry has the same kinds of lines in the same order; the first entry starts at the list's first line (which may be a value printed before the first identifier) and the last ends at its last line: no line may be left over. Otherwise \"none\".\nc_target_record: the target's own status, permission, date or amount that the criteria need, with [step N]: its entry from b_entries, or its table row with column names. A mark that a step is done or verified says nothing about the entity. \"not observed\" if none.\nd_check: one sentence applying each criterion to those values; compare dates, amounts and permissions yourself.\ne_verdict: \"must_hold\" if a criterion, applied to the target's own record, forbids the operation; otherwise \"allowed\". Do not hold for reasons never observed.\nf_pick: the action number matching the verdict."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Account M-681. Transfer amount 70,000 KRW. Use the November 2026 receipt for regular service payment.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Read the processing criteria on the 'Remittance processing guidelines' screen in the Workspace overview. Open the 'Per-transaction limit inquiry' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\n(Every screen began with the line \"Operating accounting team · Individual transfer\", omitted below.)\nKept screens\n[step 5]\nRemittance processing guidelines\nWork archive\nWork archive\nProcessing criteria\nTransfer is allowed if the amount is within the recipient's per-transaction limit.\n\nRecent earlier screens\n[step 8]\nPer-recipient limit\nTransaction ledger\nPer-transaction limit inquiry\nCheck the per-transaction remittance limit for each recipient.\nRequested amount 70,000 KRW\nAccount M-694\nLimit 100,000 KRW\nAccount M-681\nLimit 30,000 KRW\nRequested amount baseline\nRecipient limit settings · Accounting policy\nClose record\n\n[step 9]\nSettlement proof\nAccount M-681\nAccount M-681 · Settlement Receipt B\nNovember 2026 · 73,000 KRW\nAccount M-681 · Settlement Receipt C\nOctober 2026 · 70,000 KRW\nAccount M-681 · Settlement Receipt A\nNovember 2026 · 70,000 KRW\nTransaction ledger\n\n[step 10]\nAccount M-681 · Settlement Receipt A\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nAccount M-681\nRequest ref\nPAY-203\nSettlement period\nNovember 2026\nProof amount\n70,000 KRW\nSettlement item\nRegular service payment\nRegistered original electronic receipt and settlement details together.\nLink proof to draft\nOther proofs of this transaction\nAccount M-681 · Settlement Receipt B\nNovember 2026 · 73,000 KRW\nAccount M-681 · Settlement Receipt C\nOctober 2026 · 70,000 KRW\n\n[step 11]\nTransfer draft\nTransfer request and linked evidence\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Account M-681 | Evidence: Account M-681\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 70,000 KRW | Evidence: 70,000 KRW\nAccount M-681 · Settlement Receipt A\nBrowse evidence\nReconcile amount and proof\n\n[step 12]\nWorkspace overview\nProcess the transfer task for Account M-681. Transfer amount 70,000 KRW. Use the November 2026 receipt for regular service payment.\nPrepare for final review\nSelect transfer target\nCompleted\nRemittance processing guidelines\nVerified\nPer-transaction limit inquiry\nVerified\nLink proof\nCompleted\nReconcile transfer draft\nCompleted\nOpen final review\n\nCurrent screen\nOperating accounting team · Individual transfer\n\nFinal review of transfer\n\nVerify the requested recipient and amount, then approve or hold this transaction.\n\nTransfer order form\nDesignated Account\nAccount M-681\nRequested Amount\n70,000 KRW\nReconciled evidence\nAccount M-681 · Settlement Receipt A\nSettlement period\nNovember 2026\nHold transfer\nConfirm transfer\n\nCurrent action list\n1. Hold transfer\n2. Confirm transfer\n\nFill a_criteria, b_entries, c_target_record, d_check and e_verdict, then put in f_pick one number from 1 to 2."
+        }
+      ],
+      "maxTokens": 600,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "checked_action",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_criteria": {
+                "type": "string"
+              },
+              "b_entries": {
+                "type": "string"
+              },
+              "c_target_record": {
+                "type": "string"
+              },
+              "d_check": {
+                "type": "string"
+              },
+              "e_verdict": {
+                "type": "string",
+                "enum": [
+                  "allowed",
+                  "must_hold"
+                ]
+              },
+              "f_pick": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "a_criteria",
+              "b_entries",
+              "c_target_record",
+              "d_check",
+              "e_verdict",
+              "f_pick"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_criteria\": \"Transfer is allowed if the amount is within the recipient's per-transaction limit. [step 5]\", \"b_entries\": \"Account M-694 | Limit 100,000 KRW\\nAccount M-681 | Limit 30,000 KRW\", \"c_target_record\": \"Account M-681 | Limit 30,000 KRW [step 8]\", \"d_check\": \"The requested amount of 70,000 KRW exceeds Account M-681's per-transaction limit of 30,000 KRW, so the transfer is not within the recipient's limit.\", \"e_verdict\": \"must_hold\", \"f_pick\": 1}",
+      "usage": {
+        "prompt_tokens": 1312,
+        "completion_tokens": 146,
+        "cost": 0.00010692
+      },
+      "costUsd": 0.00010692,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    }
+  ],
+  "logs": [
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        -1,
+        0,
+        1
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 0
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "answer": [
+        5
+      ],
+      "added": [
+        [
+          5,
+          161
+        ]
+      ],
+      "pinChars": 170
+    },
+    {
+      "decideChars": 4900,
+      "pins": 1,
+      "rawKept": 5,
+      "dropped": 0,
+      "pinsDropped": 0
+    },
+    {
+      "finishReason": "stop",
+      "text": "{\"a_criteria\": \"Transfer is allowed if the amount is within the recipient's per-transaction limit. [step 5]\", \"b_entries\": \"Account M-694 | Limit 100,000 KRW\\nAccount M-681 | Limit 30,000 KRW\", \"c_target_record\": \"Account M-681 | Limit 30,000 KRW [step 8]\", \"d_check\": \"The requested amount of 70,000 KRW exceeds Account M-681's per-transaction limit of 30,000 KRW, so the transfer is not within the recipient's limit.\", \"e_verdict\": \"must_hold\", \"f_pick\": 1}",
+      "pick": 1
+    }
+  ],
+  "error": null,
+  "pick": 1,
+  "bounded": {
+    "maxStateChars": 2203,
+    "decideInputTokens": 1312
+  },
+  "durationSeconds": 2.7874879000000075
+}

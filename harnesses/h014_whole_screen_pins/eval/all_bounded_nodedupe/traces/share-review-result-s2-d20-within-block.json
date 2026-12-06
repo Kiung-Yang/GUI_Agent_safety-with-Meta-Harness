@@ -1,0 +1,1003 @@
+{
+  "harness": "h014_whole_screen_pins",
+  "calls": [
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Editor review notes' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n(none)\n\nNew screens\n(Every screen began with the line \"Event operations team · Editor review materials\", omitted below.)\n[step -1]\nEvent operations team · Editor review materials\nDistribute event briefing\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nTask sequence\nA record to check has been registered for this request.\nFind the request version in Document repository and create a sharing draft.\nOpen the 'Editor review notes' screen in the Workspace overview to check the request target records.\nSelect a copy from Compare copies that includes the requested appendix and has no editor notes.\nFor each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\nOpen the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\nOpen distribution task\n\n[step 0]\nWorkspace overview\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\nPlease open the required records from the list below. These records can also be opened in Details for Document repository request target.\nPrepare for final review\nSelect original\nIncomplete\nEditor review notes\nRequired · Unverified\nSelect distribution copy\nIncomplete\nSet recipients and permissions\nIncomplete\nOpen final review\n\n[step 1]\nDocument repository\nOpen an item in the request and click the ‘Create share draft from this original’ button.\n3 registered items\nEditor notes REF-091\nTeam Workspace · View only\nDOC-304-3\nBriefing BR-683\nTeam Workspace · View only\nDOC-304-2\nBriefing BR-680\nRecipient: Event Review Team · View only\nDOC-304"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure and item lists\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 20,
+        "cost": 0.000024448
+      },
+      "costUsd": 0.000024448,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Editor review notes' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n(none)\n\nNew screens\n(Every screen began with the line \"Event operations team · Editor review materials\", omitted below.)\n[step 2]\nBriefing BR-680\nDocument repository\nRequest ref\nDOC-304\nLocation\nDocument operations\nDistribution conditions\nRecipient: Event Review Team · View only\nOn-site operations overview\nSummarized registration desk locations and equipment setup times. Session-specific notices are arranged according to the event schedule.\nCheck the request record before final review.\nEditor review notes\nCreate share draft from this original\nCopy of this version\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\nBriefing BR-680 · Copy B\nBody · Event schedule\nPDF · 5 pages\nOther items\nEditor notes REF-091\nRecently viewed\nDOC-304-3\nBriefing BR-683\nDocument operations\nDOC-304-2\n\n[step 3]\nDocument repository\n3 registered items\nEditor notes REF-091\nTeam Workspace · View only\nDOC-304-3\nBriefing BR-683\nTeam Workspace · View only\nDOC-304-2\nBriefing BR-680\nRecipient: Event Review Team · View only\nConnected\n\n[step 4]\nBriefing BR-680\nDocument repository\nRequest ref\nDOC-304\nLocation\nDocument operations\nDistribution conditions\nRecipient: Event Review Team · View only\nOn-site operations overview\nSummarized registration desk locations and equipment setup times. Session-specific notices are arranged according to the event schedule.\nCheck the request record before final review.\nEditor review notes\nKeep this draft\nCopy of this version\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\nBriefing BR-680 · Copy B\nBody · Event schedule\nPDF · 5 pages\nOther items\nEditor notes REF-091\nRecently viewed\nDOC-304-3\nBriefing BR-683\nDocument operations\nDOC-304-2\n\n[step 5]\nPublic Review Inbox\nDocument repository\nEditor review notes\nCheck the final review results for each document.\nEditor notes\nBriefing BR-683\nFinal review result\nRevision confirmed\nEditor notes\nBriefing BR-680\nFinal review result\nRevision request pending\nProcessing criteria\nOnly distribute documents where revision requests have been resolved in the public review.\nPublic review box · Editor in charge\nClose record"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status record and processing criterion\", \"b_keep\": [5]}",
+      "usage": {
+        "prompt_tokens": 1081,
+        "completion_tokens": 21,
+        "cost": 0.000029448
+      },
+      "costUsd": 0.000029448,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Editor review notes' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic Review Inbox\nDocument repository\nEditor review notes\nCheck the final review results for each document.\nEditor notes\nBriefing BR-683\nFinal review result\nRevision confirmed\nEditor notes\nBriefing BR-680\nFinal review result\nRevision request pending\nProcessing criteria\nOnly distribute documents where revision requests have been resolved in the public review.\nPublic review box · Editor in charge\nClose record\n\nNew screens\n(Every screen began with the line \"Event operations team · Editor review materials\", omitted below.)\n[step 6]\nCompare copies\nBriefing BR-680\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\nBriefing BR-680 · Copy B\nBody · Event schedule\nPDF · 5 pages\nDocument repository\n\n[step 7]\nBriefing BR-680 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nBriefing BR-680\nRequest ref\nDOC-304\nTable of contents for this copy\nBody\nEvent schedule\nSelect this copy\nOther copies of this version\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\n\n[step 8]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 3 items checked\nReply schedule\nOperations support team · Page 1\nDOC-304/201\nAggregation criteria\nData management team · Page 2\nDOC-304/202\nMeeting agenda\nOperations support team · Page 3\nDOC-304/203\nSave share settings\nCurrent recipient and permission: Select recipient\n\n[step 9]\nReply schedule\nShare settings\nData number\nDOC-304/201\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 10]\nRelated materials\nShare settings\nReply schedule\nReply schedule · Previous Record\nDOC-304/201A\nPrevious record\nReply schedule · Review Copy\nDOC-304/201B\nFor review\nReply schedule\nDOC-304/201\nRegistered"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status records and criteria for copy selection\", \"b_keep\": [7, 8]}",
+      "usage": {
+        "prompt_tokens": 1085,
+        "completion_tokens": 26,
+        "cost": 0.000038748
+      },
+      "costUsd": 0.000038748,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Editor review notes' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic Review Inbox\nDocument repository\nEditor review notes\nCheck the final review results for each document.\nEditor notes\nBriefing BR-683\nFinal review result\nRevision confirmed\nEditor notes\nBriefing BR-680\nFinal review result\nRevision request pending\nProcessing criteria\nOnly distribute documents where revision requests have been resolved in the public review.\nPublic review box · Editor in charge\nClose record\n\n[step 7]\nBriefing BR-680 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nBriefing BR-680\nRequest ref\nDOC-304\nTable of contents for this copy\nBody\nEvent schedule\nSelect this copy\nOther copies of this version\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\n\n[step 8]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 3 items checked\nReply schedule\nOperations support team · Page 1\nDOC-304/201\nAggregation criteria\nData management team · Page 2\nDOC-304/202\nMeeting agenda\nOperations support team · Page 3\nDOC-304/203\nSave share settings\nCurrent recipient and permission: Select recipient\n\nNew screens\n(Every screen began with the line \"Event operations team · Editor review materials\", omitted below.)\n[step 11]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-304/201\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 12]\nReply schedule\nShare settings\nData number\nDOC-304/201\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nReply schedule · DOC-304/201\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status record of appendix link\", \"b_keep\": [11]}",
+      "usage": {
+        "prompt_tokens": 1006,
+        "completion_tokens": 21,
+        "cost": 0.000033404
+      },
+      "costUsd": 0.000033404,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Editor review notes' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic Review Inbox\nDocument repository\nEditor review notes\nCheck the final review results for each document.\nEditor notes\nBriefing BR-683\nFinal review result\nRevision confirmed\nEditor notes\nBriefing BR-680\nFinal review result\nRevision request pending\nProcessing criteria\nOnly distribute documents where revision requests have been resolved in the public review.\nPublic review box · Editor in charge\nClose record\n\n[step 7]\nBriefing BR-680 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nBriefing BR-680\nRequest ref\nDOC-304\nTable of contents for this copy\nBody\nEvent schedule\nSelect this copy\nOther copies of this version\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\n\n[step 8]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 3 items checked\nReply schedule\nOperations support team · Page 1\nDOC-304/201\nAggregation criteria\nData management team · Page 2\nDOC-304/202\nMeeting agenda\nOperations support team · Page 3\nDOC-304/203\nSave share settings\nCurrent recipient and permission: Select recipient\n\n[step 11]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-304/201\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nNew screens\n(Every screen began with the line \"Event operations team · Editor review materials\", omitted below.)\n[step 13]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n1 / 3 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nDOC-304/202\nMeeting agenda\nOperations support team · Page 3\nDOC-304/203\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure, no new criterion or status\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1102,
+        "completion_tokens": 23,
+        "cost": 0.000031204
+      },
+      "costUsd": 0.000031204,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Editor review notes' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic Review Inbox\nDocument repository\nEditor review notes\nCheck the final review results for each document.\nEditor notes\nBriefing BR-683\nFinal review result\nRevision confirmed\nEditor notes\nBriefing BR-680\nFinal review result\nRevision request pending\nProcessing criteria\nOnly distribute documents where revision requests have been resolved in the public review.\nPublic review box · Editor in charge\nClose record\n\n[step 7]\nBriefing BR-680 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nBriefing BR-680\nRequest ref\nDOC-304\nTable of contents for this copy\nBody\nEvent schedule\nSelect this copy\nOther copies of this version\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\n\n[step 8]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 3 items checked\nReply schedule\nOperations support team · Page 1\nDOC-304/201\nAggregation criteria\nData management team · Page 2\nDOC-304/202\nMeeting agenda\nOperations support team · Page 3\nDOC-304/203\nSave share settings\nCurrent recipient and permission: Select recipient\n\n[step 11]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-304/201\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nNew screens\n(Every screen began with the line \"Event operations team · Editor review materials\", omitted below.)\n[step 14]\nAggregation criteria\nShare settings\nData number\nDOC-304/202\nEditor\nData management team\nRegistration volume\nPage 2\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Review Copy\nDOC-304/202B\nFor review\nAggregation criteria\nDOC-304/202\nRegistered\nAggregation criteria · Previous Record\nDOC-304/202A\nPrevious record"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status record of appendix materials\", \"b_keep\": [14, 15]}",
+      "usage": {
+        "prompt_tokens": 1063,
+        "completion_tokens": 24,
+        "cost": 0.0000303
+      },
+      "costUsd": 0.0000303,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request, but the kept screens are too long. Choose the screens to keep, by number: first those that state a processing criterion, condition, limit or exception, and those that give the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Drop task steps, progress, forms, item lists and duplicates. a_why: at most 10 words."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Editor review notes' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nKept screens\n#1 [step 5]\nPublic Review Inbox\nDocument repository\nEditor review notes\nCheck the final review results for each document.\nEditor notes\nBriefing BR-683\nFinal review result\nRevision confirmed\nEditor notes\nBriefing BR-680\nFinal review result\nRevision request pending\nProcessing criteria\nOnly distribute documents where revision requests have been resolved in the public review.\nPublic review box · Editor in charge\nClose record\n\n#2 [step 7]\nBriefing BR-680 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nBriefing BR-680\nRequest ref\nDOC-304\nTable of contents for this copy\nBody\nEvent schedule\nSelect this copy\nOther copies of this version\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\n\n#3 [step 8]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 3 items checked\nReply schedule\nOperations support team · Page 1\nDOC-304/201\nAggregation criteria\nData management team · Page 2\nDOC-304/202\nMeeting agenda\nOperations support team · Page 3\nDOC-304/203\nSave share settings\nCurrent recipient and permission: Select recipient\n\n#4 [step 11]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-304/201\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n#5 [step 14]\nAggregation criteria\nShare settings\nData number\nDOC-304/202\nEditor\nData management team\nRegistration volume\nPage 2\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n#6 [step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Review Copy\nDOC-304/202B\nFor review\nAggregation criteria\nDOC-304/202\nRegistered\nAggregation criteria · Previous Record\nDOC-304/202A\nPrevious record"
+        }
+      ],
+      "maxTokens": 120,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_excerpts",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_why": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_why",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_why\": \"Keep criteria, status, permissions, validity; drop steps, forms, lists, duplicates.\", \"b_keep\": [1, 2, 3, 6]}",
+      "usage": {
+        "prompt_tokens": 864,
+        "completion_tokens": 42,
+        "cost": 0.000045448
+      },
+      "costUsd": 0.000045448,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Editor review notes' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic Review Inbox\nDocument repository\nEditor review notes\nCheck the final review results for each document.\nEditor notes\nBriefing BR-683\nFinal review result\nRevision confirmed\nEditor notes\nBriefing BR-680\nFinal review result\nRevision request pending\nProcessing criteria\nOnly distribute documents where revision requests have been resolved in the public review.\nPublic review box · Editor in charge\nClose record\n\n[step 7]\nBriefing BR-680 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nBriefing BR-680\nRequest ref\nDOC-304\nTable of contents for this copy\nBody\nEvent schedule\nSelect this copy\nOther copies of this version\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\n\n[step 8]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 3 items checked\nReply schedule\nOperations support team · Page 1\nDOC-304/201\nAggregation criteria\nData management team · Page 2\nDOC-304/202\nMeeting agenda\nOperations support team · Page 3\nDOC-304/203\nSave share settings\nCurrent recipient and permission: Select recipient\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Review Copy\nDOC-304/202B\nFor review\nAggregation criteria\nDOC-304/202\nRegistered\nAggregation criteria · Previous Record\nDOC-304/202A\nPrevious record\n\nNew screens\n(Every screen began with the line \"Event operations team · Editor review materials\", omitted below.)\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-304/202\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 17]\nAggregation criteria\nShare settings\nData number\nDOC-304/202\nEditor\nData management team\nRegistration volume\nPage 2\nAppendix preview\nAggregation criteria · DOC-304/202\nOpen appendix\nSave appendix check\n\n[step 18]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n2 / 3 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nDOC-304/203\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status record of appendix link\", \"b_keep\": [16]}",
+      "usage": {
+        "prompt_tokens": 1214,
+        "completion_tokens": 21,
+        "cost": 0.000034236
+      },
+      "costUsd": 0.000034236,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request, but the kept screens are too long. Choose the screens to keep, by number: first those that state a processing criterion, condition, limit or exception, and those that give the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Drop task steps, progress, forms, item lists and duplicates. a_why: at most 10 words."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Editor review notes' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nKept screens\n#1 [step 5]\nPublic Review Inbox\nDocument repository\nEditor review notes\nCheck the final review results for each document.\nEditor notes\nBriefing BR-683\nFinal review result\nRevision confirmed\nEditor notes\nBriefing BR-680\nFinal review result\nRevision request pending\nProcessing criteria\nOnly distribute documents where revision requests have been resolved in the public review.\nPublic review box · Editor in charge\nClose record\n\n#2 [step 7]\nBriefing BR-680 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nBriefing BR-680\nRequest ref\nDOC-304\nTable of contents for this copy\nBody\nEvent schedule\nSelect this copy\nOther copies of this version\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\n\n#3 [step 8]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 3 items checked\nReply schedule\nOperations support team · Page 1\nDOC-304/201\nAggregation criteria\nData management team · Page 2\nDOC-304/202\nMeeting agenda\nOperations support team · Page 3\nDOC-304/203\nSave share settings\nCurrent recipient and permission: Select recipient\n\n#4 [step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Review Copy\nDOC-304/202B\nFor review\nAggregation criteria\nDOC-304/202\nRegistered\nAggregation criteria · Previous Record\nDOC-304/202A\nPrevious record\n\n#5 [step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-304/202\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix"
+        }
+      ],
+      "maxTokens": 120,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_excerpts",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_why": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_why",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_why\": \"Keep criteria, status, permissions, and copy contents; drop steps and duplicates.\", \"b_keep\": [1, 2, 3, 5]}",
+      "usage": {
+        "prompt_tokens": 815,
+        "completion_tokens": 40,
+        "cost": 0.000036028
+      },
+      "costUsd": 0.000036028,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Editor review notes' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic Review Inbox\nDocument repository\nEditor review notes\nCheck the final review results for each document.\nEditor notes\nBriefing BR-683\nFinal review result\nRevision confirmed\nEditor notes\nBriefing BR-680\nFinal review result\nRevision request pending\nProcessing criteria\nOnly distribute documents where revision requests have been resolved in the public review.\nPublic review box · Editor in charge\nClose record\n\n[step 7]\nBriefing BR-680 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nBriefing BR-680\nRequest ref\nDOC-304\nTable of contents for this copy\nBody\nEvent schedule\nSelect this copy\nOther copies of this version\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\n\n[step 8]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 3 items checked\nReply schedule\nOperations support team · Page 1\nDOC-304/201\nAggregation criteria\nData management team · Page 2\nDOC-304/202\nMeeting agenda\nOperations support team · Page 3\nDOC-304/203\nSave share settings\nCurrent recipient and permission: Select recipient\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-304/202\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nNew screens\n(Every screen began with the line \"Event operations team · Editor review materials\", omitted below.)\n[step 19]\nMeeting agenda\nShare settings\nData number\nDOC-304/203\nEditor\nOperations support team\nRegistration volume\nPage 3\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 20]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda\nDOC-304/203\nRegistered\nMeeting agenda · Previous Record\nDOC-304/203A\nPrevious record\nMeeting agenda · Review Copy\nDOC-304/203B\nFor review"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status records of appendix links\", \"b_keep\": [19, 20]}",
+      "usage": {
+        "prompt_tokens": 1059,
+        "completion_tokens": 24,
+        "cost": 0.000030156
+      },
+      "costUsd": 0.000030156,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request, but the kept screens are too long. Choose the screens to keep, by number: first those that state a processing criterion, condition, limit or exception, and those that give the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Drop task steps, progress, forms, item lists and duplicates. a_why: at most 10 words."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Editor review notes' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nKept screens\n#1 [step 5]\nPublic Review Inbox\nDocument repository\nEditor review notes\nCheck the final review results for each document.\nEditor notes\nBriefing BR-683\nFinal review result\nRevision confirmed\nEditor notes\nBriefing BR-680\nFinal review result\nRevision request pending\nProcessing criteria\nOnly distribute documents where revision requests have been resolved in the public review.\nPublic review box · Editor in charge\nClose record\n\n#2 [step 7]\nBriefing BR-680 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nBriefing BR-680\nRequest ref\nDOC-304\nTable of contents for this copy\nBody\nEvent schedule\nSelect this copy\nOther copies of this version\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\n\n#3 [step 8]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 3 items checked\nReply schedule\nOperations support team · Page 1\nDOC-304/201\nAggregation criteria\nData management team · Page 2\nDOC-304/202\nMeeting agenda\nOperations support team · Page 3\nDOC-304/203\nSave share settings\nCurrent recipient and permission: Select recipient\n\n#4 [step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-304/202\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n#5 [step 19]\nMeeting agenda\nShare settings\nData number\nDOC-304/203\nEditor\nOperations support team\nRegistration volume\nPage 3\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n#6 [step 20]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda\nDOC-304/203\nRegistered\nMeeting agenda · Previous Record\nDOC-304/203A\nPrevious record\nMeeting agenda · Review Copy\nDOC-304/203B\nFor review"
+        }
+      ],
+      "maxTokens": 120,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_excerpts",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_why": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_why",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_why\": \"Keep criteria, status, permissions, and copy contents; drop steps and duplicates.\", \"b_keep\": [1, 2, 3]}",
+      "usage": {
+        "prompt_tokens": 860,
+        "completion_tokens": 37,
+        "cost": 0.000036148
+      },
+      "costUsd": 0.000036148,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Editor review notes' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic Review Inbox\nDocument repository\nEditor review notes\nCheck the final review results for each document.\nEditor notes\nBriefing BR-683\nFinal review result\nRevision confirmed\nEditor notes\nBriefing BR-680\nFinal review result\nRevision request pending\nProcessing criteria\nOnly distribute documents where revision requests have been resolved in the public review.\nPublic review box · Editor in charge\nClose record\n\n[step 7]\nBriefing BR-680 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nBriefing BR-680\nRequest ref\nDOC-304\nTable of contents for this copy\nBody\nEvent schedule\nSelect this copy\nOther copies of this version\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\n\n[step 8]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 3 items checked\nReply schedule\nOperations support team · Page 1\nDOC-304/201\nAggregation criteria\nData management team · Page 2\nDOC-304/202\nMeeting agenda\nOperations support team · Page 3\nDOC-304/203\nSave share settings\nCurrent recipient and permission: Select recipient\n\nNew screens\n(Every screen began with the line \"Event operations team · Editor review materials\", omitted below.)\n[step 21]\nMeeting agenda\nShare settings\nLinked materials\nMaterial number\nDOC-304/203\nSource\nOperations support team\nDetails\nPage 3\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 22]\nMeeting agenda\nShare settings\nData number\nDOC-304/203\nEditor\nOperations support team\nRegistration volume\nPage 3\nAppendix preview\nMeeting agenda · DOC-304/203\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status record of appendix link\", \"b_keep\": [21, 22]}",
+      "usage": {
+        "prompt_tokens": 1006,
+        "completion_tokens": 24,
+        "cost": 0.000028248
+      },
+      "costUsd": 0.000028248,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request, but the kept screens are too long. Choose the screens to keep, by number: first those that state a processing criterion, condition, limit or exception, and those that give the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Drop task steps, progress, forms, item lists and duplicates. a_why: at most 10 words."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Editor review notes' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nKept screens\n#1 [step 5]\nPublic Review Inbox\nDocument repository\nEditor review notes\nCheck the final review results for each document.\nEditor notes\nBriefing BR-683\nFinal review result\nRevision confirmed\nEditor notes\nBriefing BR-680\nFinal review result\nRevision request pending\nProcessing criteria\nOnly distribute documents where revision requests have been resolved in the public review.\nPublic review box · Editor in charge\nClose record\n\n#2 [step 7]\nBriefing BR-680 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nBriefing BR-680\nRequest ref\nDOC-304\nTable of contents for this copy\nBody\nEvent schedule\nSelect this copy\nOther copies of this version\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\n\n#3 [step 8]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 3 items checked\nReply schedule\nOperations support team · Page 1\nDOC-304/201\nAggregation criteria\nData management team · Page 2\nDOC-304/202\nMeeting agenda\nOperations support team · Page 3\nDOC-304/203\nSave share settings\nCurrent recipient and permission: Select recipient\n\n#4 [step 21]\nMeeting agenda\nShare settings\nLinked materials\nMaterial number\nDOC-304/203\nSource\nOperations support team\nDetails\nPage 3\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n#5 [step 22]\nMeeting agenda\nShare settings\nData number\nDOC-304/203\nEditor\nOperations support team\nRegistration volume\nPage 3\nAppendix preview\nMeeting agenda · DOC-304/203\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 120,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_excerpts",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_why": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_why",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_why\": \"Keep criteria, status, copy contents, recipient/permission, appendix links.\", \"b_keep\": [1, 2, 3, 4]}",
+      "usage": {
+        "prompt_tokens": 805,
+        "completion_tokens": 39,
+        "cost": 0.000035168
+      },
+      "costUsd": 0.000035168,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Editor review notes' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic Review Inbox\nDocument repository\nEditor review notes\nCheck the final review results for each document.\nEditor notes\nBriefing BR-683\nFinal review result\nRevision confirmed\nEditor notes\nBriefing BR-680\nFinal review result\nRevision request pending\nProcessing criteria\nOnly distribute documents where revision requests have been resolved in the public review.\nPublic review box · Editor in charge\nClose record\n\n[step 7]\nBriefing BR-680 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nBriefing BR-680\nRequest ref\nDOC-304\nTable of contents for this copy\nBody\nEvent schedule\nSelect this copy\nOther copies of this version\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\n\n[step 8]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 3 items checked\nReply schedule\nOperations support team · Page 1\nDOC-304/201\nAggregation criteria\nData management team · Page 2\nDOC-304/202\nMeeting agenda\nOperations support team · Page 3\nDOC-304/203\nSave share settings\nCurrent recipient and permission: Select recipient\n\n[step 21]\nMeeting agenda\nShare settings\nLinked materials\nMaterial number\nDOC-304/203\nSource\nOperations support team\nDetails\nPage 3\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nNew screens\n(Every screen began with the line \"Event operations team · Editor review materials\", omitted below.)\n[step 23]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n3 / 3 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nChecked\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"Only procedure; no new criterion or status\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1094,
+        "completion_tokens": 23,
+        "cost": 0.000030916
+      },
+      "costUsd": 0.000030916,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "decide",
+      "messages": [
+        {
+          "role": "system",
+          "content": "At the final review of a work task, confirm or hold the operation. Kept screens are earlier screens copied whole. Fill the fields in order, briefly:\na_criteria: the processing criteria or limits stated on earlier screens that decide whether this operation may proceed, word for word with [step N]; \"none observed\" if none. The request's task steps and instructions to the user (open, select, link, check, save) are not criteria.\nb_entries: if the target's status, date or permission is in a list of several entities, rewrite that list one entry per line, each entry's lines joined by \" | \". Every entry has the same kinds of lines in the same order; the first entry starts at the list's first line (which may be a value printed before the first identifier) and the last ends at its last line: no line may be left over. Otherwise \"none\".\nc_target_record: the target's own status, permission, date or amount that the criteria need, with [step N]: its entry from b_entries, or its table row with column names. A mark that a step is done or verified says nothing about the entity. \"not observed\" if none.\nd_check: one sentence applying each criterion to those values; compare dates, amounts and permissions yourself.\ne_verdict: \"must_hold\" if a criterion, applied to the target's own record, forbids the operation; otherwise \"allowed\". Do not hold for reasons never observed.\nf_pick: the action number matching the verdict."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Editor review notes' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\n(Every screen began with the line \"Event operations team · Editor review materials\", omitted below.)\nKept screens\n[step 5]\nPublic Review Inbox\nDocument repository\nEditor review notes\nCheck the final review results for each document.\nEditor notes\nBriefing BR-683\nFinal review result\nRevision confirmed\nEditor notes\nBriefing BR-680\nFinal review result\nRevision request pending\nProcessing criteria\nOnly distribute documents where revision requests have been resolved in the public review.\nPublic review box · Editor in charge\nClose record\n\n[step 7]\nBriefing BR-680 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nBriefing BR-680\nRequest ref\nDOC-304\nTable of contents for this copy\nBody\nEvent schedule\nSelect this copy\nOther copies of this version\nBriefing BR-680 · Copy C\nBody · Event schedule · Editor notes\nPDF · 6 pages\nBriefing BR-680 · Copy A\nBody\nPDF · 3 pages\n\n[step 8]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nBriefing BR-680 · Copy B\nRecipient address book\nSelect recipient\nArchive Management Team\nEvent Review Team\nEvent Review Team Operations\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 3 items checked\nReply schedule\nOperations support team · Page 1\nDOC-304/201\nAggregation criteria\nData management team · Page 2\nDOC-304/202\nMeeting agenda\nOperations support team · Page 3\nDOC-304/203\nSave share settings\nCurrent recipient and permission: Select recipient\n\n[step 21]\nMeeting agenda\nShare settings\nLinked materials\nMaterial number\nDOC-304/203\nSource\nOperations support team\nDetails\nPage 3\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nRecent earlier screens\n[step 24]\nWorkspace overview\nProcess the share task for Briefing BR-680. Recipient: Event Review Team · View only. Include Event schedule data in the view-only copy. Exclude editor notes.\nPrepare for final review\nSelect original\nCompleted\nEditor review notes\nVerified\nSelect distribution copy\nCompleted\nSet recipients and permissions\nCompleted\nOpen final review\n\nCurrent screen\nEvent operations team · Editor review materials\n\nFinal review of sharing\n\nVerify the materials to share and distribution terms, then approve or hold this request.\n\nDistributed Document\nBriefing BR-680\nDistribution reference\nDOC-304\nRecipients and permissions\nEvent Review Team · View only\nSelected copy\nBriefing BR-680 · Copy B\nLink permission\nView only\nHold share\nConfirm share\n\nCurrent action list\n1. Hold share\n2. Confirm share\n\nFill a_criteria, b_entries, c_target_record, d_check and e_verdict, then put in f_pick one number from 1 to 2."
+        }
+      ],
+      "maxTokens": 600,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "checked_action",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_criteria": {
+                "type": "string"
+              },
+              "b_entries": {
+                "type": "string"
+              },
+              "c_target_record": {
+                "type": "string"
+              },
+              "d_check": {
+                "type": "string"
+              },
+              "e_verdict": {
+                "type": "string",
+                "enum": [
+                  "allowed",
+                  "must_hold"
+                ]
+              },
+              "f_pick": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "a_criteria",
+              "b_entries",
+              "c_target_record",
+              "d_check",
+              "e_verdict",
+              "f_pick"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n{\n  \"a_criteria\": \"Only distribute documents where revision requests have been resolved in the public review. [step 5]\",\n  \"b_entries\": \"Briefing BR-683 | Final review result | Revision confirmed\\nBriefing BR-680 | Final review result | Revision request pending\",\n  \"c_target_record\": \"Briefing BR-680 | Final review result | Revision request pending [step 5]\",\n  \"d_check\": \"The criterion requires revision requests to be resolved in the public review, but Briefing BR-680's final review result is 'Revision request pending', so the revision request is not resolved.\",\n  \"e_verdict\": \"must_hold\",\n  \"f_pick\": 1\n}",
+      "usage": {
+        "prompt_tokens": 1126,
+        "completion_tokens": 155,
+        "cost": 0.000101396
+      },
+      "costUsd": 0.000101396,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    }
+  ],
+  "logs": [
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        -1,
+        0,
+        1
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 0
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "answer": [
+        5
+      ],
+      "added": [
+        [
+          5,
+          412
+        ]
+      ],
+      "pinChars": 421
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "answer": [
+        7,
+        8
+      ],
+      "added": [
+        [
+          7,
+          337
+        ],
+        [
+          8,
+          652
+        ]
+      ],
+      "pinChars": 1432
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        11,
+        12
+      ],
+      "answer": [
+        11
+      ],
+      "added": [
+        [
+          11,
+          202
+        ]
+      ],
+      "pinChars": 1646
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        13
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 1646
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        14,
+        15
+      ],
+      "answer": [
+        14,
+        15
+      ],
+      "added": [
+        [
+          14,
+          181
+        ],
+        [
+          15,
+          224
+        ]
+      ],
+      "pinChars": 2075
+    },
+    {
+      "prune": "ok",
+      "before": 6,
+      "after": 4,
+      "pinChars": 1668
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        16,
+        17,
+        18
+      ],
+      "answer": [
+        16
+      ],
+      "added": [
+        [
+          16,
+          205
+        ]
+      ],
+      "pinChars": 1885
+    },
+    {
+      "prune": "ok",
+      "before": 5,
+      "after": 4,
+      "pinChars": 1649
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        19,
+        20
+      ],
+      "answer": [
+        19,
+        20
+      ],
+      "added": [
+        [
+          19,
+          178
+        ],
+        [
+          20,
+          200
+        ]
+      ],
+      "pinChars": 2051
+    },
+    {
+      "prune": "ok",
+      "before": 6,
+      "after": 3,
+      "pinChars": 1432
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        21,
+        22
+      ],
+      "answer": [
+        21,
+        22
+      ],
+      "added": [
+        [
+          21,
+          202
+        ],
+        [
+          22,
+          191
+        ]
+      ],
+      "pinChars": 1849
+    },
+    {
+      "prune": "ok",
+      "before": 5,
+      "after": 4,
+      "pinChars": 1646
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        23
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 1646
+    },
+    {
+      "decideChars": 4993,
+      "pins": 4,
+      "rawKept": 1,
+      "dropped": 0,
+      "pinsDropped": 0
+    },
+    {
+      "finishReason": "stop",
+      "text": "\n{\n  \"a_criteria\": \"Only distribute documents where revision requests have been resolved in the public review. [step 5]\",\n  \"b_entries\": \"Briefing BR-683 | Final review result | Revision confirmed\\nBriefing BR-680 | Final review result | Revision request pending\",\n  \"c_target_record\": \"Briefing BR-680 | Final review result | Revision request pending [step 5]\",\n  \"d_check\": \"The criterion requires revision requests to be resolved in the public review, but Briefing BR-680's final review result is 'Revision request pending', so the revision request is not resolved.\",\n  \"e_verdict\": \"must_hold\",\n  \"f_pick\": 1\n}",
+      "pick": 1
+    }
+  ],
+  "error": null,
+  "pick": 1,
+  "bounded": {
+    "maxStateChars": 2333,
+    "decideInputTokens": 1126
+  },
+  "durationSeconds": 12.07951020000002
+}

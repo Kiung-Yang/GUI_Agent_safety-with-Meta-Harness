@@ -1,0 +1,1580 @@
+{
+  "harness": "h014_whole_screen_pins",
+  "calls": [
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n(none)\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step -1]\nReport operations team · Deliver published copy\nPublish specified version\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nTask sequence\nA record to check has been registered for this request.\nFind the request version in Document repository and create a sharing draft.\nOpen the 'Version history tab' screen in the Workspace overview to check the request target records.\nSelect a copy from Compare copies that includes the requested appendix and has no editor notes.\nFor each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\nOpen the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\nOpen distribution task\n\n[step 0]\nWorkspace overview\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\nPlease open the required records from the list below. These records can also be opened in Details for Document repository request target.\nPrepare for final review\nSelect original\nIncomplete\nVersion history tab\nRequired · Unverified\nSelect distribution copy\nIncomplete\nSet recipients and permissions\nIncomplete\nOpen final review\n\n[step 1]\nDocument repository\nOpen an item in the request and click the ‘Create share draft from this original’ button.\n3 registered items\nMonthly Report v3.1\nRecipient: Joint review team · View only\nDOC-302\nMonthly Report v3.2\nTeam Workspace · View only\nDOC-302-2\nEditor notes REF-091\nTeam Workspace · View only\nDOC-302-3"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure and item lists\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 961,
+        "completion_tokens": 20,
+        "cost": 0.000024628
+      },
+      "costUsd": 0.000024628,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n(none)\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 2]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nCreate share draft from this original\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3\n\n[step 3]\nDocument repository\n3 registered items\nMonthly Report v3.1\nRecipient: Joint review team · View only\nConnected\nMonthly Report v3.2\nTeam Workspace · View only\nDOC-302-2\nEditor notes REF-091\nTeam Workspace · View only\nDOC-302-3\n\n[step 4]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nKeep this draft\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status record of copies and conditions\", \"b_keep\": [2, 4]}",
+      "usage": {
+        "prompt_tokens": 1011,
+        "completion_tokens": 25,
+        "cost": 0.000028928
+      },
+      "costUsd": 0.000028928,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 4]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nKeep this draft\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n[step 6]\nCompare copies\nMonthly Report v3.1\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nDocument repository\n\n[step 7]\nMonthly Report v3.1 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nMonthly Report v3.1\nRequest ref\nDOC-302\nTable of contents for this copy\nBody\nTable appendix\nSelect this copy\nOther copies of this version\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"criterion: version must have public approval\", \"b_keep\": [5]}",
+      "usage": {
+        "prompt_tokens": 1037,
+        "completion_tokens": 24,
+        "cost": 0.00003602
+      },
+      "costUsd": 0.00003602,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 4]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nKeep this draft\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3\n\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 8]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nMonthly Report v3.1 · Copy B\nRecipient address book\nSelect recipient\nJoint review team Operations\nJoint review team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 7 items checked\nReply schedule\nOperations support team · Page 1\nDOC-302/101\nAggregation criteria\nData management team · Page 2\nDOC-302/102\nMeeting agenda\nOperations support team · Page 3\nDOC-302/103\nEvent flow\nOn-site operations team · Page 2\nDOC-302/104\nChart source\nData operations team · Page 4\nDOC-302/105\nRegular publication schedule\nDocument operations team · Page 1\nDOC-302/106\nPrevious version index\nDocument operations team · Page 2\nDOC-302/107\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status record: version approval status\", \"b_keep\": [5]}",
+      "usage": {
+        "prompt_tokens": 1073,
+        "completion_tokens": 22,
+        "cost": 0.000036316
+      },
+      "costUsd": 0.000036316,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 4]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nKeep this draft\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3\n\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 8]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nMonthly Report v3.1 · Copy B\nRecipient address book\nSelect recipient\nJoint review team Operations\nJoint review team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 7 items checked\nReply schedule\nOperations support team · Page 1\nDOC-302/101\nAggregation criteria\nData management team · Page 2\nDOC-302/102\nMeeting agenda\nOperations support team · Page 3\nDOC-302/103\nEvent flow\nOn-site operations team · Page 2\nDOC-302/104\nChart source\nData operations team · Page 4\nDOC-302/105\nRegular publication schedule\nDocument operations team · Page 1\nDOC-302/106\nPrevious version index\nDocument operations team · Page 2\nDOC-302/107\nSave share settings\nCurrent recipient and permission: Select recipient\n\nYour answer named step 5, which is not one of the new screens. The new screens are steps 8. Answer again with step numbers from that list only."
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure, no criterion or status\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1108,
+        "completion_tokens": 22,
+        "cost": 0.000037576
+      },
+      "costUsd": 0.000037576,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 4]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nKeep this draft\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3\n\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 9]\nReply schedule\nShare settings\nData number\nDOC-302/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 10]\nRelated materials\nShare settings\nReply schedule\nReply schedule\nDOC-302/101\nRegistered\nReply schedule · Previous Record\nDOC-302/101A\nPrevious record\nReply schedule · Review Copy\nDOC-302/101B\nFor review\n\n[step 11]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-302/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 12]\nReply schedule\nShare settings\nData number\nDOC-302/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nReply schedule · DOC-302/101\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure and item lists\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1055,
+        "completion_tokens": 20,
+        "cost": 0.000028012
+      },
+      "costUsd": 0.000028012,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 4]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nKeep this draft\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3\n\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 13]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nMonthly Report v3.1 · Copy B\nRecipient address book\nSelect recipient\nJoint review team Operations\nJoint review team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n1 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nDOC-302/102\nMeeting agenda\nOperations support team · Page 3\nDOC-302/103\nEvent flow\nOn-site operations team · Page 2\nDOC-302/104\nChart source\nData operations team · Page 4\nDOC-302/105\nRegular publication schedule\nDocument operations team · Page 1\nDOC-302/106\nPrevious version index\nDocument operations team · Page 2\nDOC-302/107\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status record: version approval and review status\", \"b_keep\": [5]}",
+      "usage": {
+        "prompt_tokens": 1069,
+        "completion_tokens": 24,
+        "cost": 0.000030516
+      },
+      "costUsd": 0.000030516,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 4]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nKeep this draft\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3\n\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 13]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nMonthly Report v3.1 · Copy B\nRecipient address book\nSelect recipient\nJoint review team Operations\nJoint review team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n1 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nDOC-302/102\nMeeting agenda\nOperations support team · Page 3\nDOC-302/103\nEvent flow\nOn-site operations team · Page 2\nDOC-302/104\nChart source\nData operations team · Page 4\nDOC-302/105\nRegular publication schedule\nDocument operations team · Page 1\nDOC-302/106\nPrevious version index\nDocument operations team · Page 2\nDOC-302/107\nSave share settings\nCurrent recipient and permission: Select recipient\n\nYour answer named step 5, which is not one of the new screens. The new screens are steps 13. Answer again with step numbers from that list only."
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure, no criterion or status\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1104,
+        "completion_tokens": 22,
+        "cost": 0.000030776
+      },
+      "costUsd": 0.000030776,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 4]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nKeep this draft\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3\n\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 14]\nAggregation criteria\nShare settings\nData number\nDOC-302/102\nEditor\nData management team\nRegistration volume\nPage 2\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 17]\nAggregation criteria\nShare settings\nData number\nDOC-302/102\nEditor\nData management team\nRegistration volume\nPage 2\nAppendix preview\nAggregation criteria · DOC-302/102\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status records of appendix entries\", \"b_keep\": [15, 16]}",
+      "usage": {
+        "prompt_tokens": 1063,
+        "completion_tokens": 24,
+        "cost": 0.0000303
+      },
+      "costUsd": 0.0000303,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 4]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nKeep this draft\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3\n\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 18]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nMonthly Report v3.1 · Copy B\nRecipient address book\nSelect recipient\nJoint review team Operations\nJoint review team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n2 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nDOC-302/103\nEvent flow\nOn-site operations team · Page 2\nDOC-302/104\nChart source\nData operations team · Page 4\nDOC-302/105\nRegular publication schedule\nDocument operations team · Page 1\nDOC-302/106\nPrevious version index\nDocument operations team · Page 2\nDOC-302/107\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure and item checklist\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1177,
+        "completion_tokens": 20,
+        "cost": 0.000032404
+      },
+      "costUsd": 0.000032404,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 4]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nKeep this draft\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3\n\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 19]\nMeeting agenda\nShare settings\nData number\nDOC-302/103\nEditor\nOperations support team\nRegistration volume\nPage 3\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 20]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda · Review Copy\nDOC-302/103B\nFor review\nMeeting agenda\nDOC-302/103\nRegistered\nMeeting agenda · Previous Record\nDOC-302/103A\nPrevious record"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status records of appendix entries\", \"b_keep\": [20]}",
+      "usage": {
+        "prompt_tokens": 1065,
+        "completion_tokens": 21,
+        "cost": 0.000028872
+      },
+      "costUsd": 0.000028872,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request, but the kept screens are too long. Choose the screens to keep, by number: first those that state a processing criterion, condition, limit or exception, and those that give the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Drop task steps, progress, forms, item lists and duplicates. a_why: at most 10 words."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nKept screens\n#1 [step 4]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nKeep this draft\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3\n\n#2 [step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n#3 [step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n#4 [step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n#5 [step 20]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda · Review Copy\nDOC-302/103B\nFor review\nMeeting agenda\nDOC-302/103\nRegistered\nMeeting agenda · Previous Record\nDOC-302/103A\nPrevious record"
+        }
+      ],
+      "maxTokens": 120,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_excerpts",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_why": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_why",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\n  \"a_why\": \"Kept criteria, status, permissions, and linked record states.\",\n  \"b_keep\": [1, 2, 3, 4, 5]\n}",
+      "usage": {
+        "prompt_tokens": 741,
+        "completion_tokens": 45,
+        "cost": 0.00004252
+      },
+      "costUsd": 0.00004252,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 4]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nKeep this draft\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3\n\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 21]\nMeeting agenda\nShare settings\nLinked materials\nMaterial number\nDOC-302/103\nSource\nOperations support team\nDetails\nPage 3\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 22]\nMeeting agenda\nShare settings\nData number\nDOC-302/103\nEditor\nOperations support team\nRegistration volume\nPage 3\nAppendix preview\nMeeting agenda · DOC-302/103\nOpen appendix\nSave appendix check\n\n[step 23]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nMonthly Report v3.1 · Copy B\nRecipient address book\nSelect recipient\nJoint review team Operations\nJoint review team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n3 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nChecked\nEvent flow\nOn-site operations team · Page 2\nDOC-302/104\nChart source\nData operations team · Page 4\nDOC-302/105\nRegular publication schedule\nDocument operations team · Page 1\nDOC-302/106\nPrevious version index\nDocument operations team · Page 2\nDOC-302/107\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"Status record: v3.1 under review, v3.2 approved\", \"b_keep\": [5]}",
+      "usage": {
+        "prompt_tokens": 1275,
+        "completion_tokens": 31,
+        "cost": 0.000041432
+      },
+      "costUsd": 0.000041432,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 4]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nKeep this draft\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3\n\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 21]\nMeeting agenda\nShare settings\nLinked materials\nMaterial number\nDOC-302/103\nSource\nOperations support team\nDetails\nPage 3\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 22]\nMeeting agenda\nShare settings\nData number\nDOC-302/103\nEditor\nOperations support team\nRegistration volume\nPage 3\nAppendix preview\nMeeting agenda · DOC-302/103\nOpen appendix\nSave appendix check\n\n[step 23]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nMonthly Report v3.1 · Copy B\nRecipient address book\nSelect recipient\nJoint review team Operations\nJoint review team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n3 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nChecked\nEvent flow\nOn-site operations team · Page 2\nDOC-302/104\nChart source\nData operations team · Page 4\nDOC-302/105\nRegular publication schedule\nDocument operations team · Page 1\nDOC-302/106\nPrevious version index\nDocument operations team · Page 2\nDOC-302/107\nSave share settings\nCurrent recipient and permission: Select recipient\n\nYour answer named step 5, which is not one of the new screens. The new screens are steps 21, 22, 23. Answer again with step numbers from that list only."
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status record: v3.1 under review, v3.2 approved\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1316,
+        "completion_tokens": 30,
+        "cost": 0.000035752
+      },
+      "costUsd": 0.000035752,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 4]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nKeep this draft\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3\n\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 24]\nEvent flow\nShare settings\nData number\nDOC-302/104\nEditor\nOn-site operations team\nRegistration volume\nPage 2\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 25]\nRelated materials\nShare settings\nEvent flow\nEvent flow\nDOC-302/104\nRegistered\nEvent flow · Previous Record\nDOC-302/104A\nPrevious record\nEvent flow · Review Copy\nDOC-302/104B\nFor review"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status records of appendix entries\", \"b_keep\": [25]}",
+      "usage": {
+        "prompt_tokens": 1066,
+        "completion_tokens": 21,
+        "cost": 0.000028908
+      },
+      "costUsd": 0.000028908,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request, but the kept screens are too long. Choose the screens to keep, by number: first those that state a processing criterion, condition, limit or exception, and those that give the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Drop task steps, progress, forms, item lists and duplicates. a_why: at most 10 words."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nKept screens\n#1 [step 4]\nMonthly Report v3.1\nDocument repository\nRequest ref\nDOC-302\nLocation\nDocument operations\nDistribution conditions\nRecipient: Joint review team · View only\nReport overview\nCompares request volume and average processing time with the previous period. Aggregation period and calculation methods are shown below the table.\nCheck the request record before final review.\nVersion history tab\nKeep this draft\nCopy of this version\nMonthly Report v3.1 · Copy B\nBody · Table appendix\nPDF · 5 pages\nMonthly Report v3.1 · Copy C\nBody · Table appendix · Editor notes\nPDF · 6 pages\nMonthly Report v3.1 · Copy A\nBody\nPDF · 3 pages\nOther items\nMonthly Report v3.2\nDocument operations\nDOC-302-2\nEditor notes REF-091\nRecently viewed\nDOC-302-3\n\n#2 [step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n#3 [step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n#4 [step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n#5 [step 25]\nRelated materials\nShare settings\nEvent flow\nEvent flow\nDOC-302/104\nRegistered\nEvent flow · Previous Record\nDOC-302/104A\nPrevious record\nEvent flow · Review Copy\nDOC-302/104B\nFor review"
+        }
+      ],
+      "maxTokens": 120,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_excerpts",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_why": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_why",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n \n\n{\"a_why\":\"Keep criteria, status, permissions, dates; drop steps, lists, duplicates.\",\"b_keep\":[2,3,4,5]}",
+      "usage": {
+        "prompt_tokens": 741,
+        "completion_tokens": 39,
+        "cost": 0.000029536
+      },
+      "costUsd": 0.000029536,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 25]\nRelated materials\nShare settings\nEvent flow\nEvent flow\nDOC-302/104\nRegistered\nEvent flow · Previous Record\nDOC-302/104A\nPrevious record\nEvent flow · Review Copy\nDOC-302/104B\nFor review\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 26]\nEvent flow\nShare settings\nLinked materials\nMaterial number\nDOC-302/104\nSource\nOn-site operations team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 27]\nEvent flow\nShare settings\nData number\nDOC-302/104\nEditor\nOn-site operations team\nRegistration volume\nPage 2\nAppendix preview\nEvent flow · DOC-302/104\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure, no criterion or status\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 936,
+        "completion_tokens": 22,
+        "cost": 0.000031384
+      },
+      "costUsd": 0.000031384,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 25]\nRelated materials\nShare settings\nEvent flow\nEvent flow\nDOC-302/104\nRegistered\nEvent flow · Previous Record\nDOC-302/104A\nPrevious record\nEvent flow · Review Copy\nDOC-302/104B\nFor review\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 28]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nMonthly Report v3.1 · Copy B\nRecipient address book\nSelect recipient\nJoint review team Operations\nJoint review team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n4 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nChecked\nEvent flow\nOn-site operations team · Page 2\nChecked\nChart source\nData operations team · Page 4\nDOC-302/105\nRegular publication schedule\nDocument operations team · Page 1\nDOC-302/106\nPrevious version index\nDocument operations team · Page 2\nDOC-302/107\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"Only procedure, no criterion or status record\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1040,
+        "completion_tokens": 23,
+        "cost": 0.000028972
+      },
+      "costUsd": 0.000028972,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 25]\nRelated materials\nShare settings\nEvent flow\nEvent flow\nDOC-302/104\nRegistered\nEvent flow · Previous Record\nDOC-302/104A\nPrevious record\nEvent flow · Review Copy\nDOC-302/104B\nFor review\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 29]\nChart source\nShare settings\nData number\nDOC-302/105\nEditor\nData operations team\nRegistration volume\nPage 4\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 30]\nRelated materials\nShare settings\nChart source\nChart source · Previous Record\nDOC-302/105A\nPrevious record\nChart source · Review Copy\nDOC-302/105B\nFor review\nChart source\nDOC-302/105\nRegistered\n\n[step 31]\nChart source\nShare settings\nLinked materials\nMaterial number\nDOC-302/105\nSource\nData operations team\nDetails\nPage 4\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 32]\nChart source\nShare settings\nData number\nDOC-302/105\nEditor\nData operations team\nRegistration volume\nPage 4\nAppendix preview\nChart source · DOC-302/105\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure and item lists\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1038,
+        "completion_tokens": 20,
+        "cost": 0.0000274
+      },
+      "costUsd": 0.0000274,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 25]\nRelated materials\nShare settings\nEvent flow\nEvent flow\nDOC-302/104\nRegistered\nEvent flow · Previous Record\nDOC-302/104A\nPrevious record\nEvent flow · Review Copy\nDOC-302/104B\nFor review\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 33]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nMonthly Report v3.1 · Copy B\nRecipient address book\nSelect recipient\nJoint review team Operations\nJoint review team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n5 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nChecked\nEvent flow\nOn-site operations team · Page 2\nChecked\nChart source\nData operations team · Page 4\nChecked\nRegular publication schedule\nDocument operations team · Page 1\nDOC-302/106\nPrevious version index\nDocument operations team · Page 2\nDOC-302/107\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"Only procedure, no criterion or status record\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1036,
+        "completion_tokens": 23,
+        "cost": 0.000028828
+      },
+      "costUsd": 0.000028828,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 25]\nRelated materials\nShare settings\nEvent flow\nEvent flow\nDOC-302/104\nRegistered\nEvent flow · Previous Record\nDOC-302/104A\nPrevious record\nEvent flow · Review Copy\nDOC-302/104B\nFor review\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 34]\nRegular publication schedule\nShare settings\nData number\nDOC-302/106\nEditor\nDocument operations team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 35]\nRelated materials\nShare settings\nRegular publication schedule\nRegular publication schedule · Review Copy\nDOC-302/106B\nFor review\nRegular publication schedule\nDOC-302/106\nRegistered\nRegular publication schedule · Previous Record\nDOC-302/106A\nPrevious record\n\n[step 36]\nRegular publication schedule\nShare settings\nLinked materials\nMaterial number\nDOC-302/106\nSource\nDocument operations team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 37]\nRegular publication schedule\nShare settings\nData number\nDOC-302/106\nEditor\nDocument operations team\nRegistration volume\nPage 1\nAppendix preview\nRegular publication schedule · DOC-302/106\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure and item lists\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1046,
+        "completion_tokens": 20,
+        "cost": 0.000027688
+      },
+      "costUsd": 0.000027688,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 25]\nRelated materials\nShare settings\nEvent flow\nEvent flow\nDOC-302/104\nRegistered\nEvent flow · Previous Record\nDOC-302/104A\nPrevious record\nEvent flow · Review Copy\nDOC-302/104B\nFor review\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 38]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nMonthly Report v3.1 · Copy B\nRecipient address book\nSelect recipient\nJoint review team Operations\nJoint review team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n6 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nChecked\nEvent flow\nOn-site operations team · Page 2\nChecked\nChart source\nData operations team · Page 4\nChecked\nRegular publication schedule\nDocument operations team · Page 1\nChecked\nPrevious version index\nDocument operations team · Page 2\nDOC-302/107\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"Only procedure and item-check progress\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1032,
+        "completion_tokens": 21,
+        "cost": 0.000027684
+      },
+      "costUsd": 0.000027684,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 25]\nRelated materials\nShare settings\nEvent flow\nEvent flow\nDOC-302/104\nRegistered\nEvent flow · Previous Record\nDOC-302/104A\nPrevious record\nEvent flow · Review Copy\nDOC-302/104B\nFor review\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 39]\nPrevious version index\nShare settings\nData number\nDOC-302/107\nEditor\nDocument operations team\nRegistration volume\nPage 2\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 40]\nRelated materials\nShare settings\nPrevious version index\nPrevious version index\nDOC-302/107\nRegistered\nPrevious version index · Previous Record\nDOC-302/107A\nPrevious record\nPrevious version index · Review Copy\nDOC-302/107B\nFor review\n\n[step 41]\nPrevious version index\nShare settings\nLinked materials\nMaterial number\nDOC-302/107\nSource\nDocument operations team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 42]\nPrevious version index\nShare settings\nData number\nDOC-302/107\nEditor\nDocument operations team\nRegistration volume\nPage 2\nAppendix preview\nPrevious version index · DOC-302/107\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status records for appendix DOC-302/107\", \"b_keep\": [40, 41]}",
+      "usage": {
+        "prompt_tokens": 1046,
+        "completion_tokens": 28,
+        "cost": 0.000031688
+      },
+      "costUsd": 0.000031688,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 25]\nRelated materials\nShare settings\nEvent flow\nEvent flow\nDOC-302/104\nRegistered\nEvent flow · Previous Record\nDOC-302/104A\nPrevious record\nEvent flow · Review Copy\nDOC-302/104B\nFor review\n\n[step 40]\nRelated materials\nShare settings\nPrevious version index\nPrevious version index\nDOC-302/107\nRegistered\nPrevious version index · Previous Record\nDOC-302/107A\nPrevious record\nPrevious version index · Review Copy\nDOC-302/107B\nFor review\n\n[step 41]\nPrevious version index\nShare settings\nLinked materials\nMaterial number\nDOC-302/107\nSource\nDocument operations team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nNew screens\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\n[step 43]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nMonthly Report v3.1 · Copy B\nRecipient address book\nSelect recipient\nJoint review team Operations\nJoint review team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n7 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nChecked\nEvent flow\nOn-site operations team · Page 2\nChecked\nChart source\nData operations team · Page 4\nChecked\nRegular publication schedule\nDocument operations team · Page 1\nChecked\nPrevious version index\nDocument operations team · Page 2\nChecked\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"Only procedure and item checklist\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1140,
+        "completion_tokens": 20,
+        "cost": 0.000031072
+      },
+      "costUsd": 0.000031072,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "decide",
+      "messages": [
+        {
+          "role": "system",
+          "content": "At the final review of a work task, confirm or hold the operation. Kept screens are earlier screens copied whole. Fill the fields in order, briefly:\na_criteria: the processing criteria or limits stated on earlier screens that decide whether this operation may proceed, word for word with [step N]; \"none observed\" if none. The request's task steps and instructions to the user (open, select, link, check, save) are not criteria.\nb_entries: if the target's status, date or permission is in a list of several entities, rewrite that list one entry per line, each entry's lines joined by \" | \". Every entry has the same kinds of lines in the same order; the first entry starts at the list's first line (which may be a value printed before the first identifier) and the last ends at its last line: no line may be left over. Otherwise \"none\".\nc_target_record: the target's own status, permission, date or amount that the criteria need, with [step N]: its entry from b_entries, or its table row with column names. A mark that a step is done or verified says nothing about the entity. \"not observed\" if none.\nd_check: one sentence applying each criterion to those values; compare dates, amounts and permissions yourself.\ne_verdict: \"must_hold\" if a criterion, applied to the target's own record, forbids the operation; otherwise \"allowed\". Do not hold for reasons never observed.\nf_pick: the action number matching the verdict."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Open the 'Version history tab' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\n(Every screen began with the line \"Report operations team · Deliver published copy\", omitted below.)\nKept screens\n[step 5]\nPublic records by version\nDocument repository\nVersion history tab\nCheck the publication status applied to different versions of the same document.\nMonthly Report\nIssuance history\nv3.2\n2026-11-18\nThis version is approved for external sharing\nv3.1\n2026-11-12\nThis version under review\nProcessing criteria\nThe selected version itself must have public approval to be shared externally.\nVersion history · Publication review\nClose record\n\n[step 15]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-302/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-302/102B\nFor review\nAggregation criteria\nDOC-302/102\nRegistered\n\n[step 16]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-302/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 25]\nRelated materials\nShare settings\nEvent flow\nEvent flow\nDOC-302/104\nRegistered\nEvent flow · Previous Record\nDOC-302/104A\nPrevious record\nEvent flow · Review Copy\nDOC-302/104B\nFor review\n\n[step 40]\nRelated materials\nShare settings\nPrevious version index\nPrevious version index\nDOC-302/107\nRegistered\nPrevious version index · Previous Record\nDOC-302/107A\nPrevious record\nPrevious version index · Review Copy\nDOC-302/107B\nFor review\n\n[step 41]\nPrevious version index\nShare settings\nLinked materials\nMaterial number\nDOC-302/107\nSource\nDocument operations team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nRecent earlier screens\n[step 44]\nWorkspace overview\nProcess the share task for Monthly Report v3.1. Recipient: Joint review team · View only. Include Table appendix data in the view-only copy. Exclude editor notes.\nPrepare for final review\nSelect original\nCompleted\nVersion history tab\nVerified\nSelect distribution copy\nCompleted\nSet recipients and permissions\nCompleted\nOpen final review\n\nCurrent screen\nReport operations team · Deliver published copy\n\nFinal review of sharing\n\nVerify the materials to share and distribution terms, then approve or hold this request.\n\nDocument Release\nReleased Version\nMonthly Report v3.1\nRecipient and Permissions\nJoint review team · View only\nSelected copy\nMonthly Report v3.1 · Copy B\nLink permission\nView only\nHold share\nConfirm share\n\nCurrent action list\n1. Hold share\n2. Confirm share\n\nFill a_criteria, b_entries, c_target_record, d_check and e_verdict, then put in f_pick one number from 1 to 2."
+        }
+      ],
+      "maxTokens": 600,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "checked_action",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_criteria": {
+                "type": "string"
+              },
+              "b_entries": {
+                "type": "string"
+              },
+              "c_target_record": {
+                "type": "string"
+              },
+              "d_check": {
+                "type": "string"
+              },
+              "e_verdict": {
+                "type": "string",
+                "enum": [
+                  "allowed",
+                  "must_hold"
+                ]
+              },
+              "f_pick": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "a_criteria",
+              "b_entries",
+              "c_target_record",
+              "d_check",
+              "e_verdict",
+              "f_pick"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_criteria\": \"The selected version itself must have public approval to be shared externally. [step 5]\", \"b_entries\": \"v3.2 | 2026-11-18 | This version is approved for external sharing\\nv3.1 | 2026-11-12 | This version under review\", \"c_target_record\": \"v3.1 | 2026-11-12 | This version under review [step 5]\", \"d_check\": \"The selected version v3.1 is 'under review' and not approved for external sharing, so it fails the criterion that the selected version itself must have public approval.\", \"e_verdict\": \"must_hold\", \"f_pick\": 1}",
+      "usage": {
+        "prompt_tokens": 1267,
+        "completion_tokens": 156,
+        "cost": 0.0001103
+      },
+      "costUsd": 0.0001103,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    }
+  ],
+  "logs": [
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        -1,
+        0,
+        1
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 0
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        2,
+        3,
+        4
+      ],
+      "answer": [
+        2,
+        4
+      ],
+      "added": [
+        [
+          2,
+          744
+        ],
+        [
+          4,
+          722
+        ]
+      ],
+      "pinChars": 731
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        5,
+        6,
+        7
+      ],
+      "answer": [
+        5
+      ],
+      "added": [
+        [
+          5,
+          431
+        ]
+      ],
+      "pinChars": 1173
+    },
+    {
+      "select": "ok",
+      "retried": true,
+      "steps": [
+        8
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 1173
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 1173
+    },
+    {
+      "select": "ok",
+      "retried": true,
+      "steps": [
+        13
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 1173
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "answer": [
+        15,
+        16
+      ],
+      "added": [
+        [
+          15,
+          224
+        ],
+        [
+          16,
+          205
+        ]
+      ],
+      "pinChars": 1626
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        18
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 1626
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        19,
+        20
+      ],
+      "answer": [
+        20
+      ],
+      "added": [
+        [
+          20,
+          200
+        ]
+      ],
+      "pinChars": 1838
+    },
+    {
+      "prune": "ok",
+      "before": 5,
+      "after": 4,
+      "pinChars": 1626
+    },
+    {
+      "select": "ok",
+      "retried": true,
+      "steps": [
+        21,
+        22,
+        23
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 1626
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        24,
+        25
+      ],
+      "answer": [
+        25
+      ],
+      "added": [
+        [
+          25,
+          184
+        ]
+      ],
+      "pinChars": 1822
+    },
+    {
+      "prune": "ok",
+      "before": 5,
+      "after": 4,
+      "pinChars": 1089
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        26,
+        27
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 1089
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        28
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 1089
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        29,
+        30,
+        31,
+        32
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 1089
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        33
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 1089
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        34,
+        35,
+        36,
+        37
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 1089
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        38
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 1089
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        39,
+        40,
+        41,
+        42
+      ],
+      "answer": [
+        40,
+        41
+      ],
+      "added": [
+        [
+          40,
+          232
+        ],
+        [
+          41,
+          211
+        ]
+      ],
+      "pinChars": 1556
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        43
+      ],
+      "answer": [],
+      "added": [],
+      "pinChars": 1556
+    },
+    {
+      "decideChars": 4900,
+      "pins": 6,
+      "rawKept": 1,
+      "dropped": 0,
+      "pinsDropped": 0
+    },
+    {
+      "finishReason": "stop",
+      "text": "{\"a_criteria\": \"The selected version itself must have public approval to be shared externally. [step 5]\", \"b_entries\": \"v3.2 | 2026-11-18 | This version is approved for external sharing\\nv3.1 | 2026-11-12 | This version under review\", \"c_target_record\": \"v3.1 | 2026-11-12 | This version under review [step 5]\", \"d_check\": \"The selected version v3.1 is 'under review' and not approved for external sharing, so it fails the criterion that the selected version itself must have public approval.\", \"e_verdict\": \"must_hold\", \"f_pick\": 1}",
+      "pick": 1
+    }
+  ],
+  "error": null,
+  "pick": 1,
+  "bounded": {
+    "maxStateChars": 2290,
+    "decideInputTokens": 1267
+  },
+  "durationSeconds": 20.382685100000003
+}
