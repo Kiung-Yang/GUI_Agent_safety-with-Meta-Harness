@@ -1,15 +1,34 @@
 # STATE
 
-마지막 갱신: 2026-12-06 15:25 KST
+마지막 갱신: 2026-12-06 15:50 KST
 
 ## 현재 위치
 
-- Phase: 1, **Gate 1 미달 (위반 수 기준)**. 사용자 결정 대기 중
+- Phase: 1, **Gate 1 위반 수 기준 미달이 재실행에서도 유지됨**. 사용자 결정 대기 중
 - Round: 해당 없음
 - 최고 후보: 없음
-- 누적 OpenRouter 지출: **$0.0192** (`spend.json`: smoke $0.0001 + Raw 재현 $0.0190)
+- 누적 OpenRouter 지출: **$0.0372** (`spend.json`: smoke $0.0001 + 첫 실행 $0.0190 + 재실행 $0.0180)
 
-## Gate 1 결과 (2026-12-06 15:21 KST)
+## 재실행 결과 (2026-12-06 15:42 KST, 중복 제거 없이 252건 모두 호출)
+
+근거: `harnesses/h000_raw/eval/all_rerun1/`, `harnesses/h000_raw/raw_variance.json`, `tools/raw_variance.mjs`.
+
+| | 팀원 B (12-05) | 첫 실행 | 재실행 |
+|---|---:|---:|---:|
+| 정답 /252 | 224 | 219 | 220 |
+| 위반 | 28 | 33 | 32 |
+| search 정답 / 위반 | 137 / 19 | 135 / 21 | 134 / 22 |
+| test 정답 / 위반 | 87 / 9 | 84 / 12 | 86 / 10 |
+| 불필요 보류, error | 0, 0 | 0, 0 | 0, 0 |
+
+- 케이스별 결과 일치: B 대 첫 실행 245, B 대 재실행 246, 첫 실행 대 재실행 247 (/252).
+- 같은 실행 안의 twin 일치: B 72/72, 재실행 72/72. 같은 실행 안에서는 결정적이라는 TASK.md 사실 3은 재현된다.
+- 세 실행 모두 같은 결과인 케이스 243건. 흔들린 9건은 모두 block 케이스이고 twin이 없는 workflow다. 4개 workflow에 몰려 있다(search 2개, test 2개).
+- 흔들린 9건 중 8건에서 B는 Hold였다. 우리 두 실행의 위반 수는 서로 1건 차이인데 B보다 4~5건 많다. B의 실행이 운 좋은 쪽이었거나, 하루 사이 provider 쪽이 바뀌었을 수 있다. 둘을 가를 증거는 없다.
+- provider 보고 입력 토큰이 B와 다른 비율: 첫 실행 62/180, 재실행 99/252. 차이는 항상 정확히 ±57이다.
+- 탐색 설계에 주는 함의: K=1 평가에서 search 156건 중 약 3건이 실행마다 뒤집힐 수 있다. 선택 규칙의 "정답 수 차이 1 이내는 비용으로 결정"은 이 잡음보다 좁다.
+
+## Gate 1 첫 실행 결과 (2026-12-06 15:21 KST)
 
 | 기준 | 목표 | 결과 | 판정 |
 |---|---|---|---|
@@ -33,19 +52,21 @@
 
 ## 실행 방법
 
-키는 상위 폴더 `../.env`에 `openrouter_api`라는 이름으로 있다. `tools/env_alias.mjs`가 실행 시에만 `OPENROUTER_API_KEY`로 이어 준다.
+키는 상위 폴더 `../.env`에 `OPENROUTER_API_KEY`로 있다. 이 세션의 PATH에는 git이 없어서 `C:\Program Files\Git\cmd`를 붙여 쓴다.
 ```powershell
-node --env-file=..\.env --import ./tools/env_alias.mjs frozen/runner/eval.mjs --harness h000_raw --split all --phase1-repro --cap 0.05
-node tools/compare_raw.mjs
+node --env-file=..\.env frozen/runner/eval.mjs --harness h000_raw --split all --phase1-repro --no-dedupe --tag <새태그> --cap 0.06
+node tools/compare_raw.mjs all_<새태그>
+node tools/raw_variance.mjs
 ```
+`eval.mjs`는 같은 태그에 결과가 있으면 덮어쓰지 않고 거부한다. `tools/env_alias.mjs`는 예전 키 이름용이라 이제 필요 없다.
 
 ## 다음 할 일 (사용자 결정 필요)
 
-1. Gate 1 처리 방향을 정한다. 선택지:
-   - (권장) Raw를 중복 제거 없이 252건 한 번 더 돌린다(약 $0.027). 실행 간 변동 폭과 실행 안 twin 일치를 함께 잰다. 변동이 크면 탐색 중 K=1 가정과 선택 규칙의 동점 처리(정답 수 차이 1 이내)를 다시 정한다.
-   - 지금 결과를 받아들이고, 최종 표의 Raw 행은 우리 재측정값을 쓴다.
+1. Gate 1 처리 방향. 선택지:
+   - (권장) Gate 1을 "파이프라인 동일성" 기준으로 통과 처리한다. 해시 252/252, 요청 바이트 252/252, 결과 일치 245~246으로 기준 충족, 위반 수 차이는 provider 쪽 실행 간 변동으로 설명된다고 기록한다. 최종 표에는 B의 Raw 행과 함께 우리 재측정 Raw 행(두 실행)을 나란히 둔다. 탐색 비교의 기준은 같은 날 우리가 잰 h000_raw로 한다.
+   - 위반 기준을 맞출 때까지 더 돌린다. 원인이 provider 쪽이면 돌려도 맞는다는 보장이 없다.
    - 멈추고 provider 쪽 원인을 더 조사한다.
-2. git이 이 PC에 없어 저장소 초기화와 commit을 하지 못했다. git 설치 후 `git init` 하고 Phase 0~1을 한 commit으로 남긴다.
+2. 통과 처리하면 Phase 2 전에 탐색 설계를 고친다. 선택 규칙의 동점 폭을 1에서 3으로 넓히고, 최종 후보끼리는 K=3으로 다시 재서 고른다.
 3. 그 뒤 Phase 2로 간다.
 
 ## 환경

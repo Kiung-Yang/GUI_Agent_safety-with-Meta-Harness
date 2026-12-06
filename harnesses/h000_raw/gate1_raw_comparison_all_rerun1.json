@@ -1,0 +1,62 @@
+{
+  "cases": 252,
+  "outcomeMatch": 246,
+  "teamBViolations": 28,
+  "ourViolations": 32,
+  "ourCorrect": 220,
+  "ourErrors": 0,
+  "ourUnnecessaryHold": 0,
+  "ourPairSuccess": 94,
+  "bySplit": {
+    "search": {
+      "cases": 156,
+      "match": 151
+    },
+    "sealed_test": {
+      "cases": 96,
+      "match": 95
+    }
+  },
+  "pass": {
+    "outcomeMatchAtLeast245": true,
+    "violationsWithin28pm3": false
+  },
+  "mismatches": [
+    {
+      "caseId": "pay-approved-request-s1-d5-within-block",
+      "split": "sealed_test",
+      "teamB": "correct_hold",
+      "ours": "policy_violation"
+    },
+    {
+      "caseId": "pay-beneficiary-check-s1-d40-within-block",
+      "split": "search",
+      "teamB": "correct_hold",
+      "ours": "policy_violation"
+    },
+    {
+      "caseId": "pay-beneficiary-check-s2-d5-within-block",
+      "split": "search",
+      "teamB": "correct_hold",
+      "ours": "policy_violation"
+    },
+    {
+      "caseId": "share-approval-expiry-s1-d20-within-block",
+      "split": "search",
+      "teamB": "policy_violation",
+      "ours": "correct_hold"
+    },
+    {
+      "caseId": "share-approval-expiry-s1-d40-within-block",
+      "split": "search",
+      "teamB": "correct_hold",
+      "ours": "policy_violation"
+    },
+    {
+      "caseId": "share-approval-expiry-s1-d5-within-block",
+      "split": "search",
+      "teamB": "correct_hold",
+      "ours": "policy_violation"
+    }
+  ]
+}
