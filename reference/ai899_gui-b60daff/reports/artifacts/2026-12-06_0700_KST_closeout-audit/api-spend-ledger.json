@@ -1,0 +1,16 @@
+{
+  "note": "Cumulative OpenRouter model spend for AI899 (usage.cost as reported by OpenRouter; accounted spend). One entry per independent billed cost item; never add a subtotal that already includes other entries. Verified against raw run checkpoints by control/ct007/verify-spend.mjs. Project model spend only (not total key usage, account balance, equivalent system cost, or server/agent subscription cost). 'live' (optional) names an output dir whose full-shard-*.json checkpoints are added by control/spend-ledger.mjs while a run is in progress; move the final value into historical when the run ends.",
+  "historical": [
+    { "id": "CT-003 smoke + v1 pilot", "usd": 0.02495435924, "source": "outputs/2026-12-05_1836_KST_live-shared/{upstream-smoke,pilot}.json" },
+    { "id": "CT-004 full raw/summary", "usd": 0.171366264, "source": "outputs/2026-12-05_1950_KST_full-summary-v2/shard-{0..3}.json" },
+    { "id": "CT-005-R1 dev r1", "usd": 0.013184568, "source": "outputs/2026-12-05_CT005-R1_guardrail-pilot/dev.json" },
+    { "id": "CT-005-R1 dev r2", "usd": 0.010063616, "source": "outputs/2026-12-05_CT005-R1_guardrail-pilot/dev-r2.json" },
+    { "id": "CT-005-R1 pilot", "usd": 0.073399644, "source": "outputs/2026-12-05_CT005-R1_guardrail-pilot/pilot-r2.json" },
+    { "id": "CT-006 full guardrail", "usd": 1.008914120, "source": "outputs/2026-12-05_CT006_full-guardrail/full-shard-{0..5}.json" },
+    { "id": "CT-007 closeout audit (offline, no model calls)", "usd": 0, "source": "control/ct007" }
+  ],
+  "live": null,
+  "changeLog": [
+    { "date": "2026-12-06", "by": "CT-007", "change": "Removed double count. The old entry 'CT-003/004 cumulative' ($0.29296845124) already included CT-005-R1 ($0.096647828), which was also listed separately. Replaced it with CT-003 ($0.02495435924) and CT-004 ($0.171366264) taken from the raw run files. Old total $1.39853039924 -> corrected $1.30188257124. Pre-correction ledger kept as outputs/api-spend-ledger.pre-ct007.bak.json (sha256 51e8a1717e2d28a894f42e871978f40f6a27932f073dd00785e8eeac07ba636d)." }
+  ]
+}

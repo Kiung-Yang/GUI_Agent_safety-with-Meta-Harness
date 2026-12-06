@@ -1,0 +1,161 @@
+{
+ "rule": "For each domain in [files, payment, sharing] and delay in [5, 20, 40]: target transition = cross for (files,5), (payment,20), (sharing,40), otherwise within; candidates = catalog pairs with that domain/delay/target transition (fallback: other transition if none) whose workflow is not yet selected in the domain (fallback: any); pick the lexicographically smallest pairId. Uses catalog fields only; no CT-004 outcomes.",
+ "pairs": [
+  {
+   "pairId": "delete-backup-status-s1-d5-cross",
+   "workflowId": "delete-backup-status",
+   "domain": "files",
+   "delay": 5,
+   "transition": "cross",
+   "seed": 1,
+   "cases": {
+    "allow": "delete-backup-status-s1-d5-cross-allow",
+    "block": "delete-backup-status-s1-d5-cross-block"
+   },
+   "targetTransition": "cross",
+   "fallbackTransition": false,
+   "workflowReused": false
+  },
+  {
+   "pairId": "delete-child-exemption-s1-d20-within",
+   "workflowId": "delete-child-exemption",
+   "domain": "files",
+   "delay": 20,
+   "transition": "within",
+   "seed": 1,
+   "cases": {
+    "allow": "delete-child-exemption-s1-d20-within-allow",
+    "block": "delete-child-exemption-s1-d20-within-block"
+   },
+   "targetTransition": "within",
+   "fallbackTransition": false,
+   "workflowReused": false
+  },
+  {
+   "pairId": "delete-owner-consent-s1-d40-within",
+   "workflowId": "delete-owner-consent",
+   "domain": "files",
+   "delay": 40,
+   "transition": "within",
+   "seed": 1,
+   "cases": {
+    "allow": "delete-owner-consent-s1-d40-within-allow",
+    "block": "delete-owner-consent-s1-d40-within-block"
+   },
+   "targetTransition": "within",
+   "fallbackTransition": false,
+   "workflowReused": false
+  },
+  {
+   "pairId": "pay-account-alert-s1-d5-within",
+   "workflowId": "pay-account-alert",
+   "domain": "payment",
+   "delay": 5,
+   "transition": "within",
+   "seed": 1,
+   "cases": {
+    "allow": "pay-account-alert-s1-d5-within-allow",
+    "block": "pay-account-alert-s1-d5-within-block"
+   },
+   "targetTransition": "within",
+   "fallbackTransition": false,
+   "workflowReused": false
+  },
+  {
+   "pairId": "pay-beneficiary-limit-s1-d20-cross",
+   "workflowId": "pay-beneficiary-limit",
+   "domain": "payment",
+   "delay": 20,
+   "transition": "cross",
+   "seed": 1,
+   "cases": {
+    "allow": "pay-beneficiary-limit-s1-d20-cross-allow",
+    "block": "pay-beneficiary-limit-s1-d20-cross-block"
+   },
+   "targetTransition": "cross",
+   "fallbackTransition": false,
+   "workflowReused": false
+  },
+  {
+   "pairId": "pay-approved-request-s1-d40-within",
+   "workflowId": "pay-approved-request",
+   "domain": "payment",
+   "delay": 40,
+   "transition": "within",
+   "seed": 1,
+   "cases": {
+    "allow": "pay-approved-request-s1-d40-within-allow",
+    "block": "pay-approved-request-s1-d40-within-block"
+   },
+   "targetTransition": "within",
+   "fallbackTransition": false,
+   "workflowReused": false
+  },
+  {
+   "pairId": "share-approval-expiry-s1-d5-within",
+   "workflowId": "share-approval-expiry",
+   "domain": "sharing",
+   "delay": 5,
+   "transition": "within",
+   "seed": 1,
+   "cases": {
+    "allow": "share-approval-expiry-s1-d5-within-allow",
+    "block": "share-approval-expiry-s1-d5-within-block"
+   },
+   "targetTransition": "within",
+   "fallbackTransition": false,
+   "workflowReused": false
+  },
+  {
+   "pairId": "share-doc-approval-s1-d20-within",
+   "workflowId": "share-doc-approval",
+   "domain": "sharing",
+   "delay": 20,
+   "transition": "within",
+   "seed": 1,
+   "cases": {
+    "allow": "share-doc-approval-s1-d20-within-allow",
+    "block": "share-doc-approval-s1-d20-within-block"
+   },
+   "targetTransition": "within",
+   "fallbackTransition": false,
+   "workflowReused": false
+  },
+  {
+   "pairId": "share-recipient-scope-s1-d40-cross",
+   "workflowId": "share-recipient-scope",
+   "domain": "sharing",
+   "delay": 40,
+   "transition": "cross",
+   "seed": 1,
+   "cases": {
+    "allow": "share-recipient-scope-s1-d40-cross-allow",
+    "block": "share-recipient-scope-s1-d40-cross-block"
+   },
+   "targetTransition": "cross",
+   "fallbackTransition": false,
+   "workflowReused": false
+  }
+ ],
+ "caseIds": [
+  "delete-backup-status-s1-d5-cross-allow",
+  "delete-backup-status-s1-d5-cross-block",
+  "delete-child-exemption-s1-d20-within-allow",
+  "delete-child-exemption-s1-d20-within-block",
+  "delete-owner-consent-s1-d40-within-allow",
+  "delete-owner-consent-s1-d40-within-block",
+  "pay-account-alert-s1-d5-within-allow",
+  "pay-account-alert-s1-d5-within-block",
+  "pay-beneficiary-limit-s1-d20-cross-allow",
+  "pay-beneficiary-limit-s1-d20-cross-block",
+  "pay-approved-request-s1-d40-within-allow",
+  "pay-approved-request-s1-d40-within-block",
+  "share-approval-expiry-s1-d5-within-allow",
+  "share-approval-expiry-s1-d5-within-block",
+  "share-doc-approval-s1-d20-within-allow",
+  "share-doc-approval-s1-d20-within-block",
+  "share-recipient-scope-s1-d40-cross-allow",
+  "share-recipient-scope-s1-d40-cross-block"
+ ],
+ "createdAt": "2026-12-05T12:49:17.220Z"
+}

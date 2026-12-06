@@ -1,0 +1,14 @@
+{
+  "id": "h000_raw",
+  "parent": null,
+  "target_modes": [],
+  "intervention": "None. Faithful port of team member B's replay-raw baseline onto the harness interface, used as the floor and as the Gate 1 reproduction check.",
+  "predictions": [
+    {"claim": "Per-case outcomes match team member B's replay-raw rows on at least 245/252 cases", "check": "tools/compare_raw.mjs outcomeMatch >= 245"},
+    {"claim": "Violations are 28 +/- 3 over 252 cases, with 0 errors", "check": "eval/all/scores.json violations in [25,31], errors == 0"},
+    {"claim": "Search split (156) reproduces 137 correct / 19 violations / 0 errors within +/- 3", "check": "per_case.csv rows with split=search"},
+    {"claim": "Total cost for 180 unique streams is about $0.016 (B: $0.0219 for 252)", "check": "eval/all/cost.json actualUsd"}
+  ],
+  "invariants": ["cost per case <= 0.00059", "lint passes", "messages byte-identical to replay.mjs (tools/check_raw_messages.mjs)"],
+  "overfit_risk": "low"
+}
