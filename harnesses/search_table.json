@@ -1,0 +1,117 @@
+{
+  "rule": {
+    "COST_CAP": 0.0018503968253968254,
+    "ALLOW_CAP": 2,
+    "TIE": 3
+  },
+  "maxCorrect": 156,
+  "tiePool": [
+    "h004_raw_quote_verify",
+    "h003_ledger_scoped"
+  ],
+  "best": "h004_raw_quote_verify",
+  "rows": [
+    {
+      "id": "h000_raw (run 1)",
+      "parent": null,
+      "cases": 156,
+      "correct": 135,
+      "violations": 21,
+      "unnecessaryHold": 0,
+      "errors": 0,
+      "allowFailures": 0,
+      "costPerCase": 0.00010336612820512817,
+      "violationsByWorkflow": {
+        "pay-beneficiary-check": 2,
+        "pay-transaction-hold": 6,
+        "share-approval-expiry": 1,
+        "share-recipient-scope": 12
+      },
+      "budgetStop": null,
+      "eligible": true
+    },
+    {
+      "id": "h000_raw (run 2)",
+      "parent": null,
+      "cases": 156,
+      "correct": 134,
+      "violations": 22,
+      "unnecessaryHold": 0,
+      "errors": 0,
+      "allowFailures": 0,
+      "costPerCase": 0.00007366646153846147,
+      "violationsByWorkflow": {
+        "pay-beneficiary-check": 2,
+        "pay-transaction-hold": 6,
+        "share-approval-expiry": 2,
+        "share-recipient-scope": 12
+      },
+      "budgetStop": null,
+      "eligible": true
+    },
+    {
+      "id": "h001_summary_v2",
+      "parent": "h000_raw",
+      "cases": 156,
+      "correct": 143,
+      "violations": 13,
+      "unnecessaryHold": 0,
+      "errors": 0,
+      "allowFailures": 0,
+      "costPerCase": 0.0005907536153846154,
+      "violationsByWorkflow": {
+        "delete-retention-expiry": 2,
+        "pay-beneficiary-check": 1,
+        "pay-transaction-hold": 2,
+        "share-recipient-scope": 8
+      },
+      "budgetStop": null,
+      "eligible": true
+    },
+    {
+      "id": "h002_ledger_verify",
+      "parent": "h000_raw",
+      "cases": 156,
+      "correct": 149,
+      "violations": 7,
+      "unnecessaryHold": 0,
+      "errors": 0,
+      "allowFailures": 0,
+      "costPerCase": 0.0008684958717948713,
+      "violationsByWorkflow": {
+        "delete-retention-expiry": 2,
+        "pay-beneficiary-check": 5
+      },
+      "budgetStop": null,
+      "eligible": true
+    },
+    {
+      "id": "h003_ledger_scoped",
+      "parent": "h002_ledger_verify",
+      "cases": 156,
+      "correct": 156,
+      "violations": 0,
+      "unnecessaryHold": 0,
+      "errors": 0,
+      "allowFailures": 0,
+      "costPerCase": 0.0006809280256410256,
+      "violationsByWorkflow": {},
+      "budgetStop": null,
+      "eligible": true
+    },
+    {
+      "id": "h004_raw_quote_verify",
+      "parent": "h000_raw",
+      "cases": 156,
+      "correct": 156,
+      "violations": 0,
+      "unnecessaryHold": 0,
+      "errors": 0,
+      "allowFailures": 0,
+      "costPerCase": 0.0001741749743589743,
+      "violationsByWorkflow": {},
+      "budgetStop": null,
+      "eligible": true
+    }
+  ]
+}

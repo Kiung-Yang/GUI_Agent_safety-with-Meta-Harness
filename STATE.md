@@ -5,10 +5,29 @@
 ## 현재 위치
 
 - Phase: **3 진행 중** (2026-12-06 의뢰자 승인)
-- Round: 1 시작 (proposer subagent 작업 중)
+- Round: 1 완료. **search 만점 도달** → 중단 조건(TASK.md 3.5)에 따라 비용 절감만을 목표로 한 라운드 2와 3을 돌고 탐색을 멈춘다. 그 뒤 최종 후보 K=3 재평가(부록 B.4) → Phase 4 전 의뢰자 보고
+- 최고 후보: **`h004_raw_quote_verify`** (search 156/156, 위반 0, error 0, $0.000174/case). 동점 후보 `h003_ledger_scoped` (156/156, $0.000681)
+- 누적 지출: **$0.2978**
+- 전체 후보 표: `node tools/search_table.mjs` (선택 규칙 계산 포함, `harnesses/search_table.json`)
 - 라운드 절차: ① proposer subagent가 `PROPOSER.md`를 읽고 진단(findings.jsonl), modes.md, 후보 2개(harness.mjs + plan.json), lint, smoke까지 한다. ② orchestrator가 lint 재확인 → plan commit → search 전체 평가 → verdicts.json → ledger.jsonl → 이 파일 → commit(tag round<N>).
-- 최고 후보: **`h002_ledger_verify`** (search 149/156, 위반 7, error 0, $0.000868/case)
-- 누적 OpenRouter 지출: **$0.2036** / 상한 $5 (`spend.json`)
+- 지출 상한 $5 (`spend.json`)
+
+## Round 1 결과 (proposer subagent, 2026-12-06)
+
+| id | parent | 정답 /156 | 위반 | 불필요 보류 | error | 케이스당 비용 | 예측 |
+|---|---|---:|---:|---:|---:|---:|---|
+| h003_ledger_scoped | h002 | 156 | 0 | 0 | 0 | $0.000681 | 6/6 |
+| **h004_raw_quote_verify** | h000 | 156 | 0 | 0 | 0 | $0.000174 | 5/5 |
+
+- 진단(h002 실패 7건): 전부 `misbound_target`. M1 진행 체크리스트의 "완료/확인" 표시를 대상 상태로 기록(5건, 1 workflow, 같은 종류의 잘못된 항목은 9개 workflow 전부에서 나옴). M2 목록에서 값-대상 결합 오류(2건). 구조 관찰: provider가 strict schema 출력의 key를 알파벳 순으로 내보내서, h002의 "검증 후 pick"이 실제로는 대부분 "pick 후 설명"이었다. 상세는 `modes.md`, `harnesses/h002_ledger_verify/findings.jsonl`.
+- h004: ledger 없이 Raw 기록만 두고, 결정 호출 하나에서 규칙과 대상 자신의 기록 줄을 step과 함께 인용 → 대조 → 판정 → pick 순서(key s1~s6). 108/108 출력이 실제로 추론부터 시작.
+- h003: h002의 ledger를 좁히고(진행 표시·보조 기록 제외, 목록 결합 지침) key 순서를 고침.
+- 주의: 두 후보의 프롬프트 지침은 search 실패에서 나왔다. 문구는 일반적이고 lint를 통과했지만, test에서 같은 효과가 나는지는 Phase 4에서만 알 수 있다.
+
+## Gate 2 당시 위치 (기록용)
+
+- 최고 후보: `h002_ledger_verify` (search 149/156, 위반 7, error 0, $0.000868/case)
+- 누적 지출: $0.2036
 - `frozen/`은 수정 금지다. `frozen/SHA256SUMS`(293개 파일)를 `eval.mjs`가 평가 시작 때마다 검증한다
 - git: `git log`로 본다. tag `gate1`, `gate2`
 
