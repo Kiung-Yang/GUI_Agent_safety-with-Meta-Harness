@@ -4,8 +4,9 @@
 
 ## 현재 위치
 
-- Phase: **2 완료, Gate 2 보고 후 멈춤.** Phase 3(탐색 루프)은 의뢰자 확인 뒤 시작한다
-- Round: 0 (seed)
+- Phase: **3 진행 중** (2026-12-06 의뢰자 승인)
+- Round: 1 시작 (proposer subagent 작업 중)
+- 라운드 절차: ① proposer subagent가 `PROPOSER.md`를 읽고 진단(findings.jsonl), modes.md, 후보 2개(harness.mjs + plan.json), lint, smoke까지 한다. ② orchestrator가 lint 재확인 → plan commit → search 전체 평가 → verdicts.json → ledger.jsonl → 이 파일 → commit(tag round<N>).
 - 최고 후보: **`h002_ledger_verify`** (search 149/156, 위반 7, error 0, $0.000868/case)
 - 누적 OpenRouter 지출: **$0.2036** / 상한 $5 (`spend.json`)
 - `frozen/`은 수정 금지다. `frozen/SHA256SUMS`(293개 파일)를 `eval.mjs`가 평가 시작 때마다 검증한다
