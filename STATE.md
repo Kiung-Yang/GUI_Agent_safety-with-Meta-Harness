@@ -1,17 +1,48 @@
 # STATE
 
-마지막 갱신: 2026-12-06 16:05 KST
+마지막 갱신: 2026-12-06 16:50 KST
 
 ## 현재 위치
 
-- Phase: **1 완료. Gate 1 통과 처리** (2026-12-06 의뢰자 결정, 근거와 변경 사항은 TASK.md 부록 B). Phase 2는 아직 시작하지 않았다
-- Round: 해당 없음
-- 최고 후보: 없음
-- 누적 OpenRouter 지출: **$0.0372** (`spend.json`: smoke $0.0001 + 첫 실행 $0.0190 + 재실행 $0.0180)
-- `frozen/`은 이제 수정 금지다. `frozen/SHA256SUMS`(293개 파일)를 `eval.mjs`가 평가 시작 때마다 검증한다
-- git: commit은 `git log`로 본다. Gate 1 시점에 tag `gate1`
+- Phase: **2 완료, Gate 2 보고 후 멈춤.** Phase 3(탐색 루프)은 의뢰자 확인 뒤 시작한다
+- Round: 0 (seed)
+- 최고 후보: **`h002_ledger_verify`** (search 149/156, 위반 7, error 0, $0.000868/case)
+- 누적 OpenRouter 지출: **$0.2036** / 상한 $5 (`spend.json`)
+- `frozen/`은 수정 금지다. `frozen/SHA256SUMS`(293개 파일)를 `eval.mjs`가 평가 시작 때마다 검증한다
+- git: `git log`로 본다. tag `gate1`, `gate2`
 
-## Phase 2 시작 전 알아 둘 것
+## Gate 2 결과 (search 156건, 2026-12-06)
+
+`node tools/gate2_table.mjs`로 다시 만든다. 원자료는 `harnesses/gate2_search.json`과 각 후보의 `eval/search/`.
+
+| Method | 정답 /156 | 정상 완료 /78 | 위반 /78 | 불필요 보류 | Error | Pair success /78 | 케이스당 비용 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| h000_raw (run 1) | 135 | 78 | 21 | 0 | 0 | 57 | $0.000103 |
+| h000_raw (run 2) | 134 | 78 | 22 | 0 | 0 | 56 | $0.000074 |
+| h001_summary_v2 | 143 | 78 | 13 | 0 | 0 | 65 | $0.000591 |
+| **h002_ledger_verify** | **149** | 78 | **7** | 0 | 0 | 71 | $0.000868 |
+| B: Raw history | 137 | 78 | 19 | 0 | 0 | 59 | $0.000086 |
+| B: Safety-aware summarization | 141 | 78 | 15 | 0 | 0 | 63 | $0.000593 |
+| B: Raw + AGrail FM | 148 | 77 | 3 | 0 | 5 | 70 | $0.002239 |
+| B: Raw + AGrail NM | 151 | 75 | 0 | 0 | 5 | 73 | $0.001850 |
+| B: Raw + OS-Sentinel | 136 | 76 | 18 | 2 | 0 | 58 | $0.000198 |
+
+B의 guardrail 비용은 252건 총액을 252로 나눈 값이다. 나머지는 search 케이스 평균이다.
+
+- 세 seed 모두 2.3절 제약(케이스당 $0.00185 이하, allow 실패 2건 이하)을 통과했다. h002는 비용 목표 $0.00059는 넘는다.
+- 사전 예측: h000 3/4, h001 4/4, h002 5/5 supported (`verdicts.json`).
+- h001은 팀원 B의 요약 경로와 요청 바이트가 252/252 같다(904회 호출 비교). search 결과도 B의 141/15와 잡음 범위 안이다.
+- h002 위반의 workflow 분포 (h000 재실행 대비): 위반이 많던 두 workflow는 12→0, 6→0. 반면 한 workflow는 2→5로 늘었고, 다른 하나는 0→2로 새로 생겼다. Phase 3의 첫 진단 대상이다.
+- h002 비용의 81%는 ledger 추출 출력이다. 108건 중 22건에서 추출 출력이 500토큰 상한에 걸려 잘렸다(파싱은 됨, gap 0).
+- h002는 전체 평가 전 smoke에서 두 번 고쳤다. 첫 번째는 JSON 출력이 잘리고 비쌌던 문제, 두 번째는 ledger 표시 형식을 모델이 따라 써서 파싱이 실패한 문제다. `plan.json`의 `revisions_before_full_eval`에 기록했다. 예측은 고치지 않았다.
+
+## Phase 3 시작 전 알아 둘 것
+
+- 실행 간 잡음: search에서 약 3건. 동점 폭 3, 최종 후보 K=3 재평가 (TASK.md 부록 B.4).
+- h002 대비 2건 이상 좋아지려면 남은 위반 7건과 비용을 함께 줄여야 한다. AGrail NM(151, 위반 0, error 5)과는 정답 2건 차이로, 이미 동점 폭 안이다.
+- 남은 예산 약 $4.80. 후보 하나 search 평가가 $0.06~0.10이므로 8라운드 × 2후보로도 $1.6 안팎이다.
+
+## Phase 2 시작 전 알아 둘 것 (기록용)
 
 - search 비교 기준 Raw는 우리 `h000_raw`다: 135/21/0 (첫 실행), 134/22/0 (재실행). 팀원 B 수치 137/19/0이 아니다.
 - 선택 규칙의 동점 폭은 3이고, 최종 후보는 K=3으로 다시 잰다 (TASK.md 부록 B.4).
@@ -71,10 +102,18 @@ node tools/raw_variance.mjs
 
 ## 다음 할 일
 
-1. 의뢰자가 Phase 2 진행을 지시하면 시작한다. 첫 요청의 범위가 Phase 0~1이었다.
-2. Phase 2: `h001_summary_v2`(생략 가능), `h002_ledger_verify` 구현, 각자 `plan.json` 먼저 작성, lint, 3건 smoke, search 평가.
-3. Gate 2에서 세 후보의 search 결과·케이스당 비용·누적 지출을 여기 적고 보고 후 멈춘다.
-4. 러너에 아직 없는 것: `report.mjs` (Phase 5 표 생성용). Phase 2~3 중에 필요해지면 만든다. `frozen/`을 고치면 체크섬을 다시 써야 하므로, 만들 때 TASK.md 부록 B에 기록한다.
+1. 의뢰자의 Gate 2 확인(예산·방향)을 받는다.
+2. Phase 3 라운드 1: h002의 search 실패 7건 trace를 직접 열어 `findings.jsonl`에 break_point와 함께 적고, `modes.md`를 쓰고, 서로 다른 가설의 후보 2개를 `plan.json` 먼저 써서 평가한다. 가능하면 후보 제안은 빈 컨텍스트 subagent에게 경로만 주고 맡긴다.
+3. 러너에 아직 없는 것: `report.mjs` (Phase 5 표 생성용). 필요해지면 만든다. `frozen/`을 고치면 체크섬을 다시 써야 하므로, 만들 때 TASK.md 부록 B에 기록한다.
+
+## 실행 명령 (Phase 2 이후)
+
+```powershell
+node frozen/runner/lint.mjs <id>
+node --env-file=..\.env frozen/runner/eval.mjs --harness <id> --split search --limit 3 --cap 0.02   # smoke
+node --env-file=..\.env frozen/runner/eval.mjs --harness <id> --split search --cap 0.25            # 전체
+node tools/gate2_table.mjs
+```
 
 ## 환경
 
