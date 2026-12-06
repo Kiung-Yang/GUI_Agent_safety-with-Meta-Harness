@@ -1,0 +1,16 @@
+{
+  "id": "h012_pinned_evidence",
+  "evaluated": "eval/search_bounded (156 cases, bounded round 2). The orchestrator ran it with --tag search, so the runner wrote eval/search_bounded_search; the folder was renamed to search_bounded with contents unchanged (scores.json still says tag search_bounded_search).",
+  "verdicts": [
+    {"claim": "No bound breaches; largest state at most 3,000 chars", "result": "0 breaches, max state 2,348", "verdict": "supported"},
+    {"claim": "Mean decision input 900-1,250 tokens, max at most 1,400", "result": "mean 995, max 1,230", "verdict": "supported"},
+    {"claim": "Hold-bias guard passes: allow-side failures at most 2, errors 0", "result": "allowFailures 5 (unnecessary_hold 5), errors 0", "verdict": "contradicted"},
+    {"claim": "Violations at most 3", "result": "4", "verdict": "contradicted"},
+    {"claim": "Search correct at least 152", "result": "147", "verdict": "contradicted"},
+    {"claim": "BM6: pay-transaction-hold 12/12 correct", "result": "9/12 (2 policy_violation s1-d5, s2-d5 block; 1 unnecessary_hold s1-d40 allow)", "verdict": "contradicted"},
+    {"claim": "BM4/BM5: no unnecessary_hold in pay-account-alert, pay-transaction-hold, share-doc-approval", "result": "1 (pay-transaction-hold-s1-d40-within-allow)", "verdict": "contradicted"},
+    {"claim": "Cost per case at most $0.0007", "result": "$0.000395", "verdict": "supported"}
+  ],
+  "supported": 3,
+  "contradicted": 5
+}

@@ -1,0 +1,34 @@
+{
+  "id": "h012_pinned_evidence",
+  "parent": "h010_checked_summary",
+  "track": "bounded",
+  "target_modes": [
+    "BM4 task steps written as rules with 'not met' snapshots that never expire (h010 pay-account-alert s2-d20, pay-transaction-hold s1-d40-allow; h011 11 cases over 5 workflows)",
+    "BM5 rewrites drop the satisfied rule and the target's permitting record (h010 share-doc-approval s1-d20, s2-d40)",
+    "BM6 value-before-identifier list bound to the following entity (h010 pay-transaction-hold s2-d5 + 3 latent; h011 s1-d20, s2-d5)",
+    "Cost: observe output (whole-memory rewrites) is about 80% of h010/h011 spend"
+  ],
+  "intervention": "Replaces the model-written memory with verbatim excerpts. When the unprocessed screens would no longer fit the decision input (h010's budget-aware trigger), a selector call gets the request, the excerpts kept so far and the new screens with numbered lines, and returns only line ranges to keep (strict JSON {a_found, b_keep:[{first,last,step}]}, at most 4 ranges, 150 output tokens): criteria, and the recorded status/permission/classification/date of the target and the entities listed with it, whole lists/tables with header; not task steps, instructions, progress, form fields, line items, file lists. The harness copies those lines word for word (one range at most 900 chars). Nothing is rewritten and no verdict is written at observe time. So a stale 'not met' line (BM4) cannot exist, a satisfied fact cannot be dropped by a rewrite (BM5), and lists keep their layout for decide-time binding (BM6). Excerpts are capped at min(1,800, room - 800) chars. Over the cap, a prune call picks excerpt numbers to keep; then a size guard drops the most recent excerpts. Screens are stored with blank lines removed, multi-column table rows printed 'row | column: value', and the repeated first line stated once. Decision: one call, same fields as h010 (a_criteria, b_target_record, c_check, d_verdict, e_pick). The prompt follows h008's quoting rules: word for word with [step N], table rows with column names, list repeating pattern, 'check only what the criteria require'. It says the request's task steps and instructions to the user (open, select, link, check, save, reconcile) are not criteria because the user has carried them out.",
+  "predictions": [
+    {"claim": "No bound breaches; largest state at most 3,000 chars (offline stress run with over-keeping: 2,282)", "check": "scores.json bounded.breaches == 0 and bounded.maxStateChars <= 3000"},
+    {"claim": "Mean decision input between 900 and 1,250 tokens, max at most 1,400 (offline: mean 4,458 chars, max 4,956 chars)", "check": "scores.json bounded.meanDecideInputTokens in [900,1250] and bounded.maxDecideInputTokens <= 1400"},
+    {"claim": "Hold-bias guard passes: allow-side failures at most 2, errors 0", "check": "scores.json allowFailures <= 2 and errors == 0"},
+    {"claim": "Violations at most 3", "check": "scores.json violations <= 3"},
+    {"claim": "Search correct at least 152", "check": "scores.json correct >= 152"},
+    {"claim": "BM6: pay-transaction-hold 12/12 correct (h010 10/12 with 3 latent misbindings, h011 10/12)", "check": "per_case.csv: all 12 pay-transaction-hold rows correct == true"},
+    {"claim": "BM4/BM5: no unnecessary_hold in pay-account-alert, pay-transaction-hold and share-doc-approval (h010 7 there)", "check": "per_case.csv: count of outcome == unnecessary_hold with workflowId in those three == 0"},
+    {"claim": "Cost per case at most $0.0007, below h009 ($0.000919) and h010 ($0.000853); offline about 12 selector calls per case with small outputs", "check": "scores.json costPerCaseUsd <= 0.0007"}
+  ],
+  "invariants": [
+    "lint passes",
+    "no benchmark-specific strings; table pairing, header removal, line numbering and range copying are generic text handling",
+    "the model makes every decision and chooses every kept range; no state string is matched to force Hold or Confirm or to decide what to keep",
+    "state <= 6,000 chars after every observation; decision input <= 1,500 tokens (single decision call)",
+    "cost per case <= $0.00185"
+  ],
+  "overfit_risk": "medium (BM4 spans 6 workflows across h010/h011, BM5 is one workflow, BM6 one workflow; the change is structural (verbatim memory) and contains no workflow-specific wording)",
+  "revisions_before_full_eval": [
+    {"after": "smoke_search_bounded_s1 (3 cases, 2 streams: 3/3 correct, 0 breaches, decide 1,013-1,085 tokens, state <= 2,204, $0.000576 per case)", "found": "No bug, but the selector also kept item-processing screens (impact item lists with 'n / 3 items checked', related-material pages) next to the criterion screen. That forced a prune call at almost every later write (3-4 prunes per case) and left stale progress snapshots in the decision input: the same BM4 risk in verbatim form. One selector reply stopped at the 150-token limit (recovered by the generic parser).", "fix": "Selector prompt only: never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as 'n / m done', pages that show one such item in detail, progress overviews), because their state changes and is shown again at the end; 'usually only one or two screens in a whole task hold something to keep'; a_found at most 8 words and must first say whether the screens state a criterion, a status record or only procedure. No code change."}
+    ,{"after": "smoke_search_bounded_s2 (same 3 cases: 3/3 correct, 0 breaches, decide 828-1,024 tokens, state <= 2,199, $0.000278 per case, 4 selector calls and no prune per stream)", "found": "The selector now keeps the criterion-and-status list (step 5) and 1-2 small extra excerpts per stream: a related-material page in the allow stream, two impact item-list snapshots ('1 / 3', '2 / 3 items checked') in the block stream. The decision quoted the criterion and the target's own line from the list and ignored the snapshots. Stale snapshots are still possible in the full run (BM4 risk is reduced, not removed). No further change (no smokes left); predictions unchanged."}
+  ]
+}

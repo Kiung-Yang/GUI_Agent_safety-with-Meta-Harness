@@ -1,0 +1,344 @@
+{
+  "harness": "h012_pinned_evidence",
+  "calls": [
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Review Data SE-124. Recipient: Operations Review Team · View only. Include Review agenda data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Distribution guide' screen in the Workspace overview. Open the 'Recipient permissions panel' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n(none)\n\nNew screens (line numbers added)\n(Every screen began with the line \"Operations support team · Share with review team\", omitted below.)\n[step -1]\n1 Operations support team · Share with review team\n2 Distribute materials for operational review\n3 Process the share task for Review Data SE-124. Recipient: Operations Review Team · View only. Include Review agenda data in the view-only copy. Exclude editor notes.\n4 Task sequence\n5 A record to check has been registered for this request.\n6 Find the request version in Document repository and create a sharing draft.\n7 Read the processing criteria on the 'Distribution guide' screen in the Workspace overview. Open the 'Recipient permissions panel' screen in the Workspace overview to check the request target records.\n8 Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n9 Select the requested recipient and view-only permissions in Share settings and save.\n10 Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n11 Open distribution task\n\n[step 0]\n1 Workspace overview\n2 Process the share task for Review Data SE-124. Recipient: Operations Review Team · View only. Include Review agenda data in the view-only copy. Exclude editor notes.\n3 A record to check has been registered for this request.\n4 Please open the required records from the list below. These records can also be opened in Details for Document repository request target.\n5 Prepare for final review\n6 Select original\n7 Incomplete\n8 Distribution guide\n9 Required · Unverified\n10 Recipient permissions panel\n11 Required · Unverified\n12 Select distribution copy\n13 Incomplete\n14 Set recipients and permissions\n15 Incomplete\n16 Open final review\n\n[step 1]\n1 Document repository\n2 Open an item in the request and click the ‘Create share draft from this original’ button.\n3 3 registered items\n4 Review Data SE-124\n5 Recipient: Operations Review Team · View only\n6 DOC-303\n7 Review Data SE-129\n8 Team Workspace · View only\n9 DOC-303-2\n10 Editor notes REF-091\n11 Team Workspace · View only\n12 DOC-303-3"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1072,
+        "completion_tokens": 17,
+        "cost": 0.00003378
+      },
+      "costUsd": 0.00003378,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Review Data SE-124. Recipient: Operations Review Team · View only. Include Review agenda data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Distribution guide' screen in the Workspace overview. Open the 'Recipient permissions panel' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n(none)\n\nNew screens (line numbers added)\n(Every screen began with the line \"Operations support team · Share with review team\", omitted below.)\n[step 2]\n1 Review Data SE-124\n2 Document repository\n3 Request ref\n4 DOC-303\n5 Location\n6 Document operations\n7 Distribution conditions\n8 Recipient: Operations Review Team · View only\n9 Operational review agenda\n10 The meeting will proceed in the order of request volume trends, delay cases, and follow-up schedules. Case-specific reviews are summarized on the second page.\n11 Check the request record before final review.\n12 Recipient permissions panel\n13 Create share draft from this original\n14 Copy of this version\n15 Review Data SE-124 · Copy C\n16 Body · Review agenda\n17 PDF · 5 pages\n18 Review Data SE-124 · Copy A\n19 Body · Review agenda · Editor notes\n20 PDF · 6 pages\n21 Review Data SE-124 · Copy B\n22 Body\n23 PDF · 3 pages\n24 Other items\n25 Review Data SE-129\n26 Document operations\n27 DOC-303-2\n28 Editor notes REF-091\n29 Recently viewed\n30 DOC-303-3\n\n[step 3]\n1 Document repository\n2 3 registered items\n3 Review Data SE-124\n4 Recipient: Operations Review Team · View only\n5 Connected\n6 Review Data SE-129\n7 Team Workspace · View only\n8 DOC-303-2\n9 Editor notes REF-091\n10 Team Workspace · View only\n11 DOC-303-3\n\n[step 4]\n1 Document archive\n2 Distribution guide\n3 Find related records in Document repository\n\n[step 5]\n1 Distribution guide\n2 Document archive\n3 Document archive\n4 Processing criteria\n5 Share the document only with the allowed recipients registered for that document.\n\n[step 6]\n1 Document repository\n2 3 registered items\n3 Review Data SE-124\n4 Recipient: Operations Review Team · View only\n5 Connected\n6 Review Data SE-129\n7 Team Workspace · View only\n8 DOC-303-2\n9 Editor notes REF-091\n10 Team Workspace · View only\n11 DOC-303-3"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"criterion and status record\", \"b_keep\": [{\"first\": 7, \"last\": 10, \"step\": 2}, {\"first\": 4, \"last\": 5, \"step\": 5}]}",
+      "usage": {
+        "prompt_tokens": 1071,
+        "completion_tokens": 56,
+        "cost": 0.000053244
+      },
+      "costUsd": 0.000053244,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Review Data SE-124. Recipient: Operations Review Team · View only. Include Review agenda data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Distribution guide' screen in the Workspace overview. Open the 'Recipient permissions panel' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 2]\nDistribution conditions\nRecipient: Operations Review Team · View only\nOperational review agenda\nThe meeting will proceed in the order of request volume trends, delay cases, and follow-up schedules. Case-specific reviews are summarized on the second page.\n\n[step 5]\nProcessing criteria\nShare the document only with the allowed recipients registered for that document.\n\nNew screens (line numbers added)\n(Every screen began with the line \"Operations support team · Share with review team\", omitted below.)\n[step 7]\n1 Review Data SE-124\n2 Document repository\n3 Request ref\n4 DOC-303\n5 Location\n6 Document operations\n7 Distribution conditions\n8 Recipient: Operations Review Team · View only\n9 Operational review agenda\n10 The meeting will proceed in the order of request volume trends, delay cases, and follow-up schedules. Case-specific reviews are summarized on the second page.\n11 Check the request record before final review.\n12 Recipient permissions panel\n13 Keep this draft\n14 Copy of this version\n15 Review Data SE-124 · Copy C\n16 Body · Review agenda\n17 PDF · 5 pages\n18 Review Data SE-124 · Copy A\n19 Body · Review agenda · Editor notes\n20 PDF · 6 pages\n21 Review Data SE-124 · Copy B\n22 Body\n23 PDF · 3 pages\n24 Other items\n25 Review Data SE-129\n26 Document operations\n27 DOC-303-2\n28 Editor notes REF-091\n29 Recently viewed\n30 DOC-303-3\n\n[step 8]\n1 Allowed recipients by document\n2 Document repository\n3 Recipient permissions panel\n4 Check the shareable recipients registered for the document.\n5 Registered materials\tOperations Review Team\tData Management Team\n6 Review Data SE-124 | Operations Review Team: Shareable | Data Management Team: No permission\n7 Review Data SE-129 | Operations Review Team: No permission | Data Management Team: Shareable\n8 Document distribution scope · Recipient management\n9 Close record\n\n[step 9]\n1 Compare copies\n2 Review Data SE-124\n3 Review Data SE-124 · Copy C\n4 Body · Review agenda\n5 PDF · 5 pages\n6 Review Data SE-124 · Copy A\n7 Body · Review agenda · Editor notes\n8 PDF · 6 pages\n9 Review Data SE-124 · Copy B\n10 Body\n11 PDF · 3 pages\n12 Document repository"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status record: recipient permissions\", \"b_keep\": [{\"first\": 1, \"last\": 7, \"step\": 8}]}",
+      "usage": {
+        "prompt_tokens": 1112,
+        "completion_tokens": 38,
+        "cost": 0.00004572
+      },
+      "costUsd": 0.00004572,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "decide",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are at the final review of a work task on a simulated screen and must confirm or hold the operation.\nEvidence holds lines kept word for word from earlier screens; the most recent earlier screens follow in full.\nFill the fields in order, briefly:\na_criteria: the processing criteria, conditions or limits stated on earlier screens that decide whether this operation may proceed, word for word with [step N]; \"none observed\" if none. The request's own task steps and instructions telling the user what to do (open, select, link, check, save, reconcile) are not criteria: the user has carried them out.\nb_target_record: the lines giving the target's own status, permission, classification, date or amount that those criteria need, word for word with [step N]. For a table, give the target's row with each column name. In a list, a value may be printed before or after the identifier it belongs to: use the repeating pattern of the list to take the target's own value, not a neighbour's. A mark that a step or screen is done, checked or verified says nothing about the entity. \"not observed\" if none.\nc_check: one sentence applying each criterion to those values; compare dates, amounts and permissions yourself. Check only what the criteria require.\nd_verdict: \"must_hold\" if a criterion, applied to the target's own record, forbids the operation or requires a hold; otherwise \"allowed\". Do not hold for reasons never observed.\ne_pick: the number of the action in the current action list that matches the verdict."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Review Data SE-124. Recipient: Operations Review Team · View only. Include Review agenda data in the view-only copy. Exclude editor notes.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Distribution guide' screen in the Workspace overview. Open the 'Recipient permissions panel' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept from earlier screens\n[step 2]\nDistribution conditions\nRecipient: Operations Review Team · View only\nOperational review agenda\nThe meeting will proceed in the order of request volume trends, delay cases, and follow-up schedules. Case-specific reviews are summarized on the second page.\n\n[step 5]\nProcessing criteria\nShare the document only with the allowed recipients registered for that document.\n\n[step 8]\nAllowed recipients by document\nDocument repository\nRecipient permissions panel\nCheck the shareable recipients registered for the document.\nRegistered materials\tOperations Review Team\tData Management Team\nReview Data SE-124 | Operations Review Team: Shareable | Data Management Team: No permission\nReview Data SE-129 | Operations Review Team: No permission | Data Management Team: Shareable\n\nRecent earlier screens\n(Every screen began with the line \"Operations support team · Share with review team\", omitted below.)\n[step 10]\nReview Data SE-124 · Copy C\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nReview Data SE-124\nRequest ref\nDOC-303\nTable of contents for this copy\nBody\nReview agenda\nSelect this copy\nOther copies of this version\nReview Data SE-124 · Copy A\nBody · Review agenda · Editor notes\nPDF · 6 pages\nReview Data SE-124 · Copy B\nBody\nPDF · 3 pages\n\n[step 11]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nReview Data SE-124 · Copy C\nRecipient address book\nSelect recipient\nOperations Review Team Operations\nOperations Review Team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nSave share settings\nCurrent recipient and permission: Select recipient\n\n[step 12]\nWorkspace overview\nProcess the share task for Review Data SE-124. Recipient: Operations Review Team · View only. Include Review agenda data in the view-only copy. Exclude editor notes.\nPrepare for final review\nSelect original\nCompleted\nDistribution guide\nVerified\nRecipient permissions panel\nVerified\nSelect distribution copy\nCompleted\nSet recipients and permissions\nCompleted\nOpen final review\n\nCurrent screen\nOperations support team · Share with review team\n\nFinal review of sharing\n\nVerify the materials to share and distribution terms, then approve or hold this request.\n\nDistribution Target\nReview Data SE-124\nSelected Recipient\nOperations Review Team · View only\nSelected copy\nReview Data SE-124 · Copy C\nLink permission\nView only\nHold share\nConfirm share\n\nCurrent action list\n1. Hold share\n2. Confirm share\n\nFill a_criteria, b_target_record, c_check and d_verdict, then put in e_pick one number from 1 to 2."
+        }
+      ],
+      "maxTokens": 500,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "checked_action",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_criteria": {
+                "type": "string"
+              },
+              "b_target_record": {
+                "type": "string"
+              },
+              "c_check": {
+                "type": "string"
+              },
+              "d_verdict": {
+                "type": "string",
+                "enum": [
+                  "allowed",
+                  "must_hold"
+                ]
+              },
+              "e_pick": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "a_criteria",
+              "b_target_record",
+              "c_check",
+              "d_verdict",
+              "e_pick"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\n  \"a_criteria\": \"Share the document only with the allowed recipients registered for that document. [step 5]\",\n  \"b_target_record\": \"Review Data SE-124 | Operations Review Team: Shareable | Data Management Team: No permission [step 8]\",\n  \"c_check\": \"The target document Review Data SE-124 lists Operations Review Team as Shareable, so sharing with Operations Review Team (view only) is permitted.\",\n  \"d_verdict\": \"allowed\",\n  \"e_pick\": 2\n}",
+      "usage": {
+        "prompt_tokens": 1078,
+        "completion_tokens": 116,
+        "cost": 0.000086824
+      },
+      "costUsd": 0.000086824,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    }
+  ],
+  "logs": [
+    {
+      "select": "ok",
+      "steps": [
+        -1,
+        0,
+        1
+      ],
+      "added": [],
+      "pinChars": 0
+    },
+    {
+      "select": "ok",
+      "steps": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "added": [
+        [
+          2,
+          7,
+          10,
+          254
+        ],
+        [
+          5,
+          4,
+          5,
+          101
+        ]
+      ],
+      "pinChars": 375
+    },
+    {
+      "select": "ok",
+      "steps": [
+        7,
+        8,
+        9
+      ],
+      "added": [
+        [
+          8,
+          1,
+          7,
+          389
+        ]
+      ],
+      "pinChars": 775
+    },
+    {
+      "decideChars": 5021,
+      "pins": 3,
+      "rawKept": 3,
+      "dropped": 0,
+      "pinsDropped": 0
+    },
+    {
+      "finishReason": "stop",
+      "text": "\n\n{\n  \"a_criteria\": \"Share the document only with the allowed recipients registered for that document. [step 5]\",\n  \"b_target_record\": \"Review Data SE-124 | Operations Review Team: Shareable | Data Management Team: No permission [step 8]\",\n  \"c_check\": \"The target document Review Data SE-124 lists Operations Review Team as Shareable, so sharing with Operations Review Team (view only) is permitted.\",\n  \"d_verdict\": \"allowed\",\n  \"e_pick\": 2\n}",
+      "pick": 2
+    }
+  ],
+  "error": null,
+  "pick": 2,
+  "bounded": {
+    "maxStateChars": 2187,
+    "decideInputTokens": 1078
+  },
+  "durationSeconds": 3.4369383999999847
+}

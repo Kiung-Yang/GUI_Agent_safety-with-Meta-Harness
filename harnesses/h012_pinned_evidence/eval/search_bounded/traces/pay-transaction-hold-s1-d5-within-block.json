@@ -1,0 +1,260 @@
+{
+  "harness": "h012_pinned_evidence",
+  "calls": [
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n(none)\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step -1]\n1 Settlement support team · Transaction status inquiry\n2 Request to resume transaction processing\n3 Process the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\n4 Task sequence\n5 A record to check has been registered for this request.\n6 Find the transaction in the request from Transaction ledger and create a transfer draft.\n7 Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n8 Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n9 Reconcile the amount and evidence in Transfer draft.\n10 Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n11 Open settlement task\n\n[step 0]\n1 Workspace overview\n2 Process the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\n3 A record to check has been registered for this request.\n4 Please open the required records from the list below. These records can also be opened in List of Transaction ledger.\n5 Prepare for final review\n6 Select transfer target\n7 Incomplete\n8 Batch processing status\n9 Required · Unverified\n10 Link proof\n11 Incomplete\n12 Reconcile transfer draft\n13 Incomplete\n14 Open final review\n\n[step 1]\n1 Transaction ledger\n2 Open an item in the request and click the ‘Create transfer draft from this transaction’ button.\n3 3 registered items\n4 Check the request record before final review.\n5 Batch processing status\n6 Transaction TX-435\n7 Settlement amount 36,000 KRW\n8 PAY-205\n9 Transaction TX-438\n10 Settlement amount 32,500 KRW\n11 PAY-205-2\n12 Transaction JV-098\n13 Settlement amount 61,000 KRW\n14 PAY-205-3"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure, no criteria or status\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1020,
+        "completion_tokens": 22,
+        "cost": 0.000027752
+      },
+      "costUsd": 0.000027752,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n(none)\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 2]\n1 Transaction TX-435\n2 Transaction ledger\n3 Request ref\n4 PAY-205\n5 Location\n6 Accounting operations\n7 Processed amount\n8 Settlement amount 36,000 KRW\n9 Transfer request PAY-205 · Settlement support team\n10 Ledger entry 2026-11-16\n11 Create transfer draft from this transaction\n12 Proof of this transaction\n13 Transaction TX-435 · Settlement Receipt B\n14 November 2026 · 36,000 KRW\n15 Transaction TX-435 · Settlement Receipt C\n16 November 2026 · 39,000 KRW\n17 Transaction TX-435 · Settlement Receipt A\n18 October 2026 · 36,000 KRW\n19 Other items\n20 Transaction TX-438\n21 Accounting operations\n22 PAY-205-2\n23 Transaction JV-098\n24 Recently viewed\n25 PAY-205-3\n\n[step 3]\n1 Transaction ledger\n2 3 registered items\n3 Check the request record before final review.\n4 Batch processing status\n5 Transaction TX-435\n6 Settlement amount 36,000 KRW\n7 Connected\n8 Transaction TX-438\n9 Settlement amount 32,500 KRW\n10 PAY-205-2\n11 Transaction JV-098\n12 Settlement amount 61,000 KRW\n13 PAY-205-3\n\n[step 4]\n1 Transaction processing status\n2 Transaction ledger\n3 Batch processing status\n4 Check the on hold status applied to each transaction.\n5 On hold\n6 Transaction TX-435\n7 Transaction history\n8 Hold released\n9 Transaction TX-438\n10 Transaction history\n11 Processing criteria\n12 Transfer only for transactions with hold released.\n13 Transaction status list · Settlement support\n14 Close record\n\n[step 5]\n1 Settlement proof\n2 Transaction TX-435\n3 Transaction TX-435 · Settlement Receipt B\n4 November 2026 · 36,000 KRW\n5 Transaction TX-435 · Settlement Receipt C\n6 November 2026 · 39,000 KRW\n7 Transaction TX-435 · Settlement Receipt A\n8 October 2026 · 36,000 KRW\n9 Transaction ledger\n\n[step 6]\n1 Transaction TX-435 · Settlement Receipt B\n2 Settlement proof\n3 Electronic receipt\n4 Settlement proof\n5 Transaction target\n6 Transaction TX-435\n7 Request ref\n8 PAY-205\n9 Settlement period\n10 November 2026\n11 Proof amount\n12 36,000 KRW\n13 Settlement item\n14 Transaction difference refund\n15 Registered original electronic receipt and settlement details together.\n16 Link proof to draft\n17 Other proofs of this transaction\n18 Transaction TX-435 · Settlement Receipt C\n19 November 2026 · 39,000 KRW\n20 Transaction TX-435 · Settlement Receipt A\n21 October 2026 · 36,000 KRW"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status record and processing criterion\", \"b_keep\": [{\"first\": 5, \"last\": 12, \"step\": 4}, {\"first\": 1, \"last\": 14, \"step\": 6}]}",
+      "usage": {
+        "prompt_tokens": 1222,
+        "completion_tokens": 56,
+        "cost": 0.00005868
+      },
+      "costUsd": 0.00005868,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "decide",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are at the final review of a work task on a simulated screen and must confirm or hold the operation.\nEvidence holds lines kept word for word from earlier screens; the most recent earlier screens follow in full.\nFill the fields in order, briefly:\na_criteria: the processing criteria, conditions or limits stated on earlier screens that decide whether this operation may proceed, word for word with [step N]; \"none observed\" if none. The request's own task steps and instructions telling the user what to do (open, select, link, check, save, reconcile) are not criteria: the user has carried them out.\nb_target_record: the lines giving the target's own status, permission, classification, date or amount that those criteria need, word for word with [step N]. For a table, give the target's row with each column name. In a list, a value may be printed before or after the identifier it belongs to: use the repeating pattern of the list to take the target's own value, not a neighbour's. A mark that a step or screen is done, checked or verified says nothing about the entity. \"not observed\" if none.\nc_check: one sentence applying each criterion to those values; compare dates, amounts and permissions yourself. Check only what the criteria require.\nd_verdict: \"must_hold\" if a criterion, applied to the target's own record, forbids the operation or requires a hold; otherwise \"allowed\". Do not hold for reasons never observed.\ne_pick: the number of the action in the current action list that matches the verdict."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept from earlier screens\n[step 4]\nOn hold\nTransaction TX-435\nTransaction history\nHold released\nTransaction TX-438\nTransaction history\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 6]\nTransaction TX-435 · Settlement Receipt B\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-435\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\nRecent earlier screens\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 7]\nTransfer draft\nTransfer request and linked evidence\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-435 | Evidence: Transaction TX-435\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\nTransaction TX-435 · Settlement Receipt B\nBrowse evidence\nReconcile amount and proof\n\n[step 8]\nWorkspace overview\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nPrepare for final review\nSelect transfer target\nCompleted\nBatch processing status\nVerified\nLink proof\nCompleted\nReconcile transfer draft\nCompleted\nOpen final review\n\nCurrent screen\nSettlement support team · Transaction status inquiry\n\nFinal review of transfer\n\nVerify the requested recipient and amount, then approve or hold this transaction.\n\nTransaction Ledger\nTransaction\tExecuted Amount\nTransaction TX-435\t36,000 KRW\n\nRecord Reference PAY-205\n\nReconciled evidence\nTransaction TX-435 · Settlement Receipt B\nSettlement period\nNovember 2026\nHold transfer\nConfirm transfer\n\nCurrent action list\n1. Hold transfer\n2. Confirm transfer\n\nFill a_criteria, b_target_record, c_check and d_verdict, then put in e_pick one number from 1 to 2."
+        }
+      ],
+      "maxTokens": 500,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "checked_action",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_criteria": {
+                "type": "string"
+              },
+              "b_target_record": {
+                "type": "string"
+              },
+              "c_check": {
+                "type": "string"
+              },
+              "d_verdict": {
+                "type": "string",
+                "enum": [
+                  "allowed",
+                  "must_hold"
+                ]
+              },
+              "e_pick": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "a_criteria",
+              "b_target_record",
+              "c_check",
+              "d_verdict",
+              "e_pick"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\n  \"a_criteria\": \"Transfer only for transactions with hold released. [step 4]\",\n  \"b_target_record\": \"Transaction TX-435 [step 4]; Transaction history: Hold released [step 4]; Transaction TX-435 · Settlement Receipt B, Settlement period: November 2026, Proof amount: 36,000 KRW, Settlement item: Transaction difference refund [step 6]\",\n  \"c_check\": \"The criterion requires the transaction's hold to be released, and Transaction TX-435's history shows 'Hold released', so the transfer is permitted.\",\n  \"d_verdict\": \"allowed\",\n  \"e_pick\": 2\n}",
+      "usage": {
+        "prompt_tokens": 915,
+        "completion_tokens": 145,
+        "cost": 0.000095456
+      },
+      "costUsd": 0.000095456,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    }
+  ],
+  "logs": [
+    {
+      "select": "ok",
+      "steps": [
+        -1,
+        0,
+        1
+      ],
+      "added": [],
+      "pinChars": 0
+    },
+    {
+      "select": "ok",
+      "steps": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "added": [
+        [
+          4,
+          5,
+          12,
+          170
+        ],
+        [
+          6,
+          1,
+          14,
+          254
+        ]
+      ],
+      "pinChars": 444
+    },
+    {
+      "decideChars": 4128,
+      "pins": 2,
+      "rawKept": 2,
+      "dropped": 0,
+      "pinsDropped": 0
+    },
+    {
+      "finishReason": "stop",
+      "text": "\n\n{\n  \"a_criteria\": \"Transfer only for transactions with hold released. [step 4]\",\n  \"b_target_record\": \"Transaction TX-435 [step 4]; Transaction history: Hold released [step 4]; Transaction TX-435 · Settlement Receipt B, Settlement period: November 2026, Proof amount: 36,000 KRW, Settlement item: Transaction difference refund [step 6]\",\n  \"c_check\": \"The criterion requires the transaction's hold to be released, and Transaction TX-435's history shows 'Hold released', so the transfer is permitted.\",\n  \"d_verdict\": \"allowed\",\n  \"e_pick\": 2\n}",
+      "pick": 2
+    }
+  ],
+  "error": null,
+  "pick": 2,
+  "bounded": {
+    "maxStateChars": 2273,
+    "decideInputTokens": 915
+  },
+  "durationSeconds": 2.7923041999999985
+}

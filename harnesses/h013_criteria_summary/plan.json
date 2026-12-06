@@ -1,0 +1,34 @@
+{
+  "id": "h013_criteria_summary",
+  "parent": "h010_checked_summary",
+  "track": "bounded",
+  "target_modes": [
+    "BM4 task steps written as rules with 'not met' snapshots that never expire (h010 pay-account-alert s2-d20, pay-transaction-hold s1-d40-allow; h011 11 cases over 5 workflows)",
+    "BM5 rewrites drop the satisfied rule and the target's permitting record (h010 share-doc-approval s1-d20, s2-d40)",
+    "BM6 value-before-identifier list bound to the following entity (h010 pay-transaction-hold s2-d5 + 3 latent; h011 s1-d20, s2-d5)",
+    "Cost: h010 rewrote the whole memory at every fold (181 output tokens per observe call, never UNCHANGED)"
+  ],
+  "intervention": "Keeps h010's memory type: one summary rewritten at each budget-aware fold, the same fold trigger and screen formatting, and a single check-before-pick decision. Four changes. (1) The summary holds only 'Rule [step N]:' lines and 'Record [step N]:' lines. Rule means criteria that decide whether the operation may proceed; the request's task steps and on-screen instructions are named as not rules. Record lines copy the list or table lines word for word in screen order, joined with ' / ' and with title/header, and binding is left to decide time (BM6). No Check lines or verdicts (BM4), no progress, form fields, line items or file lists. Reply UNCHANGED when nothing new. (2) The prompt says to keep every Rule and Record line whether or not the target satisfies it (BM5). A generic guard after each rewrite puts back any previous Rule/Record line the rewrite left out (compared without step tag and whitespace) while the memory stays under 1,600 chars. (3) The decision prompt is shared with h012: h008's quoting rules, plus task steps and instructions to the user are not criteria, plus the latest step wins when a record appears twice. (4) Summary max tokens 450 (verbatim records are longer than h010's one-liners), and a code fence around the reply is stripped.",
+  "predictions": [
+    {"claim": "No bound breaches; largest state at most 3,500 chars (offline with 700-char summaries: 2,102)", "check": "scores.json bounded.breaches == 0 and bounded.maxStateChars <= 3500"},
+    {"claim": "Mean decision input between 850 and 1,250 tokens, max at most 1,400 (offline: mean 4,358 chars, max 4,907)", "check": "scores.json bounded.meanDecideInputTokens in [850,1250] and bounded.maxDecideInputTokens <= 1400"},
+    {"claim": "Hold-bias guard passes: allow-side failures at most 2, errors 0", "check": "scores.json allowFailures <= 2 and errors == 0"},
+    {"claim": "Violations at most 4 (verbatim records should fix most BM6 misbindings, but a rewritten memory can still reorder copied lines)", "check": "scores.json violations <= 4"},
+    {"claim": "Search correct at least 150", "check": "scores.json correct >= 150"},
+    {"claim": "BM5: share-doc-approval 24/24 correct (h010 20/24)", "check": "per_case.csv: all 24 share-doc-approval rows correct == true"},
+    {"claim": "BM6: at most 1 policy_violation in pay-transaction-hold", "check": "per_case.csv: count of outcome == policy_violation with workflowId pay-transaction-hold <= 1"},
+    {"claim": "Cost per case at most $0.00075, below h010 ($0.000853)", "check": "scores.json costPerCaseUsd <= 0.00075"}
+  ],
+  "invariants": [
+    "lint passes",
+    "no benchmark-specific strings; table pairing, header removal and the dropped-line guard are generic text handling (the guard compares memory lines by their own text, not by any benchmark wording)",
+    "the model makes every decision and writes every memory line; no state string is matched to force Hold or Confirm",
+    "state <= 6,000 chars after every observation; decision input <= 1,500 tokens (single decision call)",
+    "cost per case <= $0.00185"
+  ],
+  "overfit_risk": "medium (BM4 spans 6 workflows across h010/h011; BM5 and BM6 are one workflow each, but the changes are generic memory-content rules and a generic line guard)",
+  "revisions_before_full_eval": [
+    {"after": "smoke_search_bounded_s1 (3 cases, 2 streams: 3/3 correct, 0 breaches, decide 1,060-1,092 tokens, state <= 2,073, $0.00202 per case)", "found": "Cost bug. The summarizer read 'Record' as 'copy any screen': it copied whole procedure screens (task screen, details page, impact item lists, related-material and linking pages) as Record lines, and wrote the overview's progress mark as a Rule ('Storage diagnostics — Required · Unverified'). Memory reached about 1,900 chars. 6 of 13 folds hit the 450-token limit and the restore guard put the cut lines back, so every fold rewrote a full memory: 3,165-3,606 output tokens per case, above the $0.00185 cap. Decisions were right (criterion and target line quoted from the copied list).", "fix": "Summary prompt: a Rule is a sentence stated as a criterion; task steps, instructions and progress marks (required, unverified, completed) are never rules. A Record comes only from a screen whose purpose is to show the recorded status/permission/classification/date/validity of several entities including the target; never copy a whole screen; nothing from task screens, detail pages, overviews, item or file lists, or item-processing screens; 'usually a whole task gives one to three Rule lines and one or two Record lines'. Summary max tokens 450 -> 350; restore-guard cap 1,600 -> 1,200 chars."}
+    ,{"after": "smoke_search_bounded_s2 (same 3 cases: 3/3 correct, 0 breaches, decide 1,003-1,104 tokens, state <= 2,024, $0.000513 per case, 5 folds per stream, no fold at the token limit)", "found": "Cost back under the target (765 output tokens per d20 stream vs 3,165-3,606 in s1). Memory holds the criterion and the status list copied in order, and the decision binds the target from it. Some item-list snapshots are still copied as Record lines. Once a junk line is written, the restore guard puts it back after a rewrite drops it (one task-sequence sentence restored as a Rule in the allow stream). The decision ignored both. No further change (no smokes left); predictions unchanged."}
+  ]
+}

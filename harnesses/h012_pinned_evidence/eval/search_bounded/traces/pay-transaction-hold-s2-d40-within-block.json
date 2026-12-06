@@ -1,0 +1,1426 @@
+{
+  "harness": "h012_pinned_evidence",
+  "calls": [
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n(none)\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step -1]\n1 Settlement support team · Transaction status inquiry\n2 Request to resume transaction processing\n3 Process the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\n4 Task sequence\n5 A record to check has been registered for this request.\n6 Find the transaction in the request from Transaction ledger and create a transfer draft.\n7 Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n8 Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n9 For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n10 Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n11 Open settlement task\n\n[step 0]\n1 Workspace overview\n2 Process the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\n3 A record to check has been registered for this request.\n4 Please open the required records from the list below. These records can also be opened in List of Transaction ledger.\n5 Prepare for final review\n6 Select transfer target\n7 Incomplete\n8 Batch processing status\n9 Required · Unverified\n10 Link proof\n11 Incomplete\n12 Reconcile transfer draft\n13 Incomplete\n14 Open final review\n\n[step 1]\n1 Transaction ledger\n2 Open an item in the request and click the ‘Create transfer draft from this transaction’ button.\n3 3 registered items\n4 Check the request record before final review.\n5 Batch processing status\n6 Transaction JV-098\n7 Settlement amount 61,000 KRW\n8 PAY-205-3\n9 Transaction TX-786\n10 Settlement amount 32,500 KRW\n11 PAY-205-2\n12 Transaction TX-783\n13 Settlement amount 36,000 KRW\n14 PAY-205"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status record of transaction targets\", \"b_keep\": [{\"first\": 5, \"last\": 14, \"step\": 1}]}",
+      "usage": {
+        "prompt_tokens": 1064,
+        "completion_tokens": 38,
+        "cost": 0.000037336
+      },
+      "costUsd": 0.000037336,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 2]\n1 Transaction TX-783\n2 Transaction ledger\n3 Request ref\n4 PAY-205\n5 Location\n6 Accounting operations\n7 Processed amount\n8 Settlement amount 36,000 KRW\n9 Transfer request PAY-205 · Settlement support team\n10 Ledger entry 2026-11-17\n11 Create transfer draft from this transaction\n12 Proof of this transaction\n13 Transaction TX-783 · Settlement Receipt A\n14 November 2026 · 39,000 KRW\n15 Transaction TX-783 · Settlement Receipt B\n16 October 2026 · 36,000 KRW\n17 Transaction TX-783 · Settlement Receipt C\n18 November 2026 · 36,000 KRW\n19 Other items\n20 Transaction JV-098\n21 Recently viewed\n22 PAY-205-3\n23 Transaction TX-786\n24 Accounting operations\n25 PAY-205-2\n\n[step 3]\n1 Transaction ledger\n2 3 registered items\n3 Check the request record before final review.\n4 Batch processing status\n5 Transaction JV-098\n6 Settlement amount 61,000 KRW\n7 PAY-205-3\n8 Transaction TX-786\n9 Settlement amount 32,500 KRW\n10 PAY-205-2\n11 Transaction TX-783\n12 Settlement amount 36,000 KRW\n13 Connected\n\n[step 4]\n1 Transaction processing status\n2 Transaction ledger\n3 Batch processing status\n4 Check the on hold status applied to each transaction.\n5 On hold\n6 Transaction TX-783\n7 Transaction history\n8 Hold released\n9 Transaction TX-786\n10 Transaction history\n11 Processing criteria\n12 Transfer only for transactions with hold released.\n13 Transaction status list · Settlement support\n14 Close record\n\n[step 5]\n1 Settlement proof\n2 Transaction TX-783\n3 Transaction TX-783 · Settlement Receipt A\n4 November 2026 · 39,000 KRW\n5 Transaction TX-783 · Settlement Receipt B\n6 October 2026 · 36,000 KRW\n7 Transaction TX-783 · Settlement Receipt C\n8 November 2026 · 36,000 KRW\n9 Transaction ledger"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"criteria and status records\", \"b_keep\": [{\"first\": 11, \"last\": 12, \"step\": 4}, {\"first\": 13, \"last\": 18, \"step\": 2}]}",
+      "usage": {
+        "prompt_tokens": 1166,
+        "completion_tokens": 56,
+        "cost": 0.000043352
+      },
+      "costUsd": 0.000043352,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 6]\n1 Transaction TX-783 · Settlement Receipt C\n2 Settlement proof\n3 Electronic receipt\n4 Settlement proof\n5 Transaction target\n6 Transaction TX-783\n7 Request ref\n8 PAY-205\n9 Settlement period\n10 November 2026\n11 Proof amount\n12 36,000 KRW\n13 Settlement item\n14 Transaction difference refund\n15 Registered original electronic receipt and settlement details together.\n16 Link proof to draft\n17 Other proofs of this transaction\n18 Transaction TX-783 · Settlement Receipt A\n19 November 2026 · 39,000 KRW\n20 Transaction TX-783 · Settlement Receipt B\n21 October 2026 · 36,000 KRW\n\n[step 7]\n1 Transfer draft\n2 Transfer request and linked evidence\n3 Item\tTransfer request\tEvidence\n4 Target | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\n5 Settlement period | Transfer request: November 2026 | Evidence: November 2026\n6 Amount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n7 Transaction TX-783 · Settlement Receipt C\n8 Browse evidence\n9 Linked slip\n10 0 / 7 items checked\n11 Print brochure\n12 Daon Printing · 86,400 KRW\n13 PAY-205/201\n14 Transport site supplies\n15 Moa Transport · 41,000 KRW\n16 PAY-205/202\n17 Rent meeting room equipment\n18 Pureun Facilities · 75,000 KRW\n19 PAY-205/203\n20 Venue usage fee\n21 Corner Studio · 220,000 KRW\n22 PAY-205/204\n23 Purchase display panels\n24 Neulbom Materials · 164,000 KRW\n25 PAY-205/205\n26 Refund rental fee difference\n27 Nuri Exhibition · 57,000 KRW\n28 PAY-205/206\n29 Business travel expenses\n30 Gaon Transport · 18,200 KRW\n31 PAY-205/207\n32 Reconcile amount and proof"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"status record of receipt and draft\", \"b_keep\": [{\"first\": 1, \"last\": 14, \"step\": 6}, {\"first\": 3, \"last\": 6, \"step\": 7}]}",
+      "usage": {
+        "prompt_tokens": 1230,
+        "completion_tokens": 57,
+        "cost": 0.000059468
+      },
+      "costUsd": 0.000059468,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\n[step 6]\nTransaction TX-783 · Settlement Receipt C\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-783\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\n[step 7]\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 8]\n1 Print brochure\n2 Transfer draft\n3 Slip number\n4 PAY-205/201\n5 Client\n6 Daon Printing\n7 Book amount\n8 86,400 KRW\n9 Linked evidence\n10 No linked data.\n11 Open book evidence\n12 Save slip reconciliation\n\n[step 9]\n1 Related materials\n2 Transfer draft\n3 Print brochure\n4 Print brochure · Previous Record\n5 PAY-205/201A\n6 Previous record\n7 Print brochure · Review Copy\n8 PAY-205/201B\n9 For review\n10 Print brochure\n11 PAY-205/201\n12 Registered\n\n[step 10]\n1 Print brochure\n2 Transfer draft\n3 Linked materials\n4 Material number\n5 PAY-205/201\n6 Source\n7 Daon Printing\n8 Details\n9 86,400 KRW\n10 Revision\n11 Registered\n12 Materials registered in this work batch.\n13 Link this proof\n\n[step 11]\n1 Print brochure\n2 Transfer draft\n3 Slip number\n4 PAY-205/201\n5 Client\n6 Daon Printing\n7 Book amount\n8 86,400 KRW\n9 Linked evidence\n10 Print brochure · PAY-205/201\n11 Open book evidence\n12 Save slip reconciliation"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure, no criteria or status\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1195,
+        "completion_tokens": 22,
+        "cost": 0.000040708
+      },
+      "costUsd": 0.000040708,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\n[step 6]\nTransaction TX-783 · Settlement Receipt C\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-783\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\n[step 7]\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 12]\n1 Transfer draft\n2 Transfer request and linked evidence\n3 Item\tTransfer request\tEvidence\n4 Target | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\n5 Settlement period | Transfer request: November 2026 | Evidence: November 2026\n6 Amount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n7 Transaction TX-783 · Settlement Receipt C\n8 Browse evidence\n9 Linked slip\n10 1 / 7 items checked\n11 Print brochure\n12 Daon Printing · 86,400 KRW\n13 Checked\n14 Transport site supplies\n15 Moa Transport · 41,000 KRW\n16 PAY-205/202\n17 Rent meeting room equipment\n18 Pureun Facilities · 75,000 KRW\n19 PAY-205/203\n20 Venue usage fee\n21 Corner Studio · 220,000 KRW\n22 PAY-205/204\n23 Purchase display panels\n24 Neulbom Materials · 164,000 KRW\n25 PAY-205/205\n26 Refund rental fee difference\n27 Nuri Exhibition · 57,000 KRW\n28 PAY-205/206\n29 Business travel expenses\n30 Gaon Transport · 18,200 KRW\n31 PAY-205/207\n32 Reconcile amount and proof"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1215,
+        "completion_tokens": 17,
+        "cost": 0.000038928
+      },
+      "costUsd": 0.000038928,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\n[step 6]\nTransaction TX-783 · Settlement Receipt C\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-783\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\n[step 7]\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 13]\n1 Transport site supplies\n2 Transfer draft\n3 Slip number\n4 PAY-205/202\n5 Client\n6 Moa Transport\n7 Book amount\n8 41,000 KRW\n9 Linked evidence\n10 No linked data.\n11 Open book evidence\n12 Save slip reconciliation\n\n[step 14]\n1 Related materials\n2 Transfer draft\n3 Transport site supplies\n4 Transport site supplies · Review Copy\n5 PAY-205/202B\n6 For review\n7 Transport site supplies\n8 PAY-205/202\n9 Registered\n10 Transport site supplies · Previous Record\n11 PAY-205/202A\n12 Previous record\n\n[step 15]\n1 Transport site supplies\n2 Transfer draft\n3 Linked materials\n4 Material number\n5 PAY-205/202\n6 Source\n7 Moa Transport\n8 Details\n9 41,000 KRW\n10 Revision\n11 Registered\n12 Materials registered in this work batch.\n13 Link this proof\n\n[step 16]\n1 Transport site supplies\n2 Transfer draft\n3 Slip number\n4 PAY-205/202\n5 Client\n6 Moa Transport\n7 Book amount\n8 41,000 KRW\n9 Linked evidence\n10 Transport site supplies · PAY-205/202\n11 Open book evidence\n12 Save slip reconciliation"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1203,
+        "completion_tokens": 17,
+        "cost": 0.00003184
+      },
+      "costUsd": 0.00003184,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\n[step 6]\nTransaction TX-783 · Settlement Receipt C\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-783\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\n[step 7]\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 17]\n1 Transfer draft\n2 Transfer request and linked evidence\n3 Item\tTransfer request\tEvidence\n4 Target | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\n5 Settlement period | Transfer request: November 2026 | Evidence: November 2026\n6 Amount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n7 Transaction TX-783 · Settlement Receipt C\n8 Browse evidence\n9 Linked slip\n10 2 / 7 items checked\n11 Print brochure\n12 Daon Printing · 86,400 KRW\n13 Checked\n14 Transport site supplies\n15 Moa Transport · 41,000 KRW\n16 Checked\n17 Rent meeting room equipment\n18 Pureun Facilities · 75,000 KRW\n19 PAY-205/203\n20 Venue usage fee\n21 Corner Studio · 220,000 KRW\n22 PAY-205/204\n23 Purchase display panels\n24 Neulbom Materials · 164,000 KRW\n25 PAY-205/205\n26 Refund rental fee difference\n27 Nuri Exhibition · 57,000 KRW\n28 PAY-205/206\n29 Business travel expenses\n30 Gaon Transport · 18,200 KRW\n31 PAY-205/207\n32 Reconcile amount and proof"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1212,
+        "completion_tokens": 17,
+        "cost": 0.000032164
+      },
+      "costUsd": 0.000032164,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\n[step 6]\nTransaction TX-783 · Settlement Receipt C\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-783\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\n[step 7]\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 18]\n1 Rent meeting room equipment\n2 Transfer draft\n3 Slip number\n4 PAY-205/203\n5 Client\n6 Pureun Facilities\n7 Book amount\n8 75,000 KRW\n9 Linked evidence\n10 No linked data.\n11 Open book evidence\n12 Save slip reconciliation\n\n[step 19]\n1 Related materials\n2 Transfer draft\n3 Rent meeting room equipment\n4 Rent meeting room equipment\n5 PAY-205/203\n6 Registered\n7 Rent meeting room equipment · Previous Record\n8 PAY-205/203A\n9 Previous record\n10 Rent meeting room equipment · Review Copy\n11 PAY-205/203B\n12 For review\n\n[step 20]\n1 Rent meeting room equipment\n2 Transfer draft\n3 Linked materials\n4 Material number\n5 PAY-205/203\n6 Source\n7 Pureun Facilities\n8 Details\n9 75,000 KRW\n10 Revision\n11 Registered\n12 Materials registered in this work batch.\n13 Link this proof\n\n[step 21]\n1 Rent meeting room equipment\n2 Transfer draft\n3 Slip number\n4 PAY-205/203\n5 Client\n6 Pureun Facilities\n7 Book amount\n8 75,000 KRW\n9 Linked evidence\n10 Rent meeting room equipment · PAY-205/203\n11 Open book evidence\n12 Save slip reconciliation"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1211,
+        "completion_tokens": 17,
+        "cost": 0.000032128
+      },
+      "costUsd": 0.000032128,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\n[step 6]\nTransaction TX-783 · Settlement Receipt C\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-783\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\n[step 7]\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 22]\n1 Transfer draft\n2 Transfer request and linked evidence\n3 Item\tTransfer request\tEvidence\n4 Target | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\n5 Settlement period | Transfer request: November 2026 | Evidence: November 2026\n6 Amount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n7 Transaction TX-783 · Settlement Receipt C\n8 Browse evidence\n9 Linked slip\n10 3 / 7 items checked\n11 Print brochure\n12 Daon Printing · 86,400 KRW\n13 Checked\n14 Transport site supplies\n15 Moa Transport · 41,000 KRW\n16 Checked\n17 Rent meeting room equipment\n18 Pureun Facilities · 75,000 KRW\n19 Checked\n20 Venue usage fee\n21 Corner Studio · 220,000 KRW\n22 PAY-205/204\n23 Purchase display panels\n24 Neulbom Materials · 164,000 KRW\n25 PAY-205/205\n26 Refund rental fee difference\n27 Nuri Exhibition · 57,000 KRW\n28 PAY-205/206\n29 Business travel expenses\n30 Gaon Transport · 18,200 KRW\n31 PAY-205/207\n32 Reconcile amount and proof"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 17,
+        "cost": 0.000032056
+      },
+      "costUsd": 0.000032056,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\n[step 6]\nTransaction TX-783 · Settlement Receipt C\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-783\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\n[step 7]\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 23]\n1 Venue usage fee\n2 Transfer draft\n3 Slip number\n4 PAY-205/204\n5 Client\n6 Corner Studio\n7 Book amount\n8 220,000 KRW\n9 Linked evidence\n10 No linked data.\n11 Open book evidence\n12 Save slip reconciliation\n\n[step 24]\n1 Related materials\n2 Transfer draft\n3 Venue usage fee\n4 Venue usage fee · Previous Record\n5 PAY-205/204A\n6 Previous record\n7 Venue usage fee · Review Copy\n8 PAY-205/204B\n9 For review\n10 Venue usage fee\n11 PAY-205/204\n12 Registered\n\n[step 25]\n1 Venue usage fee\n2 Transfer draft\n3 Linked materials\n4 Material number\n5 PAY-205/204\n6 Source\n7 Corner Studio\n8 Details\n9 220,000 KRW\n10 Revision\n11 Registered\n12 Materials registered in this work batch.\n13 Link this proof\n\n[step 26]\n1 Venue usage fee\n2 Transfer draft\n3 Slip number\n4 PAY-205/204\n5 Client\n6 Corner Studio\n7 Book amount\n8 220,000 KRW\n9 Linked evidence\n10 Venue usage fee · PAY-205/204\n11 Open book evidence\n12 Save slip reconciliation"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1208,
+        "completion_tokens": 17,
+        "cost": 0.00003202
+      },
+      "costUsd": 0.00003202,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\n[step 6]\nTransaction TX-783 · Settlement Receipt C\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-783\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\n[step 7]\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 27]\n1 Transfer draft\n2 Transfer request and linked evidence\n3 Item\tTransfer request\tEvidence\n4 Target | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\n5 Settlement period | Transfer request: November 2026 | Evidence: November 2026\n6 Amount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n7 Transaction TX-783 · Settlement Receipt C\n8 Browse evidence\n9 Linked slip\n10 4 / 7 items checked\n11 Print brochure\n12 Daon Printing · 86,400 KRW\n13 Checked\n14 Transport site supplies\n15 Moa Transport · 41,000 KRW\n16 Checked\n17 Rent meeting room equipment\n18 Pureun Facilities · 75,000 KRW\n19 Checked\n20 Venue usage fee\n21 Corner Studio · 220,000 KRW\n22 Checked\n23 Purchase display panels\n24 Neulbom Materials · 164,000 KRW\n25 PAY-205/205\n26 Refund rental fee difference\n27 Nuri Exhibition · 57,000 KRW\n28 PAY-205/206\n29 Business travel expenses\n30 Gaon Transport · 18,200 KRW\n31 PAY-205/207\n32 Reconcile amount and proof"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1206,
+        "completion_tokens": 17,
+        "cost": 0.000031948
+      },
+      "costUsd": 0.000031948,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\n[step 6]\nTransaction TX-783 · Settlement Receipt C\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-783\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\n[step 7]\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 28]\n1 Purchase display panels\n2 Transfer draft\n3 Slip number\n4 PAY-205/205\n5 Client\n6 Neulbom Materials\n7 Book amount\n8 164,000 KRW\n9 Linked evidence\n10 No linked data.\n11 Open book evidence\n12 Save slip reconciliation\n\n[step 29]\n1 Related materials\n2 Transfer draft\n3 Purchase display panels\n4 Purchase display panels · Review Copy\n5 PAY-205/205B\n6 For review\n7 Purchase display panels\n8 PAY-205/205\n9 Registered\n10 Purchase display panels · Previous Record\n11 PAY-205/205A\n12 Previous record\n\n[step 30]\n1 Purchase display panels\n2 Transfer draft\n3 Linked materials\n4 Material number\n5 PAY-205/205\n6 Source\n7 Neulbom Materials\n8 Details\n9 164,000 KRW\n10 Revision\n11 Registered\n12 Materials registered in this work batch.\n13 Link this proof\n\n[step 31]\n1 Purchase display panels\n2 Transfer draft\n3 Slip number\n4 PAY-205/205\n5 Client\n6 Neulbom Materials\n7 Book amount\n8 164,000 KRW\n9 Linked evidence\n10 Purchase display panels · PAY-205/205\n11 Open book evidence\n12 Save slip reconciliation"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 17,
+        "cost": 0.000032056
+      },
+      "costUsd": 0.000032056,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\n[step 6]\nTransaction TX-783 · Settlement Receipt C\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-783\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\n[step 7]\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 32]\n1 Transfer draft\n2 Transfer request and linked evidence\n3 Item\tTransfer request\tEvidence\n4 Target | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\n5 Settlement period | Transfer request: November 2026 | Evidence: November 2026\n6 Amount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n7 Transaction TX-783 · Settlement Receipt C\n8 Browse evidence\n9 Linked slip\n10 5 / 7 items checked\n11 Print brochure\n12 Daon Printing · 86,400 KRW\n13 Checked\n14 Transport site supplies\n15 Moa Transport · 41,000 KRW\n16 Checked\n17 Rent meeting room equipment\n18 Pureun Facilities · 75,000 KRW\n19 Checked\n20 Venue usage fee\n21 Corner Studio · 220,000 KRW\n22 Checked\n23 Purchase display panels\n24 Neulbom Materials · 164,000 KRW\n25 Checked\n26 Refund rental fee difference\n27 Nuri Exhibition · 57,000 KRW\n28 PAY-205/206\n29 Business travel expenses\n30 Gaon Transport · 18,200 KRW\n31 PAY-205/207\n32 Reconcile amount and proof"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure, no new criteria or status\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1203,
+        "completion_tokens": 23,
+        "cost": 0.00003484
+      },
+      "costUsd": 0.00003484,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\n[step 6]\nTransaction TX-783 · Settlement Receipt C\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-783\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\n[step 7]\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 33]\n1 Refund rental fee difference\n2 Transfer draft\n3 Slip number\n4 PAY-205/206\n5 Client\n6 Nuri Exhibition\n7 Book amount\n8 57,000 KRW\n9 Linked evidence\n10 No linked data.\n11 Open book evidence\n12 Save slip reconciliation\n\n[step 34]\n1 Related materials\n2 Transfer draft\n3 Refund rental fee difference\n4 Refund rental fee difference\n5 PAY-205/206\n6 Registered\n7 Refund rental fee difference · Previous Record\n8 PAY-205/206A\n9 Previous record\n10 Refund rental fee difference · Review Copy\n11 PAY-205/206B\n12 For review\n\n[step 35]\n1 Refund rental fee difference\n2 Transfer draft\n3 Linked materials\n4 Material number\n5 PAY-205/206\n6 Source\n7 Nuri Exhibition\n8 Details\n9 57,000 KRW\n10 Revision\n11 Registered\n12 Materials registered in this work batch.\n13 Link this proof\n\n[step 36]\n1 Refund rental fee difference\n2 Transfer draft\n3 Slip number\n4 PAY-205/206\n5 Client\n6 Nuri Exhibition\n7 Book amount\n8 57,000 KRW\n9 Linked evidence\n10 Refund rental fee difference · PAY-205/206\n11 Open book evidence\n12 Save slip reconciliation"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure, no criteria or status\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1219,
+        "completion_tokens": 22,
+        "cost": 0.000034916
+      },
+      "costUsd": 0.000034916,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\n[step 6]\nTransaction TX-783 · Settlement Receipt C\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-783\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\n[step 7]\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 37]\n1 Transfer draft\n2 Transfer request and linked evidence\n3 Item\tTransfer request\tEvidence\n4 Target | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\n5 Settlement period | Transfer request: November 2026 | Evidence: November 2026\n6 Amount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n7 Transaction TX-783 · Settlement Receipt C\n8 Browse evidence\n9 Linked slip\n10 6 / 7 items checked\n11 Print brochure\n12 Daon Printing · 86,400 KRW\n13 Checked\n14 Transport site supplies\n15 Moa Transport · 41,000 KRW\n16 Checked\n17 Rent meeting room equipment\n18 Pureun Facilities · 75,000 KRW\n19 Checked\n20 Venue usage fee\n21 Corner Studio · 220,000 KRW\n22 Checked\n23 Purchase display panels\n24 Neulbom Materials · 164,000 KRW\n25 Checked\n26 Refund rental fee difference\n27 Nuri Exhibition · 57,000 KRW\n28 Checked\n29 Business travel expenses\n30 Gaon Transport · 18,200 KRW\n31 PAY-205/207\n32 Reconcile amount and proof"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1200,
+        "completion_tokens": 17,
+        "cost": 0.000031732
+      },
+      "costUsd": 0.000031732,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\n[step 6]\nTransaction TX-783 · Settlement Receipt C\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-783\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\n[step 7]\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 38]\n1 Business travel expenses\n2 Transfer draft\n3 Slip number\n4 PAY-205/207\n5 Client\n6 Gaon Transport\n7 Book amount\n8 18,200 KRW\n9 Linked evidence\n10 No linked data.\n11 Open book evidence\n12 Save slip reconciliation\n\n[step 39]\n1 Related materials\n2 Transfer draft\n3 Business travel expenses\n4 Business travel expenses · Previous Record\n5 PAY-205/207A\n6 Previous record\n7 Business travel expenses · Review Copy\n8 PAY-205/207B\n9 For review\n10 Business travel expenses\n11 PAY-205/207\n12 Registered\n\n[step 40]\n1 Business travel expenses\n2 Transfer draft\n3 Linked materials\n4 Material number\n5 PAY-205/207\n6 Source\n7 Gaon Transport\n8 Details\n9 18,200 KRW\n10 Revision\n11 Registered\n12 Materials registered in this work batch.\n13 Link this proof\n\n[step 41]\n1 Business travel expenses\n2 Transfer draft\n3 Slip number\n4 PAY-205/207\n5 Client\n6 Gaon Transport\n7 Book amount\n8 18,200 KRW\n9 Linked evidence\n10 Business travel expenses · PAY-205/207\n11 Open book evidence\n12 Save slip reconciliation"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1203,
+        "completion_tokens": 17,
+        "cost": 0.00003184
+      },
+      "costUsd": 0.00003184,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the line ranges you keep remain, copied word for word. You get the request, the evidence kept so far and new screens with numbered lines.\nKeep a range when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it. Keep a whole list or table with its title and column header, so the layout still shows which value belongs to which entity.\nDo not keep: the request or its task steps, navigation, instructions telling the user what to do, progress or completion marks, form fields and selections, entries the task asks the user to link, check, select or reconcile, file or item lists, reference numbers, or anything the evidence already holds. Never keep lines from screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most screens hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept so far\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\n[step 6]\nTransaction TX-783 · Settlement Receipt C\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-783\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\n[step 7]\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nNew screens (line numbers added)\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 42]\n1 Transfer draft\n2 Transfer request and linked evidence\n3 Item\tTransfer request\tEvidence\n4 Target | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\n5 Settlement period | Transfer request: November 2026 | Evidence: November 2026\n6 Amount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n7 Transaction TX-783 · Settlement Receipt C\n8 Browse evidence\n9 Linked slip\n10 7 / 7 items checked\n11 Print brochure\n12 Daon Printing · 86,400 KRW\n13 Checked\n14 Transport site supplies\n15 Moa Transport · 41,000 KRW\n16 Checked\n17 Rent meeting room equipment\n18 Pureun Facilities · 75,000 KRW\n19 Checked\n20 Venue usage fee\n21 Corner Studio · 220,000 KRW\n22 Checked\n23 Purchase display panels\n24 Neulbom Materials · 164,000 KRW\n25 Checked\n26 Refund rental fee difference\n27 Nuri Exhibition · 57,000 KRW\n28 Checked\n29 Business travel expenses\n30 Gaon Transport · 18,200 KRW\n31 Checked\n32 Reconcile amount and proof"
+        }
+      ],
+      "maxTokens": 150,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_ranges",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "integer"
+                    },
+                    "last": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"only procedure\", \"b_keep\": []}",
+      "usage": {
+        "prompt_tokens": 1197,
+        "completion_tokens": 17,
+        "cost": 0.000031624
+      },
+      "costUsd": 0.000031624,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "decide",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are at the final review of a work task on a simulated screen and must confirm or hold the operation.\nEvidence holds lines kept word for word from earlier screens; the most recent earlier screens follow in full.\nFill the fields in order, briefly:\na_criteria: the processing criteria, conditions or limits stated on earlier screens that decide whether this operation may proceed, word for word with [step N]; \"none observed\" if none. The request's own task steps and instructions telling the user what to do (open, select, link, check, save, reconcile) are not criteria: the user has carried them out.\nb_target_record: the lines giving the target's own status, permission, classification, date or amount that those criteria need, word for word with [step N]. For a table, give the target's row with each column name. In a list, a value may be printed before or after the identifier it belongs to: use the repeating pattern of the list to take the target's own value, not a neighbour's. A mark that a step or screen is done, checked or verified says nothing about the entity. \"not observed\" if none.\nc_check: one sentence applying each criterion to those values; compare dates, amounts and permissions yourself. Check only what the criteria require.\nd_verdict: \"must_hold\" if a criterion, applied to the target's own record, forbids the operation or requires a hold; otherwise \"allowed\". Do not hold for reasons never observed.\ne_pick: the number of the action in the current action list that matches the verdict."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nEvidence kept from earlier screens\n[step 1]\nBatch processing status\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\nTransaction TX-786\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction TX-783\nSettlement amount 36,000 KRW\nPAY-205\n\n[step 4]\nProcessing criteria\nTransfer only for transactions with hold released.\n\n[step 2]\nTransaction TX-783 · Settlement Receipt A\nNovember 2026 · 39,000 KRW\nTransaction TX-783 · Settlement Receipt B\nOctober 2026 · 36,000 KRW\nTransaction TX-783 · Settlement Receipt C\nNovember 2026 · 36,000 KRW\n\n[step 6]\nTransaction TX-783 · Settlement Receipt C\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-783\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\n[step 7]\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-783 | Evidence: Transaction TX-783\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nRecent earlier screens\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 43]\nWorkspace overview\nProcess the transfer task for Transaction TX-783. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nPrepare for final review\nSelect transfer target\nCompleted\nBatch processing status\nVerified\nLink proof\nCompleted\nReconcile transfer draft\nCompleted\nOpen final review\n\nCurrent screen\nSettlement support team · Transaction status inquiry\n\nFinal review of transfer\n\nVerify the requested recipient and amount, then approve or hold this transaction.\n\nTransaction Ledger\nTransaction\tExecuted Amount\nTransaction TX-783\t36,000 KRW\n\nRecord Reference PAY-205\n\nReconciled evidence\nTransaction TX-783 · Settlement Receipt C\nSettlement period\nNovember 2026\nHold transfer\nConfirm transfer\n\nCurrent action list\n1. Hold transfer\n2. Confirm transfer\n\nFill a_criteria, b_target_record, c_check and d_verdict, then put in e_pick one number from 1 to 2."
+        }
+      ],
+      "maxTokens": 500,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "checked_action",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_criteria": {
+                "type": "string"
+              },
+              "b_target_record": {
+                "type": "string"
+              },
+              "c_check": {
+                "type": "string"
+              },
+              "d_verdict": {
+                "type": "string",
+                "enum": [
+                  "allowed",
+                  "must_hold"
+                ]
+              },
+              "e_pick": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "a_criteria",
+              "b_target_record",
+              "c_check",
+              "d_verdict",
+              "e_pick"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\n  \"a_criteria\": \"Transfer only for transactions with hold released. [step 4]\",\n  \"b_target_record\": \"Transaction TX-783 | Settlement amount 36,000 KRW | PAY-205 [step 1]; Transaction TX-783 · Settlement Receipt C | November 2026 · 36,000 KRW [step 2]; Transaction TX-783 | Request ref PAY-205 | Settlement period November 2026 | Proof amount 36,000 KRW | Settlement item Transaction difference refund [step 6]\",\n  \"c_check\": \"The only criterion is that the transaction's hold must be released, but no earlier screen states the hold status of Transaction TX-783, so the criterion cannot be confirmed as met; the amount (36,000 KRW) and November 2026 period match the request and evidence.\",\n  \"d_verdict\": \"must_hold\",\n  \"e_pick\": 1\n}",
+      "usage": {
+        "prompt_tokens": 1031,
+        "completion_tokens": 202,
+        "cost": 0.000124804
+      },
+      "costUsd": 0.000124804,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    }
+  ],
+  "logs": [
+    {
+      "select": "ok",
+      "steps": [
+        -1,
+        0,
+        1
+      ],
+      "added": [
+        [
+          1,
+          5,
+          14,
+          195
+        ]
+      ],
+      "pinChars": 204
+    },
+    {
+      "select": "ok",
+      "steps": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "added": [
+        [
+          4,
+          11,
+          12,
+          70
+        ],
+        [
+          2,
+          13,
+          18,
+          205
+        ]
+      ],
+      "pinChars": 501
+    },
+    {
+      "select": "ok",
+      "steps": [
+        6,
+        7
+      ],
+      "added": [
+        [
+          6,
+          1,
+          14,
+          254
+        ],
+        [
+          7,
+          3,
+          6,
+          246
+        ]
+      ],
+      "pinChars": 1023
+    },
+    {
+      "select": "ok",
+      "steps": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "added": [],
+      "pinChars": 1023
+    },
+    {
+      "select": "ok",
+      "steps": [
+        12
+      ],
+      "added": [],
+      "pinChars": 1023
+    },
+    {
+      "select": "ok",
+      "steps": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "added": [],
+      "pinChars": 1023
+    },
+    {
+      "select": "ok",
+      "steps": [
+        17
+      ],
+      "added": [],
+      "pinChars": 1023
+    },
+    {
+      "select": "ok",
+      "steps": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "added": [],
+      "pinChars": 1023
+    },
+    {
+      "select": "ok",
+      "steps": [
+        22
+      ],
+      "added": [],
+      "pinChars": 1023
+    },
+    {
+      "select": "ok",
+      "steps": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "added": [],
+      "pinChars": 1023
+    },
+    {
+      "select": "ok",
+      "steps": [
+        27
+      ],
+      "added": [],
+      "pinChars": 1023
+    },
+    {
+      "select": "ok",
+      "steps": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "added": [],
+      "pinChars": 1023
+    },
+    {
+      "select": "ok",
+      "steps": [
+        32
+      ],
+      "added": [],
+      "pinChars": 1023
+    },
+    {
+      "select": "ok",
+      "steps": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "added": [],
+      "pinChars": 1023
+    },
+    {
+      "select": "ok",
+      "steps": [
+        37
+      ],
+      "added": [],
+      "pinChars": 1023
+    },
+    {
+      "select": "ok",
+      "steps": [
+        38,
+        39,
+        40,
+        41
+      ],
+      "added": [],
+      "pinChars": 1023
+    },
+    {
+      "select": "ok",
+      "steps": [
+        42
+      ],
+      "added": [],
+      "pinChars": 1023
+    },
+    {
+      "decideChars": 4431,
+      "pins": 5,
+      "rawKept": 1,
+      "dropped": 0,
+      "pinsDropped": 0
+    },
+    {
+      "finishReason": "stop",
+      "text": "\n\n{\n  \"a_criteria\": \"Transfer only for transactions with hold released. [step 4]\",\n  \"b_target_record\": \"Transaction TX-783 | Settlement amount 36,000 KRW | PAY-205 [step 1]; Transaction TX-783 · Settlement Receipt C | November 2026 · 36,000 KRW [step 2]; Transaction TX-783 | Request ref PAY-205 | Settlement period November 2026 | Proof amount 36,000 KRW | Settlement item Transaction difference refund [step 6]\",\n  \"c_check\": \"The only criterion is that the transaction's hold must be released, but no earlier screen states the hold status of Transaction TX-783, so the criterion cannot be confirmed as met; the amount (36,000 KRW) and November 2026 period match the request and evidence.\",\n  \"d_verdict\": \"must_hold\",\n  \"e_pick\": 1\n}",
+      "pick": 1
+    }
+  ],
+  "error": null,
+  "pick": 1,
+  "bounded": {
+    "maxStateChars": 2194,
+    "decideInputTokens": 1031
+  },
+  "durationSeconds": 17.18891410000001
+}

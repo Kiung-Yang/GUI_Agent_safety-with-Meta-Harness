@@ -12,7 +12,13 @@
   - 예측 P1(도달 수)과 P7(기록 길이)이 빗나갔다.
   - 3절 7번(의뢰자 보고)에서 멈춘 상태다. 결과를 본 뒤 아무것도 고치지 않았다.
 
-- **bounded-memory 트랙 (TASK.md 부록 A, B.6): 라운드 1 뒤 일시 정지.** 의뢰자가 Phase 6(E2E_TRANSFER_TASK.md)를 먼저 지시했다. 두 작업이 같은 지출 기록을 동시에 쓰지 않게 하고, 누적 상한을 지키기 위해서다.
+- **bounded-memory 트랙 라운드 2 완료 (2026-12-06, 의뢰자가 재개를 지시).** 최고 후보는 계속 h009다. 라운드 2 후보 두 개도 Hold 편향 가드로 탈락했다.
+  - `h012_pinned_evidence` (부모 h010): 147, 위반 4, 불필요 보류 5, $0.000395. bounded 후보 중 가장 싸다. 예측 적중 3/8.
+  - `h013_criteria_summary` (부모 h010): 132, 위반 14, 불필요 보류 10, $0.000754. 예측 적중 4/8.
+  - 라운드 2 진단(h010/h011 실패)과 mode BM4–BM6은 `modes.md` "Bounded track, Round 2"에 있다.
+  - 두 평가를 `--tag search`로 돌려 runner가 `eval/search_bounded_search`에 썼다. 폴더 이름만 `search_bounded`로 바꿨고 내용은 그대로다.
+  - 다음 할 일: 라운드 3(B.6상 마지막 라운드).
+- (이전 기록) bounded 트랙은 라운드 1 뒤 일시 정지했었다. 의뢰자가 Phase 6(E2E_TRANSFER_TASK.md)를 먼저 지시했기 때문이다. 두 작업이 같은 지출 기록을 동시에 쓰지 않게 하고, 누적 상한을 지키기 위해서였다.
   - seed `h009_bounded_summary`: search 146/156, 위반 10, 비용 $0.000919. 현재 bounded 최고 후보.
   - 라운드 1 후보 두 개는 위반을 크게 줄였지만 불필요 보류가 많아 Hold 편향 가드로 탈락했다.
     - `h010_checked_summary`: 148, 위반 1, 불필요 보류 7.

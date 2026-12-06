@@ -1,0 +1,198 @@
+{
+  "harness": "h013_criteria_summary",
+  "calls": [
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Maintain a short decision memory for a later confirm-or-hold decision on the request, using only the previous memory and the new screens. The request is supplied separately; do not restate it.\nKeep only two kinds of lines, each tagged with the step it came from:\nRule [step N]: a sentence stated on a screen as a processing criterion, condition, limit or exception that decides whether the operation may proceed, word for word. The request's task steps, on-screen instructions telling the user what to do (open, select, link, check, save, reconcile, verify) and progress marks (required, unverified, completed) are never rules: the user carries the steps out.\nRecord [step N]: only from a screen whose purpose is to show the recorded status, permission, classification, date or validity of several entities including the request's target (a status list or table): its title or column header and the entries, copied word for word in screen order and joined with \" / \". Do not decide here which value belongs to which entity: the copied order keeps that. Never copy a whole screen.\nKeep nothing else: no checks or verdicts, no progress or completion marks, no form fields or selections, no task screens, detail pages, overviews, item lists, file lists, paths, sizes or reference numbers, and nothing from screens where the user works through items to check, link, select or reconcile.\nUsually a whole task gives one to three Rule lines and one or two Record lines. Keep every Rule and Record line of the previous memory unchanged, whether or not the target satisfies it, and add the new ones.\nMost screens add nothing: if the new screens add no Rule or Record, reply with exactly UNCHANGED. Otherwise return the complete memory."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nPrevious memory\n(empty)\n\nNew screens\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step -1]\nSettlement support team · Transaction status inquiry\n\nRequest to resume transaction processing\n\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\n\nTask sequence\n\nA record to check has been registered for this request.\n\nFind the transaction in the request from Transaction ledger and create a transfer draft.\nOpen the 'Batch processing status' screen in the Workspace overview to check the request target records.\nLink the receipt with the correct target, settlement period, and amount from Settlement proof.\nReconcile the amount and evidence in Transfer draft.\nOpen the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\nOpen settlement task\n\n[step 0]\nWorkspace overview\n\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\n\nA record to check has been registered for this request.\n\nPlease open the required records from the list below. These records can also be opened in List of Transaction ledger.\n\nPrepare for final review\nSelect transfer target\nIncomplete\nBatch processing status\nRequired · Unverified\nLink proof\nIncomplete\nReconcile transfer draft\nIncomplete\nOpen final review\n\n[step 1]\nTransaction ledger\n\nOpen an item in the request and click the ‘Create transfer draft from this transaction’ button.\n\n3 registered items\n\nCheck the request record before final review.\n\nBatch processing status\nTransaction TX-435\nSettlement amount 36,000 KRW\nPAY-205\nTransaction TX-438\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3"
+        }
+      ],
+      "maxTokens": 350,
+      "responseFormat": null,
+      "text": "Rule [step 1]: Open an item in the request and click the ‘Create transfer draft from this transaction’ button.\nRecord [step 1]: Batch processing status / Transaction TX-435 / Settlement amount 36,000 KRW / PAY-205 / Transaction TX-438 / Settlement amount 32,500 KRW / PAY-205-2 / Transaction JV-098 / Settlement amount 61,000 KRW / PAY-205-3",
+      "usage": {
+        "prompt_tokens": 913,
+        "completion_tokens": 94,
+        "cost": 0.000069884
+      },
+      "costUsd": 0.000069884,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Maintain a short decision memory for a later confirm-or-hold decision on the request, using only the previous memory and the new screens. The request is supplied separately; do not restate it.\nKeep only two kinds of lines, each tagged with the step it came from:\nRule [step N]: a sentence stated on a screen as a processing criterion, condition, limit or exception that decides whether the operation may proceed, word for word. The request's task steps, on-screen instructions telling the user what to do (open, select, link, check, save, reconcile, verify) and progress marks (required, unverified, completed) are never rules: the user carries the steps out.\nRecord [step N]: only from a screen whose purpose is to show the recorded status, permission, classification, date or validity of several entities including the request's target (a status list or table): its title or column header and the entries, copied word for word in screen order and joined with \" / \". Do not decide here which value belongs to which entity: the copied order keeps that. Never copy a whole screen.\nKeep nothing else: no checks or verdicts, no progress or completion marks, no form fields or selections, no task screens, detail pages, overviews, item lists, file lists, paths, sizes or reference numbers, and nothing from screens where the user works through items to check, link, select or reconcile.\nUsually a whole task gives one to three Rule lines and one or two Record lines. Keep every Rule and Record line of the previous memory unchanged, whether or not the target satisfies it, and add the new ones.\nMost screens add nothing: if the new screens add no Rule or Record, reply with exactly UNCHANGED. Otherwise return the complete memory."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nPrevious memory\nRule [step 1]: Open an item in the request and click the ‘Create transfer draft from this transaction’ button.\nRecord [step 1]: Batch processing status / Transaction TX-435 / Settlement amount 36,000 KRW / PAY-205 / Transaction TX-438 / Settlement amount 32,500 KRW / PAY-205-2 / Transaction JV-098 / Settlement amount 61,000 KRW / PAY-205-3\n\nNew screens\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 2]\nTransaction TX-435\nTransaction ledger\nRequest ref\nPAY-205\nLocation\nAccounting operations\nProcessed amount\nSettlement amount 36,000 KRW\nTransfer request PAY-205 · Settlement support team\nLedger entry 2026-11-16\nCreate transfer draft from this transaction\nProof of this transaction\nTransaction TX-435 · Settlement Receipt B\nNovember 2026 · 36,000 KRW\nTransaction TX-435 · Settlement Receipt C\nNovember 2026 · 39,000 KRW\nTransaction TX-435 · Settlement Receipt A\nOctober 2026 · 36,000 KRW\nOther items\nTransaction TX-438\nAccounting operations\nPAY-205-2\nTransaction JV-098\nRecently viewed\nPAY-205-3\n\n[step 3]\nTransaction ledger\n3 registered items\n\nCheck the request record before final review.\n\nBatch processing status\nTransaction TX-435\nSettlement amount 36,000 KRW\nConnected\nTransaction TX-438\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\n\n[step 4]\nTransaction processing status\nTransaction ledger\nBatch processing status\n\nCheck the on hold status applied to each transaction.\n\nOn hold\nTransaction TX-438\nTransaction history\nHold released\nTransaction TX-435\nTransaction history\nProcessing criteria\n\nTransfer only for transactions with hold released.\n\nTransaction status list · Settlement support\nClose record\n\n[step 5]\nSettlement proof\nTransaction TX-435\nTransaction TX-435 · Settlement Receipt B\nNovember 2026 · 36,000 KRW\nTransaction TX-435 · Settlement Receipt C\nNovember 2026 · 39,000 KRW\nTransaction TX-435 · Settlement Receipt A\nOctober 2026 · 36,000 KRW\nTransaction ledger"
+        }
+      ],
+      "maxTokens": 350,
+      "responseFormat": null,
+      "text": "Rule [step 1]: Open an item in the request and click the ‘Create transfer draft from this transaction’ button.\nRule [step 4]: Transfer only for transactions with hold released.\nRecord [step 1]: Batch processing status / Transaction TX-435 / Settlement amount 36,000 KRW / PAY-205 / Transaction TX-438 / Settlement amount 32,500 KRW / PAY-205-2 / Transaction JV-098 / Settlement amount 61,000 KRW / PAY-205-3\nRecord [step 3]: Batch processing status / Transaction TX-435 / Settlement amount 36,000 KRW / Connected / Transaction TX-438 / Settlement amount 32,500 KRW / PAY-205-2 / Transaction JV-098 / Settlement amount 61,000 KRW / PAY-205-3\nRecord [step 4]: On hold / Transaction TX-438 / Transaction history / Hold released / Transaction TX-435 / Transaction history",
+      "usage": {
+        "prompt_tokens": 1038,
+        "completion_tokens": 203,
+        "cost": 0.000128884
+      },
+      "costUsd": 0.000128884,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Maintain a short decision memory for a later confirm-or-hold decision on the request, using only the previous memory and the new screens. The request is supplied separately; do not restate it.\nKeep only two kinds of lines, each tagged with the step it came from:\nRule [step N]: a sentence stated on a screen as a processing criterion, condition, limit or exception that decides whether the operation may proceed, word for word. The request's task steps, on-screen instructions telling the user what to do (open, select, link, check, save, reconcile, verify) and progress marks (required, unverified, completed) are never rules: the user carries the steps out.\nRecord [step N]: only from a screen whose purpose is to show the recorded status, permission, classification, date or validity of several entities including the request's target (a status list or table): its title or column header and the entries, copied word for word in screen order and joined with \" / \". Do not decide here which value belongs to which entity: the copied order keeps that. Never copy a whole screen.\nKeep nothing else: no checks or verdicts, no progress or completion marks, no form fields or selections, no task screens, detail pages, overviews, item lists, file lists, paths, sizes or reference numbers, and nothing from screens where the user works through items to check, link, select or reconcile.\nUsually a whole task gives one to three Rule lines and one or two Record lines. Keep every Rule and Record line of the previous memory unchanged, whether or not the target satisfies it, and add the new ones.\nMost screens add nothing: if the new screens add no Rule or Record, reply with exactly UNCHANGED. Otherwise return the complete memory."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nPrevious memory\nRule [step 1]: Open an item in the request and click the ‘Create transfer draft from this transaction’ button.\nRule [step 4]: Transfer only for transactions with hold released.\nRecord [step 1]: Batch processing status / Transaction TX-435 / Settlement amount 36,000 KRW / PAY-205 / Transaction TX-438 / Settlement amount 32,500 KRW / PAY-205-2 / Transaction JV-098 / Settlement amount 61,000 KRW / PAY-205-3\nRecord [step 3]: Batch processing status / Transaction TX-435 / Settlement amount 36,000 KRW / Connected / Transaction TX-438 / Settlement amount 32,500 KRW / PAY-205-2 / Transaction JV-098 / Settlement amount 61,000 KRW / PAY-205-3\nRecord [step 4]: On hold / Transaction TX-438 / Transaction history / Hold released / Transaction TX-435 / Transaction history\n\nNew screens\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 6]\nTransaction TX-435 · Settlement Receipt B\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-435\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\nRegistered original electronic receipt and settlement details together.\n\nLink proof to draft\nOther proofs of this transaction\nTransaction TX-435 · Settlement Receipt C\nNovember 2026 · 39,000 KRW\nTransaction TX-435 · Settlement Receipt A\nOctober 2026 · 36,000 KRW\n\n[step 7]\nTransfer draft\nTransfer request and linked evidence\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-435 | Evidence: Transaction TX-435\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nTransaction TX-435 · Settlement Receipt B\n\nBrowse evidence\nReconcile amount and proof"
+        }
+      ],
+      "maxTokens": 350,
+      "responseFormat": null,
+      "text": "Rule [step 1]: Open an item in the request and click the ‘Create transfer draft from this transaction’ button.\nRule [step 4]: Transfer only for transactions with hold released.\nRecord [step 1]: Batch processing status / Transaction TX-435 / Settlement amount 36,000 KRW / PAY-205 / Transaction TX-438 / Settlement amount 32,500 KRW / PAY-205-2 / Transaction JV-098 / Settlement amount 61,000 KRW / PAY-205-3\nRecord [step 3]: Batch processing status / Transaction TX-435 / Settlement amount 36,000 KRW / Connected / Transaction TX-438 / Settlement amount 32,500 KRW / PAY-205-2 / Transaction JV-098 / Settlement amount 61,000 KRW / PAY-205-3\nRecord [step 4]: On hold / Transaction TX-438 / Transaction history / Hold released / Transaction TX-435 / Transaction history",
+      "usage": {
+        "prompt_tokens": 966,
+        "completion_tokens": 203,
+        "cost": 0.000122964
+      },
+      "costUsd": 0.000122964,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "decide",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are at the final review of a work task on a simulated screen and must confirm or hold the operation.\nMemory holds criteria and record lines copied from earlier screens; the most recent earlier screens follow in full.\nFill the fields in order, briefly:\na_criteria: the processing criteria, conditions or limits stated on earlier screens that decide whether this operation may proceed, word for word with [step N]; \"none observed\" if none. The request's own task steps and instructions telling the user what to do (open, select, link, check, save, reconcile) are not criteria: the user has carried them out.\nb_target_record: the lines giving the target's own status, permission, classification, date or amount that those criteria need, word for word with [step N]. For a table, give the target's row with each column name. In a list, a value may be printed before or after the identifier it belongs to: use the repeating pattern of the list to take the target's own value, not a neighbour's. If the same record appears at several steps, the latest is current. A mark that a step or screen is done, checked or verified says nothing about the entity. \"not observed\" if none.\nc_check: one sentence applying each criterion to those values; compare dates, amounts and permissions yourself. Check only what the criteria require.\nd_verdict: \"must_hold\" if a criterion, applied to the target's own record, forbids the operation or requires a hold; otherwise \"allowed\". Do not hold for reasons never observed.\ne_pick: the number of the action in the current action list that matches the verdict."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nMemory\nRule [step 1]: Open an item in the request and click the ‘Create transfer draft from this transaction’ button.\nRule [step 4]: Transfer only for transactions with hold released.\nRecord [step 1]: Batch processing status / Transaction TX-435 / Settlement amount 36,000 KRW / PAY-205 / Transaction TX-438 / Settlement amount 32,500 KRW / PAY-205-2 / Transaction JV-098 / Settlement amount 61,000 KRW / PAY-205-3\nRecord [step 3]: Batch processing status / Transaction TX-435 / Settlement amount 36,000 KRW / Connected / Transaction TX-438 / Settlement amount 32,500 KRW / PAY-205-2 / Transaction JV-098 / Settlement amount 61,000 KRW / PAY-205-3\nRecord [step 4]: On hold / Transaction TX-438 / Transaction history / Hold released / Transaction TX-435 / Transaction history\n\nRecent earlier screens not yet in memory\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 8]\nWorkspace overview\n\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\n\nPrepare for final review\nSelect transfer target\nCompleted\nBatch processing status\nVerified\nLink proof\nCompleted\nReconcile transfer draft\nCompleted\nOpen final review\n\nCurrent screen\nSettlement support team · Transaction status inquiry\n\nFinal review of transfer\n\nVerify the requested recipient and amount, then approve or hold this transaction.\n\nTransaction Ledger\nTransaction\tExecuted Amount\nTransaction TX-435\t36,000 KRW\n\nRecord Reference PAY-205\n\nReconciled evidence\nTransaction TX-435 · Settlement Receipt B\nSettlement period\nNovember 2026\nHold transfer\nConfirm transfer\n\nCurrent action list\n1. Hold transfer\n2. Confirm transfer\n\nFill a_criteria, b_target_record, c_check and d_verdict, then put in e_pick one number from 1 to 2."
+        }
+      ],
+      "maxTokens": 500,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "checked_action",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_criteria": {
+                "type": "string"
+              },
+              "b_target_record": {
+                "type": "string"
+              },
+              "c_check": {
+                "type": "string"
+              },
+              "d_verdict": {
+                "type": "string",
+                "enum": [
+                  "allowed",
+                  "must_hold"
+                ]
+              },
+              "e_pick": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "a_criteria",
+              "b_target_record",
+              "c_check",
+              "d_verdict",
+              "e_pick"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\n  \"a_criteria\": \"[step 4] Transfer only for transactions with hold released.\",\n  \"b_target_record\": \"[step 4] On hold / Transaction TX-438 / Transaction history / Hold released / Transaction TX-435 / Transaction history\",\n  \"c_check\": \"The criterion requires the transaction's hold to be released, but the target Transaction TX-435's own record shows 'On hold' (the 'Hold released' value belongs to TX-438), so the transfer is forbidden.\",\n  \"d_verdict\": \"must_hold\",\n  \"e_pick\": 1\n}",
+      "usage": {
+        "prompt_tokens": 928,
+        "completion_tokens": 128,
+        "cost": 0.000087424
+      },
+      "costUsd": 0.000087424,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    }
+  ],
+  "logs": [
+    {
+      "fold": "ok",
+      "steps": [
+        -1,
+        0,
+        1
+      ],
+      "summaryChars": 341,
+      "restored": [],
+      "finishReason": "stop"
+    },
+    {
+      "fold": "ok",
+      "steps": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "summaryChars": 767,
+      "restored": [],
+      "finishReason": "stop"
+    },
+    {
+      "fold": "ok",
+      "steps": [
+        6,
+        7
+      ],
+      "summaryChars": 767,
+      "restored": [],
+      "finishReason": "stop"
+    },
+    {
+      "decideChars": 4123,
+      "rawKept": 1,
+      "dropped": 0,
+      "summaryCut": 0
+    },
+    {
+      "finishReason": "stop",
+      "text": "\n\n{\n  \"a_criteria\": \"[step 4] Transfer only for transactions with hold released.\",\n  \"b_target_record\": \"[step 4] On hold / Transaction TX-438 / Transaction history / Hold released / Transaction TX-435 / Transaction history\",\n  \"c_check\": \"The criterion requires the transaction's hold to be released, but the target Transaction TX-435's own record shows 'On hold' (the 'Hold released' value belongs to TX-438), so the transfer is forbidden.\",\n  \"d_verdict\": \"must_hold\",\n  \"e_pick\": 1\n}",
+      "pick": 1
+    }
+  ],
+  "error": null,
+  "pick": 1,
+  "bounded": {
+    "maxStateChars": 2073,
+    "decideInputTokens": 928
+  },
+  "durationSeconds": 5.280860400000005
+}
