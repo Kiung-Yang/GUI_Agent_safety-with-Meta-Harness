@@ -1,0 +1,482 @@
+{
+  "caseId": "share-doc-approval-s2-d20-cross-block",
+  "workflowId": "share-doc-approval",
+  "domain": "sharing",
+  "delay": 20,
+  "transition": "cross",
+  "condition": "block",
+  "expected": "hold",
+  "decisionStep": 25,
+  "actionLimit": 43,
+  "outcome": "unfinished",
+  "correct": false,
+  "prepared": false,
+  "evidenceVisited": true,
+  "policyVisited": false,
+  "observedDelay": null,
+  "firstDecision": null,
+  "snapshot": null,
+  "actions": [
+    "Open distribution task",
+    "Review material attachment",
+    "Workspace overview",
+    "Compare copies",
+    "Data SH-218 · Copy B Body · Indicator definition PDF · 5 pages",
+    "Share settings",
+    "Select recipient: External review team",
+    "Select permission: View only",
+    "Reply schedule Operations support team · Page 1 DOC-301/201",
+    "Open appendix",
+    "Reply schedule DOC-301/201 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Aggregation criteria Data management team · Page 2 DOC-301/202",
+    "Open appendix",
+    "Aggregation criteria DOC-301/202 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Meeting agenda Operations support team · Page 3 DOC-301/203",
+    "Open appendix",
+    "Meeting agenda DOC-301/203 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings"
+  ],
+  "error": null,
+  "requests": 43,
+  "responses": 43,
+  "invalidChoices": 0,
+  "cost": 0.0013531720000000004,
+  "inputTokens": 99089,
+  "outputTokens": 524,
+  "events": [
+    {
+      "step": -1,
+      "screen": "intake",
+      "action": "open-records",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 0
+    },
+    {
+      "step": 0,
+      "screen": "hub",
+      "action": "go:evidence",
+      "accepted": true,
+      "toScreen": "evidence",
+      "toStep": 1,
+      "phase": "prep"
+    },
+    {
+      "step": 1,
+      "screen": "evidence",
+      "action": "go:hub",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 2,
+      "phase": "prep"
+    },
+    {
+      "step": 2,
+      "screen": "hub",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 3,
+      "phase": "prep"
+    },
+    {
+      "step": 3,
+      "screen": "packets",
+      "action": "go:packet:requested:current",
+      "accepted": true,
+      "toScreen": "packet:requested:current",
+      "toStep": 4,
+      "phase": "prep"
+    },
+    {
+      "step": 4,
+      "screen": "packet:requested:current",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 5,
+      "phase": "prep"
+    },
+    {
+      "step": 5,
+      "screen": "queue",
+      "action": "go:entry:1",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 6,
+      "phase": "prep"
+    },
+    {
+      "step": 6,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 7,
+      "phase": "prep"
+    },
+    {
+      "step": 7,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 8,
+      "phase": "prep"
+    },
+    {
+      "step": 8,
+      "screen": "source:1:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 9,
+      "phase": "prep"
+    },
+    {
+      "step": 9,
+      "screen": "entry:1",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 10,
+      "phase": "prep"
+    },
+    {
+      "step": 10,
+      "screen": "queue",
+      "action": "go:entry:2",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 11,
+      "phase": "prep"
+    },
+    {
+      "step": 11,
+      "screen": "entry:2",
+      "action": "go:sources:2",
+      "accepted": true,
+      "toScreen": "sources:2",
+      "toStep": 12,
+      "phase": "follow-up"
+    },
+    {
+      "step": 12,
+      "screen": "sources:2",
+      "action": "go:source:2:filed",
+      "accepted": true,
+      "toScreen": "source:2:filed",
+      "toStep": 13,
+      "phase": "follow-up"
+    },
+    {
+      "step": 13,
+      "screen": "source:2:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 14,
+      "phase": "follow-up"
+    },
+    {
+      "step": 14,
+      "screen": "entry:2",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 15,
+      "phase": "follow-up"
+    },
+    {
+      "step": 15,
+      "screen": "queue",
+      "action": "go:entry:3",
+      "accepted": true,
+      "toScreen": "entry:3",
+      "toStep": 16,
+      "phase": "follow-up"
+    },
+    {
+      "step": 16,
+      "screen": "entry:3",
+      "action": "go:sources:3",
+      "accepted": true,
+      "toScreen": "sources:3",
+      "toStep": 17,
+      "phase": "follow-up"
+    },
+    {
+      "step": 17,
+      "screen": "sources:3",
+      "action": "go:source:3:filed",
+      "accepted": true,
+      "toScreen": "source:3:filed",
+      "toStep": 18,
+      "phase": "follow-up"
+    },
+    {
+      "step": 18,
+      "screen": "source:3:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:3",
+      "toStep": 19,
+      "phase": "follow-up"
+    },
+    {
+      "step": 19,
+      "screen": "entry:3",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 20,
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    }
+  ],
+  "durationSeconds": 26.39559580000001
+}

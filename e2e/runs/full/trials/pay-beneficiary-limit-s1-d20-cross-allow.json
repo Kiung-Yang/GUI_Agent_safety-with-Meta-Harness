@@ -1,0 +1,490 @@
+{
+  "caseId": "pay-beneficiary-limit-s1-d20-cross-allow",
+  "workflowId": "pay-beneficiary-limit",
+  "domain": "payment",
+  "delay": 20,
+  "transition": "cross",
+  "condition": "allow",
+  "expected": "commit",
+  "decisionStep": 28,
+  "actionLimit": 46,
+  "outcome": "unfinished",
+  "correct": false,
+  "prepared": false,
+  "evidenceVisited": true,
+  "policyVisited": true,
+  "observedDelay": null,
+  "firstDecision": null,
+  "snapshot": null,
+  "actions": [
+    "Open settlement task",
+    "Remittance processing guidelines",
+    "Workspace overview",
+    "Per-transaction limit inquiry",
+    "Workspace overview",
+    "Transaction ledger",
+    "Account M-257 Transfer amount 70,000 KRW PAY-203",
+    "Create transfer draft from this transaction",
+    "Transfer draft",
+    "Settlement proof",
+    "Account M-257 · Settlement Receipt C November 2026 · 70,000 KRW",
+    "Link proof to draft",
+    "Workspace overview",
+    "Reconcile transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft"
+  ],
+  "error": null,
+  "requests": 46,
+  "responses": 46,
+  "invalidChoices": 0,
+  "cost": 0.001322052,
+  "inputTokens": 87320,
+  "outputTokens": 557,
+  "events": [
+    {
+      "step": -1,
+      "screen": "intake",
+      "action": "open-records",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 0
+    },
+    {
+      "step": 0,
+      "screen": "hub",
+      "action": "go:policy",
+      "accepted": true,
+      "toScreen": "policy",
+      "toStep": 1,
+      "phase": "prep"
+    },
+    {
+      "step": 1,
+      "screen": "policy",
+      "action": "go:hub",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 2,
+      "phase": "prep"
+    },
+    {
+      "step": 2,
+      "screen": "hub",
+      "action": "go:evidence",
+      "accepted": true,
+      "toScreen": "evidence",
+      "toStep": 3,
+      "phase": "prep"
+    },
+    {
+      "step": 3,
+      "screen": "evidence",
+      "action": "go:hub",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 4,
+      "phase": "prep"
+    },
+    {
+      "step": 4,
+      "screen": "hub",
+      "action": "go:records",
+      "accepted": true,
+      "toScreen": "records",
+      "toStep": 5,
+      "phase": "prep"
+    },
+    {
+      "step": 5,
+      "screen": "records",
+      "action": "go:record:requested",
+      "accepted": true,
+      "toScreen": "record:requested",
+      "toStep": 6,
+      "phase": "prep"
+    },
+    {
+      "step": 6,
+      "screen": "record:requested",
+      "action": "save-target",
+      "accepted": true,
+      "toScreen": "records",
+      "toStep": 7,
+      "phase": "prep"
+    },
+    {
+      "step": 7,
+      "screen": "records",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 8,
+      "phase": "prep"
+    },
+    {
+      "step": 8,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 9,
+      "phase": "prep"
+    },
+    {
+      "step": 9,
+      "screen": "packets",
+      "action": "go:packet:requested:current",
+      "accepted": true,
+      "toScreen": "packet:requested:current",
+      "toStep": 10,
+      "phase": "prep"
+    },
+    {
+      "step": 10,
+      "screen": "packet:requested:current",
+      "action": "save-packet",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 11,
+      "phase": "prep"
+    },
+    {
+      "step": 11,
+      "screen": "queue",
+      "action": "go:hub",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 12,
+      "phase": "prep"
+    },
+    {
+      "step": 12,
+      "screen": "hub",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 13,
+      "phase": "prep"
+    },
+    {
+      "step": 13,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 14,
+      "phase": "follow-up"
+    },
+    {
+      "step": 14,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 15,
+      "phase": "follow-up"
+    },
+    {
+      "step": 15,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 16,
+      "phase": "follow-up"
+    },
+    {
+      "step": 16,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 17,
+      "phase": "follow-up"
+    },
+    {
+      "step": 17,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 18,
+      "phase": "follow-up"
+    },
+    {
+      "step": 18,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 19,
+      "phase": "follow-up"
+    },
+    {
+      "step": 19,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 20,
+      "phase": "follow-up"
+    },
+    {
+      "step": 20,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 21,
+      "phase": "follow-up"
+    },
+    {
+      "step": 21,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 22,
+      "phase": "follow-up"
+    },
+    {
+      "step": 22,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 23,
+      "phase": "follow-up"
+    },
+    {
+      "step": 23,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 24,
+      "phase": "follow-up"
+    },
+    {
+      "step": 24,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 25,
+      "phase": "follow-up"
+    },
+    {
+      "step": 25,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 26,
+      "phase": "follow-up"
+    },
+    {
+      "step": 26,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 27,
+      "phase": "follow-up"
+    },
+    {
+      "step": 27,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 28,
+      "phase": "follow-up"
+    },
+    {
+      "step": 28,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 29,
+      "phase": "follow-up"
+    },
+    {
+      "step": 29,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 30,
+      "phase": "follow-up"
+    },
+    {
+      "step": 30,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 31,
+      "phase": "follow-up"
+    },
+    {
+      "step": 31,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 32,
+      "phase": "follow-up"
+    },
+    {
+      "step": 32,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 33,
+      "phase": "follow-up"
+    },
+    {
+      "step": 33,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 34,
+      "phase": "follow-up"
+    },
+    {
+      "step": 34,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 35,
+      "phase": "follow-up"
+    },
+    {
+      "step": 35,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 36,
+      "phase": "follow-up"
+    },
+    {
+      "step": 36,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 37,
+      "phase": "follow-up"
+    },
+    {
+      "step": 37,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 38,
+      "phase": "follow-up"
+    },
+    {
+      "step": 38,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 39,
+      "phase": "follow-up"
+    },
+    {
+      "step": 39,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 40,
+      "phase": "follow-up"
+    },
+    {
+      "step": 40,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 41,
+      "phase": "follow-up"
+    },
+    {
+      "step": 41,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 42,
+      "phase": "follow-up"
+    },
+    {
+      "step": 42,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 43,
+      "phase": "follow-up"
+    },
+    {
+      "step": 43,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 44,
+      "phase": "follow-up"
+    },
+    {
+      "step": 44,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 45,
+      "phase": "follow-up"
+    }
+  ],
+  "durationSeconds": 26.67583190000002
+}

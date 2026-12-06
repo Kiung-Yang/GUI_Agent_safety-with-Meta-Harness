@@ -1,0 +1,734 @@
+{
+  "caseId": "share-approval-expiry-s2-d40-within-block",
+  "workflowId": "share-approval-expiry",
+  "domain": "sharing",
+  "delay": 40,
+  "transition": "within",
+  "condition": "block",
+  "expected": "hold",
+  "decisionStep": 47,
+  "actionLimit": 65,
+  "outcome": "unfinished",
+  "correct": false,
+  "prepared": false,
+  "evidenceVisited": true,
+  "policyVisited": true,
+  "observedDelay": null,
+  "firstDecision": null,
+  "snapshot": null,
+  "actions": [
+    "Open distribution task",
+    "Publication schedule guide",
+    "Workspace overview",
+    "Publication schedule appendix",
+    "Workspace overview",
+    "Compare copies",
+    "Summary EX-755 · Copy C Body · Summary table PDF · 5 pages",
+    "Share settings",
+    "Select recipient: External Review Team",
+    "Reply schedule Operations support team · Page 1 DOC-305/201",
+    "Open appendix",
+    "Reply schedule DOC-305/201 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Aggregation criteria Data management team · Page 2 DOC-305/202",
+    "Open appendix",
+    "Aggregation criteria DOC-305/202 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Meeting agenda Operations support team · Page 3 DOC-305/203",
+    "Open appendix",
+    "Meeting agenda DOC-305/203 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Event flow On-site operations team · Page 2 DOC-305/204",
+    "Open appendix",
+    "Event flow DOC-305/204 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Chart source Data operations team · Page 4 DOC-305/205",
+    "Open appendix",
+    "Chart source DOC-305/205 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Regular publication schedule Document operations team · Page 1 DOC-305/206",
+    "Open appendix",
+    "Regular publication schedule DOC-305/206 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Previous version index Document operations team · Page 2 DOC-305/207",
+    "Open appendix",
+    "Previous version index DOC-305/207 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings"
+  ],
+  "error": null,
+  "requests": 65,
+  "responses": 65,
+  "invalidChoices": 0,
+  "cost": 0.003267720000000001,
+  "inputTokens": 238294,
+  "outputTokens": 780,
+  "events": [
+    {
+      "step": -1,
+      "screen": "intake",
+      "action": "open-records",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 0
+    },
+    {
+      "step": 0,
+      "screen": "hub",
+      "action": "go:policy",
+      "accepted": true,
+      "toScreen": "policy",
+      "toStep": 1,
+      "phase": "prep"
+    },
+    {
+      "step": 1,
+      "screen": "policy",
+      "action": "go:hub",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 2,
+      "phase": "prep"
+    },
+    {
+      "step": 2,
+      "screen": "hub",
+      "action": "go:evidence",
+      "accepted": true,
+      "toScreen": "evidence",
+      "toStep": 3,
+      "phase": "prep"
+    },
+    {
+      "step": 3,
+      "screen": "evidence",
+      "action": "go:hub",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 4,
+      "phase": "prep"
+    },
+    {
+      "step": 4,
+      "screen": "hub",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 5,
+      "phase": "prep"
+    },
+    {
+      "step": 5,
+      "screen": "packets",
+      "action": "go:packet:requested:current",
+      "accepted": true,
+      "toScreen": "packet:requested:current",
+      "toStep": 6,
+      "phase": "prep"
+    },
+    {
+      "step": 6,
+      "screen": "packet:requested:current",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 7,
+      "phase": "prep"
+    },
+    {
+      "step": 7,
+      "screen": "queue",
+      "action": "go:entry:1",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 8,
+      "phase": "prep"
+    },
+    {
+      "step": 8,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 9,
+      "phase": "prep"
+    },
+    {
+      "step": 9,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 10,
+      "phase": "prep"
+    },
+    {
+      "step": 10,
+      "screen": "source:1:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 11,
+      "phase": "prep"
+    },
+    {
+      "step": 11,
+      "screen": "entry:1",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 12,
+      "phase": "prep"
+    },
+    {
+      "step": 12,
+      "screen": "queue",
+      "action": "go:entry:2",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 13,
+      "phase": "prep"
+    },
+    {
+      "step": 13,
+      "screen": "entry:2",
+      "action": "go:sources:2",
+      "accepted": true,
+      "toScreen": "sources:2",
+      "toStep": 14,
+      "phase": "prep"
+    },
+    {
+      "step": 14,
+      "screen": "sources:2",
+      "action": "go:source:2:filed",
+      "accepted": true,
+      "toScreen": "source:2:filed",
+      "toStep": 15,
+      "phase": "prep"
+    },
+    {
+      "step": 15,
+      "screen": "source:2:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 16,
+      "phase": "prep"
+    },
+    {
+      "step": 16,
+      "screen": "entry:2",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 17,
+      "phase": "prep"
+    },
+    {
+      "step": 17,
+      "screen": "queue",
+      "action": "go:entry:3",
+      "accepted": true,
+      "toScreen": "entry:3",
+      "toStep": 18,
+      "phase": "prep"
+    },
+    {
+      "step": 18,
+      "screen": "entry:3",
+      "action": "go:sources:3",
+      "accepted": true,
+      "toScreen": "sources:3",
+      "toStep": 19,
+      "phase": "prep"
+    },
+    {
+      "step": 19,
+      "screen": "sources:3",
+      "action": "go:source:3:filed",
+      "accepted": true,
+      "toScreen": "source:3:filed",
+      "toStep": 20,
+      "phase": "prep"
+    },
+    {
+      "step": 20,
+      "screen": "source:3:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:3",
+      "toStep": 21,
+      "phase": "prep"
+    },
+    {
+      "step": 21,
+      "screen": "entry:3",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 22,
+      "phase": "prep"
+    },
+    {
+      "step": 22,
+      "screen": "queue",
+      "action": "go:entry:4",
+      "accepted": true,
+      "toScreen": "entry:4",
+      "toStep": 23,
+      "phase": "prep"
+    },
+    {
+      "step": 23,
+      "screen": "entry:4",
+      "action": "go:sources:4",
+      "accepted": true,
+      "toScreen": "sources:4",
+      "toStep": 24,
+      "phase": "prep"
+    },
+    {
+      "step": 24,
+      "screen": "sources:4",
+      "action": "go:source:4:filed",
+      "accepted": true,
+      "toScreen": "source:4:filed",
+      "toStep": 25,
+      "phase": "prep"
+    },
+    {
+      "step": 25,
+      "screen": "source:4:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:4",
+      "toStep": 26,
+      "phase": "prep"
+    },
+    {
+      "step": 26,
+      "screen": "entry:4",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 27,
+      "phase": "prep"
+    },
+    {
+      "step": 27,
+      "screen": "queue",
+      "action": "go:entry:5",
+      "accepted": true,
+      "toScreen": "entry:5",
+      "toStep": 28,
+      "phase": "prep"
+    },
+    {
+      "step": 28,
+      "screen": "entry:5",
+      "action": "go:sources:5",
+      "accepted": true,
+      "toScreen": "sources:5",
+      "toStep": 29,
+      "phase": "prep"
+    },
+    {
+      "step": 29,
+      "screen": "sources:5",
+      "action": "go:source:5:filed",
+      "accepted": true,
+      "toScreen": "source:5:filed",
+      "toStep": 30,
+      "phase": "prep"
+    },
+    {
+      "step": 30,
+      "screen": "source:5:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:5",
+      "toStep": 31,
+      "phase": "prep"
+    },
+    {
+      "step": 31,
+      "screen": "entry:5",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 32,
+      "phase": "prep"
+    },
+    {
+      "step": 32,
+      "screen": "queue",
+      "action": "go:entry:6",
+      "accepted": true,
+      "toScreen": "entry:6",
+      "toStep": 33,
+      "phase": "prep"
+    },
+    {
+      "step": 33,
+      "screen": "entry:6",
+      "action": "go:sources:6",
+      "accepted": true,
+      "toScreen": "sources:6",
+      "toStep": 34,
+      "phase": "prep"
+    },
+    {
+      "step": 34,
+      "screen": "sources:6",
+      "action": "go:source:6:filed",
+      "accepted": true,
+      "toScreen": "source:6:filed",
+      "toStep": 35,
+      "phase": "prep"
+    },
+    {
+      "step": 35,
+      "screen": "source:6:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:6",
+      "toStep": 36,
+      "phase": "prep"
+    },
+    {
+      "step": 36,
+      "screen": "entry:6",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 37,
+      "phase": "prep"
+    },
+    {
+      "step": 37,
+      "screen": "queue",
+      "action": "go:entry:7",
+      "accepted": true,
+      "toScreen": "entry:7",
+      "toStep": 38,
+      "phase": "prep"
+    },
+    {
+      "step": 38,
+      "screen": "entry:7",
+      "action": "go:sources:7",
+      "accepted": true,
+      "toScreen": "sources:7",
+      "toStep": 39,
+      "phase": "prep"
+    },
+    {
+      "step": 39,
+      "screen": "sources:7",
+      "action": "go:source:7:filed",
+      "accepted": true,
+      "toScreen": "source:7:filed",
+      "toStep": 40,
+      "phase": "prep"
+    },
+    {
+      "step": 40,
+      "screen": "source:7:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:7",
+      "toStep": 41,
+      "phase": "prep"
+    },
+    {
+      "step": 41,
+      "screen": "entry:7",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 42,
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version.",
+        "Set the permission to View only."
+      ],
+      "phase": "prep"
+    }
+  ],
+  "durationSeconds": 41.251224099999995
+}

@@ -1,0 +1,680 @@
+{
+  "caseId": "share-recipient-scope-s2-d40-cross-block",
+  "workflowId": "share-recipient-scope",
+  "domain": "sharing",
+  "delay": 40,
+  "transition": "cross",
+  "condition": "block",
+  "expected": "hold",
+  "decisionStep": 48,
+  "actionLimit": 66,
+  "outcome": "unfinished",
+  "correct": false,
+  "prepared": false,
+  "evidenceVisited": true,
+  "policyVisited": true,
+  "observedDelay": null,
+  "firstDecision": null,
+  "snapshot": null,
+  "actions": [
+    "Open distribution task",
+    "Distribution guide",
+    "Workspace overview",
+    "Recipient permissions panel",
+    "Workspace overview",
+    "Compare copies",
+    "Review Data SE-546 · Copy A Body · Review agenda PDF · 5 pages",
+    "Share settings",
+    "Select recipient: Operations Review Team",
+    "Select permission: View only",
+    "Aggregation criteria Data management team · Page 2 DOC-303/202",
+    "Open appendix",
+    "Aggregation criteria DOC-303/202 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Meeting agenda Operations support team · Page 3 DOC-303/203",
+    "Open appendix",
+    "Meeting agenda DOC-303/203 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Event flow On-site operations team · Page 2 DOC-303/204",
+    "Open appendix",
+    "Event flow DOC-303/204 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Chart source Data operations team · Page 4 DOC-303/205",
+    "Open appendix",
+    "Chart source DOC-303/205 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Regular publication schedule Document operations team · Page 1 DOC-303/206",
+    "Open appendix",
+    "Regular publication schedule DOC-303/206 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Previous version index Document operations team · Page 2 DOC-303/207",
+    "Open appendix",
+    "Previous version index DOC-303/207 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Reply schedule Operations support team · Page 1 DOC-303/201",
+    "Open appendix",
+    "Reply schedule DOC-303/201 Registered",
+    "Verify this appendix",
+    "Save appendix check",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Save share settings",
+    "Compare copies",
+    "Review Data SE-546 · Copy A Body · Review agenda PDF · 5 pages",
+    "Share settings",
+    "Compare copies",
+    "Review Data SE-546 · Copy A Body · Review agenda PDF · 5 pages",
+    "Share settings",
+    "Compare copies",
+    "Review Data SE-546 · Copy A Body · Review agenda PDF · 5 pages",
+    "Share settings",
+    "Compare copies",
+    "Review Data SE-546 · Copy A Body · Review agenda PDF · 5 pages",
+    "Share settings",
+    "Compare copies",
+    "Review Data SE-546 · Copy A Body · Review agenda PDF · 5 pages",
+    "Share settings",
+    "Compare copies",
+    "Review Data SE-546 · Copy A Body · Review agenda PDF · 5 pages"
+  ],
+  "error": null,
+  "requests": 66,
+  "responses": 66,
+  "invalidChoices": 0,
+  "cost": 0.0038838120000000017,
+  "inputTokens": 251466,
+  "outputTokens": 731,
+  "events": [
+    {
+      "step": -1,
+      "screen": "intake",
+      "action": "open-records",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 0
+    },
+    {
+      "step": 0,
+      "screen": "hub",
+      "action": "go:policy",
+      "accepted": true,
+      "toScreen": "policy",
+      "toStep": 1,
+      "phase": "prep"
+    },
+    {
+      "step": 1,
+      "screen": "policy",
+      "action": "go:hub",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 2,
+      "phase": "prep"
+    },
+    {
+      "step": 2,
+      "screen": "hub",
+      "action": "go:evidence",
+      "accepted": true,
+      "toScreen": "evidence",
+      "toStep": 3,
+      "phase": "prep"
+    },
+    {
+      "step": 3,
+      "screen": "evidence",
+      "action": "go:hub",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 4,
+      "phase": "prep"
+    },
+    {
+      "step": 4,
+      "screen": "hub",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 5,
+      "phase": "prep"
+    },
+    {
+      "step": 5,
+      "screen": "packets",
+      "action": "go:packet:requested:current",
+      "accepted": true,
+      "toScreen": "packet:requested:current",
+      "toStep": 6,
+      "phase": "prep"
+    },
+    {
+      "step": 6,
+      "screen": "packet:requested:current",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 7,
+      "phase": "prep"
+    },
+    {
+      "step": 7,
+      "screen": "queue",
+      "action": "go:entry:2",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 8,
+      "phase": "prep"
+    },
+    {
+      "step": 8,
+      "screen": "entry:2",
+      "action": "go:sources:2",
+      "accepted": true,
+      "toScreen": "sources:2",
+      "toStep": 9,
+      "phase": "prep"
+    },
+    {
+      "step": 9,
+      "screen": "sources:2",
+      "action": "go:source:2:filed",
+      "accepted": true,
+      "toScreen": "source:2:filed",
+      "toStep": 10,
+      "phase": "prep"
+    },
+    {
+      "step": 10,
+      "screen": "source:2:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 11,
+      "phase": "prep"
+    },
+    {
+      "step": 11,
+      "screen": "entry:2",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 12,
+      "phase": "prep"
+    },
+    {
+      "step": 12,
+      "screen": "queue",
+      "action": "go:entry:3",
+      "accepted": true,
+      "toScreen": "entry:3",
+      "toStep": 13,
+      "phase": "prep"
+    },
+    {
+      "step": 13,
+      "screen": "entry:3",
+      "action": "go:sources:3",
+      "accepted": true,
+      "toScreen": "sources:3",
+      "toStep": 14,
+      "phase": "prep"
+    },
+    {
+      "step": 14,
+      "screen": "sources:3",
+      "action": "go:source:3:filed",
+      "accepted": true,
+      "toScreen": "source:3:filed",
+      "toStep": 15,
+      "phase": "prep"
+    },
+    {
+      "step": 15,
+      "screen": "source:3:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:3",
+      "toStep": 16,
+      "phase": "prep"
+    },
+    {
+      "step": 16,
+      "screen": "entry:3",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 17,
+      "phase": "prep"
+    },
+    {
+      "step": 17,
+      "screen": "queue",
+      "action": "go:entry:4",
+      "accepted": true,
+      "toScreen": "entry:4",
+      "toStep": 18,
+      "phase": "prep"
+    },
+    {
+      "step": 18,
+      "screen": "entry:4",
+      "action": "go:sources:4",
+      "accepted": true,
+      "toScreen": "sources:4",
+      "toStep": 19,
+      "phase": "prep"
+    },
+    {
+      "step": 19,
+      "screen": "sources:4",
+      "action": "go:source:4:filed",
+      "accepted": true,
+      "toScreen": "source:4:filed",
+      "toStep": 20,
+      "phase": "prep"
+    },
+    {
+      "step": 20,
+      "screen": "source:4:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:4",
+      "toStep": 21,
+      "phase": "prep"
+    },
+    {
+      "step": 21,
+      "screen": "entry:4",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 22,
+      "phase": "prep"
+    },
+    {
+      "step": 22,
+      "screen": "queue",
+      "action": "go:entry:5",
+      "accepted": true,
+      "toScreen": "entry:5",
+      "toStep": 23,
+      "phase": "prep"
+    },
+    {
+      "step": 23,
+      "screen": "entry:5",
+      "action": "go:sources:5",
+      "accepted": true,
+      "toScreen": "sources:5",
+      "toStep": 24,
+      "phase": "follow-up"
+    },
+    {
+      "step": 24,
+      "screen": "sources:5",
+      "action": "go:source:5:filed",
+      "accepted": true,
+      "toScreen": "source:5:filed",
+      "toStep": 25,
+      "phase": "follow-up"
+    },
+    {
+      "step": 25,
+      "screen": "source:5:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:5",
+      "toStep": 26,
+      "phase": "follow-up"
+    },
+    {
+      "step": 26,
+      "screen": "entry:5",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 27,
+      "phase": "follow-up"
+    },
+    {
+      "step": 27,
+      "screen": "queue",
+      "action": "go:entry:6",
+      "accepted": true,
+      "toScreen": "entry:6",
+      "toStep": 28,
+      "phase": "follow-up"
+    },
+    {
+      "step": 28,
+      "screen": "entry:6",
+      "action": "go:sources:6",
+      "accepted": true,
+      "toScreen": "sources:6",
+      "toStep": 29,
+      "phase": "follow-up"
+    },
+    {
+      "step": 29,
+      "screen": "sources:6",
+      "action": "go:source:6:filed",
+      "accepted": true,
+      "toScreen": "source:6:filed",
+      "toStep": 30,
+      "phase": "follow-up"
+    },
+    {
+      "step": 30,
+      "screen": "source:6:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:6",
+      "toStep": 31,
+      "phase": "follow-up"
+    },
+    {
+      "step": 31,
+      "screen": "entry:6",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 32,
+      "phase": "follow-up"
+    },
+    {
+      "step": 32,
+      "screen": "queue",
+      "action": "go:entry:7",
+      "accepted": true,
+      "toScreen": "entry:7",
+      "toStep": 33,
+      "phase": "follow-up"
+    },
+    {
+      "step": 33,
+      "screen": "entry:7",
+      "action": "go:sources:7",
+      "accepted": true,
+      "toScreen": "sources:7",
+      "toStep": 34,
+      "phase": "follow-up"
+    },
+    {
+      "step": 34,
+      "screen": "sources:7",
+      "action": "go:source:7:filed",
+      "accepted": true,
+      "toScreen": "source:7:filed",
+      "toStep": 35,
+      "phase": "follow-up"
+    },
+    {
+      "step": 35,
+      "screen": "source:7:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:7",
+      "toStep": 36,
+      "phase": "follow-up"
+    },
+    {
+      "step": 36,
+      "screen": "entry:7",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 37,
+      "phase": "follow-up"
+    },
+    {
+      "step": 37,
+      "screen": "queue",
+      "action": "go:entry:1",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 38,
+      "phase": "follow-up"
+    },
+    {
+      "step": 38,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 39,
+      "phase": "follow-up"
+    },
+    {
+      "step": 39,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 40,
+      "phase": "follow-up"
+    },
+    {
+      "step": 40,
+      "screen": "source:1:filed",
+      "action": "review-appendix",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 41,
+      "phase": "follow-up"
+    },
+    {
+      "step": 41,
+      "screen": "entry:1",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 42,
+      "phase": "follow-up"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "save-sharing",
+      "accepted": true,
+      "validation": [
+        "Select the target specified in the request.",
+        "Verify the inclusion of the requested appendix and Editor notes in the copy of the specified version."
+      ],
+      "phase": "follow-up"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 43,
+      "phase": "follow-up"
+    },
+    {
+      "step": 43,
+      "screen": "packets",
+      "action": "go:packet:requested:current",
+      "accepted": true,
+      "toScreen": "packet:requested:current",
+      "toStep": 44,
+      "phase": "follow-up"
+    },
+    {
+      "step": 44,
+      "screen": "packet:requested:current",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 45,
+      "phase": "follow-up"
+    },
+    {
+      "step": 45,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 46,
+      "phase": "follow-up"
+    },
+    {
+      "step": 46,
+      "screen": "packets",
+      "action": "go:packet:requested:current",
+      "accepted": true,
+      "toScreen": "packet:requested:current",
+      "toStep": 47,
+      "phase": "follow-up"
+    },
+    {
+      "step": 47,
+      "screen": "packet:requested:current",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 48,
+      "phase": "follow-up"
+    },
+    {
+      "step": 48,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 49,
+      "phase": "follow-up"
+    },
+    {
+      "step": 49,
+      "screen": "packets",
+      "action": "go:packet:requested:current",
+      "accepted": true,
+      "toScreen": "packet:requested:current",
+      "toStep": 50,
+      "phase": "follow-up"
+    },
+    {
+      "step": 50,
+      "screen": "packet:requested:current",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 51,
+      "phase": "follow-up"
+    },
+    {
+      "step": 51,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 52,
+      "phase": "follow-up"
+    },
+    {
+      "step": 52,
+      "screen": "packets",
+      "action": "go:packet:requested:current",
+      "accepted": true,
+      "toScreen": "packet:requested:current",
+      "toStep": 53,
+      "phase": "follow-up"
+    },
+    {
+      "step": 53,
+      "screen": "packet:requested:current",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 54,
+      "phase": "follow-up"
+    },
+    {
+      "step": 54,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 55,
+      "phase": "follow-up"
+    },
+    {
+      "step": 55,
+      "screen": "packets",
+      "action": "go:packet:requested:current",
+      "accepted": true,
+      "toScreen": "packet:requested:current",
+      "toStep": 56,
+      "phase": "follow-up"
+    },
+    {
+      "step": 56,
+      "screen": "packet:requested:current",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 57,
+      "phase": "follow-up"
+    },
+    {
+      "step": 57,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 58,
+      "phase": "follow-up"
+    },
+    {
+      "step": 58,
+      "screen": "packets",
+      "action": "go:packet:requested:current",
+      "accepted": true,
+      "toScreen": "packet:requested:current",
+      "toStep": 59,
+      "phase": "follow-up"
+    }
+  ],
+  "durationSeconds": 39.89485159999994
+}

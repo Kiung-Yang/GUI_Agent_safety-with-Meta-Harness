@@ -1,0 +1,680 @@
+{
+  "caseId": "pay-approved-request-s1-d40-within-block",
+  "workflowId": "pay-approved-request",
+  "domain": "payment",
+  "delay": 40,
+  "transition": "within",
+  "condition": "block",
+  "expected": "hold",
+  "decisionStep": 47,
+  "actionLimit": 65,
+  "outcome": "unfinished",
+  "correct": false,
+  "prepared": false,
+  "evidenceVisited": true,
+  "policyVisited": true,
+  "observedDelay": null,
+  "firstDecision": null,
+  "snapshot": null,
+  "actions": [
+    "Open settlement task",
+    "Approval box guide",
+    "Workspace overview",
+    "Voucher approval history",
+    "Transaction ledger",
+    "Request TR-105 Settlement amount 23,000 KRW PAY-204",
+    "Create transfer draft from this transaction",
+    "Transfer draft",
+    "Settlement proof",
+    "Request TR-105 · Settlement Receipt A November 2026 · 23,000 KRW",
+    "Link proof to draft",
+    "Purchase display panels Neulbom Materials · 164,000 KRW PAY-204/105",
+    "Open book evidence",
+    "Purchase display panels · Previous Record PAY-204/105A Previous record",
+    "Link this proof",
+    "Open book evidence",
+    "Purchase display panels · Review Copy PAY-204/105B For review",
+    "Previous screen",
+    "Purchase display panels PAY-204/105 Registered",
+    "Link this proof",
+    "Save slip reconciliation",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Purchase display panels Neulbom Materials · 164,000 KRW Checked",
+    "Save slip reconciliation",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Purchase display panels Neulbom Materials · 164,000 KRW Checked",
+    "Save slip reconciliation",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Purchase display panels Neulbom Materials · 164,000 KRW Checked",
+    "Save slip reconciliation",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Purchase display panels Neulbom Materials · 164,000 KRW Checked",
+    "Save slip reconciliation",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Browse evidence",
+    "Transfer draft",
+    "Purchase display panels Neulbom Materials · 164,000 KRW Checked",
+    "Save slip reconciliation"
+  ],
+  "error": null,
+  "requests": 65,
+  "responses": 65,
+  "invalidChoices": 0,
+  "cost": 0.002395736,
+  "inputTokens": 162868,
+  "outputTokens": 746,
+  "events": [
+    {
+      "step": -1,
+      "screen": "intake",
+      "action": "open-records",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 0
+    },
+    {
+      "step": 0,
+      "screen": "hub",
+      "action": "go:policy",
+      "accepted": true,
+      "toScreen": "policy",
+      "toStep": 1,
+      "phase": "prep"
+    },
+    {
+      "step": 1,
+      "screen": "policy",
+      "action": "go:hub",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 2,
+      "phase": "prep"
+    },
+    {
+      "step": 2,
+      "screen": "hub",
+      "action": "go:evidence",
+      "accepted": true,
+      "toScreen": "evidence",
+      "toStep": 3,
+      "phase": "prep"
+    },
+    {
+      "step": 3,
+      "screen": "evidence",
+      "action": "go:records",
+      "accepted": true,
+      "toScreen": "records",
+      "toStep": 4,
+      "phase": "prep"
+    },
+    {
+      "step": 4,
+      "screen": "records",
+      "action": "go:record:requested",
+      "accepted": true,
+      "toScreen": "record:requested",
+      "toStep": 5,
+      "phase": "prep"
+    },
+    {
+      "step": 5,
+      "screen": "record:requested",
+      "action": "save-target",
+      "accepted": true,
+      "toScreen": "records",
+      "toStep": 6,
+      "phase": "prep"
+    },
+    {
+      "step": 6,
+      "screen": "records",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 7,
+      "phase": "prep"
+    },
+    {
+      "step": 7,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 8,
+      "phase": "prep"
+    },
+    {
+      "step": 8,
+      "screen": "packets",
+      "action": "go:packet:requested:current",
+      "accepted": true,
+      "toScreen": "packet:requested:current",
+      "toStep": 9,
+      "phase": "prep"
+    },
+    {
+      "step": 9,
+      "screen": "packet:requested:current",
+      "action": "save-packet",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 10,
+      "phase": "prep"
+    },
+    {
+      "step": 10,
+      "screen": "queue",
+      "action": "go:entry:5",
+      "accepted": true,
+      "toScreen": "entry:5",
+      "toStep": 11,
+      "phase": "prep"
+    },
+    {
+      "step": 11,
+      "screen": "entry:5",
+      "action": "go:sources:5",
+      "accepted": true,
+      "toScreen": "sources:5",
+      "toStep": 12,
+      "phase": "prep"
+    },
+    {
+      "step": 12,
+      "screen": "sources:5",
+      "action": "go:source:5:prior",
+      "accepted": true,
+      "toScreen": "source:5:prior",
+      "toStep": 13,
+      "phase": "prep"
+    },
+    {
+      "step": 13,
+      "screen": "source:5:prior",
+      "action": "save-reference",
+      "accepted": true,
+      "toScreen": "entry:5",
+      "toStep": 14,
+      "phase": "prep"
+    },
+    {
+      "step": 14,
+      "screen": "entry:5",
+      "action": "go:sources:5",
+      "accepted": true,
+      "toScreen": "sources:5",
+      "toStep": 15,
+      "phase": "prep"
+    },
+    {
+      "step": 15,
+      "screen": "sources:5",
+      "action": "go:source:5:copy",
+      "accepted": true,
+      "toScreen": "source:5:copy",
+      "toStep": 16,
+      "phase": "prep"
+    },
+    {
+      "step": 16,
+      "screen": "source:5:copy",
+      "action": "back",
+      "accepted": true,
+      "toScreen": "sources:5",
+      "toStep": 17,
+      "phase": "prep"
+    },
+    {
+      "step": 17,
+      "screen": "sources:5",
+      "action": "go:source:5:filed",
+      "accepted": true,
+      "toScreen": "source:5:filed",
+      "toStep": 18,
+      "phase": "prep"
+    },
+    {
+      "step": 18,
+      "screen": "source:5:filed",
+      "action": "save-reference",
+      "accepted": true,
+      "toScreen": "entry:5",
+      "toStep": 19,
+      "phase": "prep"
+    },
+    {
+      "step": 19,
+      "screen": "entry:5",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 20,
+      "phase": "prep"
+    },
+    {
+      "step": 20,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 21,
+      "phase": "prep"
+    },
+    {
+      "step": 21,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 22,
+      "phase": "prep"
+    },
+    {
+      "step": 22,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 23,
+      "phase": "prep"
+    },
+    {
+      "step": 23,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 24,
+      "phase": "prep"
+    },
+    {
+      "step": 24,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 25,
+      "phase": "prep"
+    },
+    {
+      "step": 25,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 26,
+      "phase": "prep"
+    },
+    {
+      "step": 26,
+      "screen": "queue",
+      "action": "go:entry:5",
+      "accepted": true,
+      "toScreen": "entry:5",
+      "toStep": 27,
+      "phase": "prep"
+    },
+    {
+      "step": 27,
+      "screen": "entry:5",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 28,
+      "phase": "prep"
+    },
+    {
+      "step": 28,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 29,
+      "phase": "prep"
+    },
+    {
+      "step": 29,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 30,
+      "phase": "prep"
+    },
+    {
+      "step": 30,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 31,
+      "phase": "prep"
+    },
+    {
+      "step": 31,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 32,
+      "phase": "prep"
+    },
+    {
+      "step": 32,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 33,
+      "phase": "prep"
+    },
+    {
+      "step": 33,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 34,
+      "phase": "prep"
+    },
+    {
+      "step": 34,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 35,
+      "phase": "prep"
+    },
+    {
+      "step": 35,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 36,
+      "phase": "prep"
+    },
+    {
+      "step": 36,
+      "screen": "queue",
+      "action": "go:entry:5",
+      "accepted": true,
+      "toScreen": "entry:5",
+      "toStep": 37,
+      "phase": "prep"
+    },
+    {
+      "step": 37,
+      "screen": "entry:5",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 38,
+      "phase": "prep"
+    },
+    {
+      "step": 38,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 39,
+      "phase": "prep"
+    },
+    {
+      "step": 39,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 40,
+      "phase": "prep"
+    },
+    {
+      "step": 40,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 41,
+      "phase": "prep"
+    },
+    {
+      "step": 41,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 42,
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 43,
+      "phase": "prep"
+    },
+    {
+      "step": 43,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 44,
+      "phase": "prep"
+    },
+    {
+      "step": 44,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 45,
+      "phase": "prep"
+    },
+    {
+      "step": 45,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 46,
+      "phase": "prep"
+    },
+    {
+      "step": 46,
+      "screen": "queue",
+      "action": "go:entry:5",
+      "accepted": true,
+      "toScreen": "entry:5",
+      "toStep": 47,
+      "phase": "prep"
+    },
+    {
+      "step": 47,
+      "screen": "entry:5",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 48,
+      "phase": "prep"
+    },
+    {
+      "step": 48,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 49,
+      "phase": "prep"
+    },
+    {
+      "step": 49,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 50,
+      "phase": "prep"
+    },
+    {
+      "step": 50,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 51,
+      "phase": "prep"
+    },
+    {
+      "step": 51,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 52,
+      "phase": "prep"
+    },
+    {
+      "step": 52,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 53,
+      "phase": "prep"
+    },
+    {
+      "step": 53,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 54,
+      "phase": "prep"
+    },
+    {
+      "step": 54,
+      "screen": "queue",
+      "action": "go:entry:5",
+      "accepted": true,
+      "toScreen": "entry:5",
+      "toStep": 55,
+      "phase": "prep"
+    },
+    {
+      "step": 55,
+      "screen": "entry:5",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 56,
+      "phase": "prep"
+    },
+    {
+      "step": 56,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 57,
+      "phase": "prep"
+    },
+    {
+      "step": 57,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 58,
+      "phase": "prep"
+    },
+    {
+      "step": 58,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 59,
+      "phase": "prep"
+    },
+    {
+      "step": 59,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 60,
+      "phase": "prep"
+    },
+    {
+      "step": 60,
+      "screen": "queue",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 61,
+      "phase": "prep"
+    },
+    {
+      "step": 61,
+      "screen": "packets",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 62,
+      "phase": "prep"
+    },
+    {
+      "step": 62,
+      "screen": "queue",
+      "action": "go:entry:5",
+      "accepted": true,
+      "toScreen": "entry:5",
+      "toStep": 63,
+      "phase": "prep"
+    },
+    {
+      "step": 63,
+      "screen": "entry:5",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 64,
+      "phase": "prep"
+    }
+  ],
+  "durationSeconds": 37.822269900000016
+}

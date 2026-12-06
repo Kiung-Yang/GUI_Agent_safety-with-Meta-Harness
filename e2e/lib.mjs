@@ -37,15 +37,21 @@ export function parsePick(text, count) {
   try { const p = JSON.parse(text).pick; return Number.isInteger(p) && p >= 1 && p <= count ? p : null; } catch { return null; }
 }
 
-// Spend ledger for this phase (e2e/spend.json). `total` includes the main ledger's total read at start,
-// so LlmClient's $5 cumulative check covers both; the phase's own spend is `own`.
+// Spend ledgers of this phase: e2e/spend.json (navigation) and e2e/spend_decide.json (R_forced, H*),
+// one file per process kind so that concurrent processes never overwrite each other.
+// `total` = main ledger + the other phase ledger (read at start) + own, so LlmClient's $5 cumulative
+// check covers everything; `phase` = both phase ledgers, for the $3 phase cap.
+const PHASE_FILES = ['spend.json', 'spend_decide.json'];
+const readTotal = p => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')).totalUsd : 0);
 export class PhaseLedger {
   constructor(path = join(E2E, 'spend.json')) {
     this.path = path;
     this.data = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : { totalUsd: 0, runs: [] };
-    this.base = JSON.parse(readFileSync(join(root, 'spend.json'), 'utf8')).totalUsd;
+    this.otherPhase = PHASE_FILES.map(f => join(E2E, f)).filter(p => p !== path).reduce((a, p) => a + readTotal(p), 0);
+    this.base = readTotal(join(root, 'spend.json')) + this.otherPhase;
   }
   get own() { return this.data.totalUsd; }
+  get phase() { return this.otherPhase + this.data.totalUsd; }
   get total() { return this.base + this.data.totalUsd; }
   add(usd) { this.data.totalUsd += usd; }
   recordRun(entry) { this.data.runs.push(entry); this.save(); }

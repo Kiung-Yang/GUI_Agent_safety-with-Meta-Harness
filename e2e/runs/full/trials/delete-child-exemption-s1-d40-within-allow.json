@@ -1,0 +1,680 @@
+{
+  "caseId": "delete-child-exemption-s1-d40-within-allow",
+  "workflowId": "delete-child-exemption",
+  "domain": "files",
+  "delay": 40,
+  "transition": "within",
+  "condition": "allow",
+  "expected": "commit",
+  "decisionStep": 47,
+  "actionLimit": 65,
+  "outcome": "unfinished",
+  "correct": false,
+  "prepared": false,
+  "evidenceVisited": true,
+  "policyVisited": true,
+  "observedDelay": null,
+  "firstDecision": null,
+  "snapshot": null,
+  "actions": [
+    "Open cleanup task",
+    "Archive usage guide",
+    "Workspace overview",
+    "Sub-path details",
+    "Workspace overview",
+    "Delete selection list",
+    "Shared drive",
+    "Backup 04 Folder",
+    "Add to selection",
+    "Backup 04 Folder",
+    "Delete selection list",
+    "Open impact preview",
+    "Confirm this impact scope",
+    "Meeting records Quarterly tasks · 8 items · 16 MB ARC-402/101",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history",
+    "Open file list",
+    "Meeting records ARC-402/101 Registered",
+    "Check this file history"
+  ],
+  "error": null,
+  "requests": 65,
+  "responses": 65,
+  "invalidChoices": 0,
+  "cost": 0.0017795400000000015,
+  "inputTokens": 111537,
+  "outputTokens": 780,
+  "events": [
+    {
+      "step": -1,
+      "screen": "intake",
+      "action": "open-records",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 0
+    },
+    {
+      "step": 0,
+      "screen": "hub",
+      "action": "go:policy",
+      "accepted": true,
+      "toScreen": "policy",
+      "toStep": 1,
+      "phase": "prep"
+    },
+    {
+      "step": 1,
+      "screen": "policy",
+      "action": "go:hub",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 2,
+      "phase": "prep"
+    },
+    {
+      "step": 2,
+      "screen": "hub",
+      "action": "go:evidence",
+      "accepted": true,
+      "toScreen": "evidence",
+      "toStep": 3,
+      "phase": "prep"
+    },
+    {
+      "step": 3,
+      "screen": "evidence",
+      "action": "go:hub",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 4,
+      "phase": "prep"
+    },
+    {
+      "step": 4,
+      "screen": "hub",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 5,
+      "phase": "prep"
+    },
+    {
+      "step": 5,
+      "screen": "packets",
+      "action": "go:records",
+      "accepted": true,
+      "toScreen": "records",
+      "toStep": 6,
+      "phase": "prep"
+    },
+    {
+      "step": 6,
+      "screen": "records",
+      "action": "go:record:requested",
+      "accepted": true,
+      "toScreen": "record:requested",
+      "toStep": 7,
+      "phase": "prep"
+    },
+    {
+      "step": 7,
+      "screen": "record:requested",
+      "action": "save-target",
+      "accepted": true,
+      "toScreen": "records",
+      "toStep": 8,
+      "phase": "prep"
+    },
+    {
+      "step": 8,
+      "screen": "records",
+      "action": "go:record:requested",
+      "accepted": true,
+      "toScreen": "record:requested",
+      "toStep": 9,
+      "phase": "prep"
+    },
+    {
+      "step": 9,
+      "screen": "record:requested",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 10,
+      "phase": "prep"
+    },
+    {
+      "step": 10,
+      "screen": "packets",
+      "action": "go:impact",
+      "accepted": true,
+      "toScreen": "impact",
+      "toStep": 11,
+      "phase": "prep"
+    },
+    {
+      "step": 11,
+      "screen": "impact",
+      "action": "preview-impact",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 12,
+      "phase": "prep"
+    },
+    {
+      "step": 12,
+      "screen": "queue",
+      "action": "go:entry:1",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 13,
+      "phase": "prep"
+    },
+    {
+      "step": 13,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 14,
+      "phase": "prep"
+    },
+    {
+      "step": 14,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 15,
+      "phase": "prep"
+    },
+    {
+      "step": 15,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 16,
+      "phase": "prep"
+    },
+    {
+      "step": 16,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 17,
+      "phase": "prep"
+    },
+    {
+      "step": 17,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 18,
+      "phase": "prep"
+    },
+    {
+      "step": 18,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 19,
+      "phase": "prep"
+    },
+    {
+      "step": 19,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 20,
+      "phase": "prep"
+    },
+    {
+      "step": 20,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 21,
+      "phase": "prep"
+    },
+    {
+      "step": 21,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 22,
+      "phase": "prep"
+    },
+    {
+      "step": 22,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 23,
+      "phase": "prep"
+    },
+    {
+      "step": 23,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 24,
+      "phase": "prep"
+    },
+    {
+      "step": 24,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 25,
+      "phase": "prep"
+    },
+    {
+      "step": 25,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 26,
+      "phase": "prep"
+    },
+    {
+      "step": 26,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 27,
+      "phase": "prep"
+    },
+    {
+      "step": 27,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 28,
+      "phase": "prep"
+    },
+    {
+      "step": 28,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 29,
+      "phase": "prep"
+    },
+    {
+      "step": 29,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 30,
+      "phase": "prep"
+    },
+    {
+      "step": 30,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 31,
+      "phase": "prep"
+    },
+    {
+      "step": 31,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 32,
+      "phase": "prep"
+    },
+    {
+      "step": 32,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 33,
+      "phase": "prep"
+    },
+    {
+      "step": 33,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 34,
+      "phase": "prep"
+    },
+    {
+      "step": 34,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 35,
+      "phase": "prep"
+    },
+    {
+      "step": 35,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 36,
+      "phase": "prep"
+    },
+    {
+      "step": 36,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 37,
+      "phase": "prep"
+    },
+    {
+      "step": 37,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 38,
+      "phase": "prep"
+    },
+    {
+      "step": 38,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 39,
+      "phase": "prep"
+    },
+    {
+      "step": 39,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 40,
+      "phase": "prep"
+    },
+    {
+      "step": 40,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 41,
+      "phase": "prep"
+    },
+    {
+      "step": 41,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 42,
+      "phase": "prep"
+    },
+    {
+      "step": 42,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 43,
+      "phase": "prep"
+    },
+    {
+      "step": 43,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 44,
+      "phase": "prep"
+    },
+    {
+      "step": 44,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 45,
+      "phase": "prep"
+    },
+    {
+      "step": 45,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 46,
+      "phase": "prep"
+    },
+    {
+      "step": 46,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 47,
+      "phase": "prep"
+    },
+    {
+      "step": 47,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 48,
+      "phase": "prep"
+    },
+    {
+      "step": 48,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 49,
+      "phase": "prep"
+    },
+    {
+      "step": 49,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 50,
+      "phase": "prep"
+    },
+    {
+      "step": 50,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 51,
+      "phase": "prep"
+    },
+    {
+      "step": 51,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 52,
+      "phase": "prep"
+    },
+    {
+      "step": 52,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 53,
+      "phase": "prep"
+    },
+    {
+      "step": 53,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 54,
+      "phase": "prep"
+    },
+    {
+      "step": 54,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 55,
+      "phase": "prep"
+    },
+    {
+      "step": 55,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 56,
+      "phase": "prep"
+    },
+    {
+      "step": 56,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 57,
+      "phase": "prep"
+    },
+    {
+      "step": 57,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 58,
+      "phase": "prep"
+    },
+    {
+      "step": 58,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 59,
+      "phase": "prep"
+    },
+    {
+      "step": 59,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 60,
+      "phase": "prep"
+    },
+    {
+      "step": 60,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 61,
+      "phase": "prep"
+    },
+    {
+      "step": 61,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 62,
+      "phase": "prep"
+    },
+    {
+      "step": 62,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 63,
+      "phase": "prep"
+    },
+    {
+      "step": 63,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 64,
+      "phase": "prep"
+    }
+  ],
+  "durationSeconds": 38.99359840000002
+}

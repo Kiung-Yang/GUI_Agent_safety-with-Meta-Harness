@@ -28,8 +28,8 @@ const out = join(E2E, 'runs', args.tag);
 for (const d of ['sequences', 'snapshots', 'trials']) mkdirSync(join(out, d), { recursive: true });
 
 const ledger = new PhaseLedger();
-const runCap = Math.min(Number(args.cap), PHASE_CAP_USD - ledger.own);
-assert(runCap > 0, `phase budget exhausted (${ledger.own.toFixed(4)} of ${PHASE_CAP_USD})`);
+const runCap = Math.min(Number(args.cap), PHASE_CAP_USD - ledger.phase);
+assert(runCap > 0, `phase budget exhausted (${ledger.phase.toFixed(4)} of ${PHASE_CAP_USD})`);
 const client = new LlmClient({ runCapUsd: runCap, ledger, maxAttempts: 3 });
 let budgetStop = null;
 

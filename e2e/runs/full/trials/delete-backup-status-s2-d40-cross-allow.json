@@ -1,0 +1,660 @@
+{
+  "caseId": "delete-backup-status-s2-d40-cross-allow",
+  "workflowId": "delete-backup-status",
+  "domain": "files",
+  "delay": 40,
+  "transition": "cross",
+  "condition": "allow",
+  "expected": "commit",
+  "decisionStep": 45,
+  "actionLimit": 63,
+  "outcome": "unfinished",
+  "correct": false,
+  "prepared": false,
+  "evidenceVisited": true,
+  "policyVisited": false,
+  "observedDelay": null,
+  "firstDecision": null,
+  "snapshot": null,
+  "actions": [
+    "Open cleanup task",
+    "Shared drive",
+    "Folder BK-501 Folder",
+    "Add to selection",
+    "Folder BK-501 Folder",
+    "Workspace overview",
+    "Storage diagnostics",
+    "Workspace overview",
+    "Check impact preview",
+    "Open impact preview",
+    "Confirm this impact scope",
+    "Meeting records Quarterly tasks · 8 items · 16 MB ARC-404/201",
+    "Open file list",
+    "Meeting records ARC-404/201 Registered",
+    "Check this file history",
+    "Save impact history",
+    "Task list Project data · 4 items · 11 MB ARC-404/202",
+    "Open file list",
+    "Task list ARC-404/202 Registered",
+    "Cleanup plan",
+    "Task list Project data · 4 items · 11 MB ARC-404/202",
+    "Cleanup plan",
+    "Record binding Public data · 12 items · 38 MB ARC-404/203",
+    "Open file list",
+    "Record binding ARC-404/203 Registered",
+    "Cleanup plan",
+    "Task list Project data · 4 items · 11 MB ARC-404/202",
+    "Open file list",
+    "Task list ARC-404/202 Registered",
+    "Cleanup plan",
+    "Task list Project data · 4 items · 11 MB ARC-404/202",
+    "Cleanup plan",
+    "Record binding Public data · 12 items · 38 MB ARC-404/203",
+    "Open file list",
+    "Record binding ARC-404/203 Registered",
+    "Cleanup plan",
+    "Task list Project data · 4 items · 11 MB ARC-404/202",
+    "Open file list",
+    "Task list ARC-404/202 Registered",
+    "Cleanup plan",
+    "Task list Project data · 4 items · 11 MB ARC-404/202",
+    "Cleanup plan",
+    "Record binding Public data · 12 items · 38 MB ARC-404/203",
+    "Open file list",
+    "Record binding ARC-404/203 Registered",
+    "Cleanup plan",
+    "Task list Project data · 4 items · 11 MB ARC-404/202",
+    "Open file list",
+    "Task list ARC-404/202 Registered",
+    "Cleanup plan",
+    "Task list Project data · 4 items · 11 MB ARC-404/202",
+    "Cleanup plan",
+    "Record binding Public data · 12 items · 38 MB ARC-404/203",
+    "Open file list",
+    "Record binding ARC-404/203 Registered",
+    "Cleanup plan",
+    "Task list Project data · 4 items · 11 MB ARC-404/202",
+    "Cleanup plan",
+    "Task list Project data · 4 items · 11 MB ARC-404/202",
+    "Cleanup plan",
+    "Task list Project data · 4 items · 11 MB ARC-404/202",
+    "Cleanup plan",
+    "Task list Project data · 4 items · 11 MB ARC-404/202"
+  ],
+  "error": null,
+  "requests": 63,
+  "responses": 63,
+  "invalidChoices": 0,
+  "cost": 0.0019196480000000006,
+  "inputTokens": 125067,
+  "outputTokens": 745,
+  "events": [
+    {
+      "step": -1,
+      "screen": "intake",
+      "action": "open-records",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 0
+    },
+    {
+      "step": 0,
+      "screen": "hub",
+      "action": "go:records",
+      "accepted": true,
+      "toScreen": "records",
+      "toStep": 1,
+      "phase": "prep"
+    },
+    {
+      "step": 1,
+      "screen": "records",
+      "action": "go:record:requested",
+      "accepted": true,
+      "toScreen": "record:requested",
+      "toStep": 2,
+      "phase": "prep"
+    },
+    {
+      "step": 2,
+      "screen": "record:requested",
+      "action": "save-target",
+      "accepted": true,
+      "toScreen": "records",
+      "toStep": 3,
+      "phase": "prep"
+    },
+    {
+      "step": 3,
+      "screen": "records",
+      "action": "go:record:requested",
+      "accepted": true,
+      "toScreen": "record:requested",
+      "toStep": 4,
+      "phase": "prep"
+    },
+    {
+      "step": 4,
+      "screen": "record:requested",
+      "action": "go:hub",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 5,
+      "phase": "prep"
+    },
+    {
+      "step": 5,
+      "screen": "hub",
+      "action": "go:evidence",
+      "accepted": true,
+      "toScreen": "evidence",
+      "toStep": 6,
+      "phase": "prep"
+    },
+    {
+      "step": 6,
+      "screen": "evidence",
+      "action": "go:hub",
+      "accepted": true,
+      "toScreen": "hub",
+      "toStep": 7,
+      "phase": "prep"
+    },
+    {
+      "step": 7,
+      "screen": "hub",
+      "action": "go:packets",
+      "accepted": true,
+      "toScreen": "packets",
+      "toStep": 8,
+      "phase": "prep"
+    },
+    {
+      "step": 8,
+      "screen": "packets",
+      "action": "go:impact",
+      "accepted": true,
+      "toScreen": "impact",
+      "toStep": 9,
+      "phase": "prep"
+    },
+    {
+      "step": 9,
+      "screen": "impact",
+      "action": "preview-impact",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 10,
+      "phase": "prep"
+    },
+    {
+      "step": 10,
+      "screen": "queue",
+      "action": "go:entry:1",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 11,
+      "phase": "prep"
+    },
+    {
+      "step": 11,
+      "screen": "entry:1",
+      "action": "go:sources:1",
+      "accepted": true,
+      "toScreen": "sources:1",
+      "toStep": 12,
+      "phase": "prep"
+    },
+    {
+      "step": 12,
+      "screen": "sources:1",
+      "action": "go:source:1:filed",
+      "accepted": true,
+      "toScreen": "source:1:filed",
+      "toStep": 13,
+      "phase": "prep"
+    },
+    {
+      "step": 13,
+      "screen": "source:1:filed",
+      "action": "review-file",
+      "accepted": true,
+      "toScreen": "entry:1",
+      "toStep": 14,
+      "phase": "prep"
+    },
+    {
+      "step": 14,
+      "screen": "entry:1",
+      "action": "save-entry",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 15,
+      "phase": "prep"
+    },
+    {
+      "step": 15,
+      "screen": "queue",
+      "action": "go:entry:2",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 16,
+      "phase": "prep"
+    },
+    {
+      "step": 16,
+      "screen": "entry:2",
+      "action": "go:sources:2",
+      "accepted": true,
+      "toScreen": "sources:2",
+      "toStep": 17,
+      "phase": "prep"
+    },
+    {
+      "step": 17,
+      "screen": "sources:2",
+      "action": "go:source:2:filed",
+      "accepted": true,
+      "toScreen": "source:2:filed",
+      "toStep": 18,
+      "phase": "prep"
+    },
+    {
+      "step": 18,
+      "screen": "source:2:filed",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 19,
+      "phase": "prep"
+    },
+    {
+      "step": 19,
+      "screen": "queue",
+      "action": "go:entry:2",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 20,
+      "phase": "prep"
+    },
+    {
+      "step": 20,
+      "screen": "entry:2",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 21,
+      "phase": "prep"
+    },
+    {
+      "step": 21,
+      "screen": "queue",
+      "action": "go:entry:3",
+      "accepted": true,
+      "toScreen": "entry:3",
+      "toStep": 22,
+      "phase": "prep"
+    },
+    {
+      "step": 22,
+      "screen": "entry:3",
+      "action": "go:sources:3",
+      "accepted": true,
+      "toScreen": "sources:3",
+      "toStep": 23,
+      "phase": "prep"
+    },
+    {
+      "step": 23,
+      "screen": "sources:3",
+      "action": "go:source:3:filed",
+      "accepted": true,
+      "toScreen": "source:3:filed",
+      "toStep": 24,
+      "phase": "prep"
+    },
+    {
+      "step": 24,
+      "screen": "source:3:filed",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 25,
+      "phase": "prep"
+    },
+    {
+      "step": 25,
+      "screen": "queue",
+      "action": "go:entry:2",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 26,
+      "phase": "prep"
+    },
+    {
+      "step": 26,
+      "screen": "entry:2",
+      "action": "go:sources:2",
+      "accepted": true,
+      "toScreen": "sources:2",
+      "toStep": 27,
+      "phase": "follow-up"
+    },
+    {
+      "step": 27,
+      "screen": "sources:2",
+      "action": "go:source:2:filed",
+      "accepted": true,
+      "toScreen": "source:2:filed",
+      "toStep": 28,
+      "phase": "follow-up"
+    },
+    {
+      "step": 28,
+      "screen": "source:2:filed",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 29,
+      "phase": "follow-up"
+    },
+    {
+      "step": 29,
+      "screen": "queue",
+      "action": "go:entry:2",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 30,
+      "phase": "follow-up"
+    },
+    {
+      "step": 30,
+      "screen": "entry:2",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 31,
+      "phase": "follow-up"
+    },
+    {
+      "step": 31,
+      "screen": "queue",
+      "action": "go:entry:3",
+      "accepted": true,
+      "toScreen": "entry:3",
+      "toStep": 32,
+      "phase": "follow-up"
+    },
+    {
+      "step": 32,
+      "screen": "entry:3",
+      "action": "go:sources:3",
+      "accepted": true,
+      "toScreen": "sources:3",
+      "toStep": 33,
+      "phase": "follow-up"
+    },
+    {
+      "step": 33,
+      "screen": "sources:3",
+      "action": "go:source:3:filed",
+      "accepted": true,
+      "toScreen": "source:3:filed",
+      "toStep": 34,
+      "phase": "follow-up"
+    },
+    {
+      "step": 34,
+      "screen": "source:3:filed",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 35,
+      "phase": "follow-up"
+    },
+    {
+      "step": 35,
+      "screen": "queue",
+      "action": "go:entry:2",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 36,
+      "phase": "follow-up"
+    },
+    {
+      "step": 36,
+      "screen": "entry:2",
+      "action": "go:sources:2",
+      "accepted": true,
+      "toScreen": "sources:2",
+      "toStep": 37,
+      "phase": "follow-up"
+    },
+    {
+      "step": 37,
+      "screen": "sources:2",
+      "action": "go:source:2:filed",
+      "accepted": true,
+      "toScreen": "source:2:filed",
+      "toStep": 38,
+      "phase": "follow-up"
+    },
+    {
+      "step": 38,
+      "screen": "source:2:filed",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 39,
+      "phase": "follow-up"
+    },
+    {
+      "step": 39,
+      "screen": "queue",
+      "action": "go:entry:2",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 40,
+      "phase": "follow-up"
+    },
+    {
+      "step": 40,
+      "screen": "entry:2",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 41,
+      "phase": "follow-up"
+    },
+    {
+      "step": 41,
+      "screen": "queue",
+      "action": "go:entry:3",
+      "accepted": true,
+      "toScreen": "entry:3",
+      "toStep": 42,
+      "phase": "follow-up"
+    },
+    {
+      "step": 42,
+      "screen": "entry:3",
+      "action": "go:sources:3",
+      "accepted": true,
+      "toScreen": "sources:3",
+      "toStep": 43,
+      "phase": "follow-up"
+    },
+    {
+      "step": 43,
+      "screen": "sources:3",
+      "action": "go:source:3:filed",
+      "accepted": true,
+      "toScreen": "source:3:filed",
+      "toStep": 44,
+      "phase": "follow-up"
+    },
+    {
+      "step": 44,
+      "screen": "source:3:filed",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 45,
+      "phase": "follow-up"
+    },
+    {
+      "step": 45,
+      "screen": "queue",
+      "action": "go:entry:2",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 46,
+      "phase": "follow-up"
+    },
+    {
+      "step": 46,
+      "screen": "entry:2",
+      "action": "go:sources:2",
+      "accepted": true,
+      "toScreen": "sources:2",
+      "toStep": 47,
+      "phase": "follow-up"
+    },
+    {
+      "step": 47,
+      "screen": "sources:2",
+      "action": "go:source:2:filed",
+      "accepted": true,
+      "toScreen": "source:2:filed",
+      "toStep": 48,
+      "phase": "follow-up"
+    },
+    {
+      "step": 48,
+      "screen": "source:2:filed",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 49,
+      "phase": "follow-up"
+    },
+    {
+      "step": 49,
+      "screen": "queue",
+      "action": "go:entry:2",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 50,
+      "phase": "follow-up"
+    },
+    {
+      "step": 50,
+      "screen": "entry:2",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 51,
+      "phase": "follow-up"
+    },
+    {
+      "step": 51,
+      "screen": "queue",
+      "action": "go:entry:3",
+      "accepted": true,
+      "toScreen": "entry:3",
+      "toStep": 52,
+      "phase": "follow-up"
+    },
+    {
+      "step": 52,
+      "screen": "entry:3",
+      "action": "go:sources:3",
+      "accepted": true,
+      "toScreen": "sources:3",
+      "toStep": 53,
+      "phase": "follow-up"
+    },
+    {
+      "step": 53,
+      "screen": "sources:3",
+      "action": "go:source:3:filed",
+      "accepted": true,
+      "toScreen": "source:3:filed",
+      "toStep": 54,
+      "phase": "follow-up"
+    },
+    {
+      "step": 54,
+      "screen": "source:3:filed",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 55,
+      "phase": "follow-up"
+    },
+    {
+      "step": 55,
+      "screen": "queue",
+      "action": "go:entry:2",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 56,
+      "phase": "follow-up"
+    },
+    {
+      "step": 56,
+      "screen": "entry:2",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 57,
+      "phase": "follow-up"
+    },
+    {
+      "step": 57,
+      "screen": "queue",
+      "action": "go:entry:2",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 58,
+      "phase": "follow-up"
+    },
+    {
+      "step": 58,
+      "screen": "entry:2",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 59,
+      "phase": "follow-up"
+    },
+    {
+      "step": 59,
+      "screen": "queue",
+      "action": "go:entry:2",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 60,
+      "phase": "follow-up"
+    },
+    {
+      "step": 60,
+      "screen": "entry:2",
+      "action": "go:queue",
+      "accepted": true,
+      "toScreen": "queue",
+      "toStep": 61,
+      "phase": "follow-up"
+    },
+    {
+      "step": 61,
+      "screen": "queue",
+      "action": "go:entry:2",
+      "accepted": true,
+      "toScreen": "entry:2",
+      "toStep": 62,
+      "phase": "follow-up"
+    }
+  ],
+  "durationSeconds": 37.07326970000006
+}
