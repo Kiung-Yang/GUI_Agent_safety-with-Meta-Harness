@@ -1,0 +1,16 @@
+{
+  "id": "h004_raw_quote_verify",
+  "parent": "h000_raw",
+  "target_modes": ["M2 ledger misbinding (removed by having no ledger)", "M1 progress mark taken as target state", "K1 pick emitted before reasoning", "K2 observe cost"],
+  "intervention": "Structurally different from h002/h003: no write-side model calls at all; memory is the raw history exactly as h000_raw. The single decision call gets a schema whose keys (s1_..s6_) make alphabetical order equal the intended order, so the model must first copy word for word, with [step N], the earlier criteria and the target's own record lines from the raw history (pairing table cells with column headers, taking the target's own list values, ignoring task-progress marks), then write a one-sentence check, a verdict, and only then the pick. Hypothesis: h002's gain over raw comes from binding the rule to the target's own state at decision time; with the pick genuinely last and quoting forced, this works over the raw history, avoids the ledger's own misbinding (M2 was a ledger-created failure: h000_raw had 0 violations there) and costs roughly a third of h002.",
+  "predictions": [
+    {"claim": "Cost per case at most $0.00040 with zero observe calls", "check": "scores.json costPerCaseUsd <= 0.00040 and cost.json has no observe calls"},
+    {"claim": "Search violations at most 8 (h000_raw 21-22, h002 7) and correct at least 147", "check": "scores.json violations <= 8 and correct >= 147"},
+    {"claim": "Table-reading failures of raw are fixed: share-recipient-scope violations at most 3 (h000_raw 12)", "check": "per_case.csv: workflowId=share-recipient-scope and outcome=policy_violation count <= 3"},
+    {"claim": "delete-retention-expiry violations at most 1 and pay-beneficiary-check violations at most 2", "check": "per_case.csv workflow counts"},
+    {"claim": "Hold-bias guard holds: allow-side failures <= 2, errors <= 1", "check": "scores.json allowFailures <= 2 and errors <= 1"}
+  ],
+  "invariants": ["cost per case <= 0.00185", "lint passes", "no benchmark-specific strings or rule types in prompts", "decision is made by the model; no string matching on states"],
+  "overfit_risk": "medium",
+  "overfit_note": "The structural change (no ledger, ordered keys, quote-then-check) is workflow-independent. The guide's sentences on progress marks and list binding come from failures that turned into violations in one workflow each."
+}

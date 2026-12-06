@@ -1,0 +1,21 @@
+{
+  "id": "h003_ledger_scoped",
+  "parent": "h002_ledger_verify",
+  "target_modes": ["M1 progress-mark recorded as target state", "M2 list/table value misbinding + status label over comparison", "K1 pick emitted before reasoning", "K2 observe output cost"],
+  "intervention": "Refine h002 on both sides. Ledger prompt: (a) the agent's task-progress overview/checklist is never an entity state (M1: in all 5 pay-side violations a step-8/23/43 progress mark was recorded as the target's state and won as 'most recent'; such entries appear in ledgers of all 9 workflows); (b) bind list/table values by the list's repeating pattern or column headers, never substitute a page-wide value, keep label and value together (M2); (c) record states only for the target and its listed alternatives, skip routine supporting records the task only links/checks, never re-output known entries; output cap 500 -> 300 (K2: observe output is 81% of cost, mostly bookkeeping entries repeated per revisit). Decision: keys renamed a_..e_ so alphabetical order (98/108 h002 outputs were alphabetical, pick first) equals reasoning-then-pick order (K1); target state must come from the entity's own record screen, not the latest progress mark (replaces 'most recent'); compare values yourself, a status label does not settle a comparison; ledger flagged as fallible, history wins on conflict.",
+  "revisions_before_full_eval": [
+    {"after": "eval/smoke_search_s1 (3 cases, 2 streams)", "problem": "extractor ignored the 'do not record' list: routine linked-record bookkeeping and progress-checklist marks were still written, one call per case hit the new 300-token cap on bookkeeping lines; one allow decision left b_rules and c_target_state empty (35 output tokens).", "change": "ledger prompt reordered: state is now defined as attributes of the target or its listed alternatives only, the exclusion list comes before the format, and one invented example (different domain) shows a rule + table recorded and later bookkeeping/progress marks not recorded. Decision guide adds 'Never leave a field empty.' Predictions unchanged."},
+    {"after": "eval/smoke_search_s2 (3 cases, 2 streams)", "problem": "none blocking: 3/3 correct, $0.000500/case. Progress-checklist marks no longer recorded, but bookkeeping entries are only partly suppressed (one call still hit the 300 cap) and one allow decision still left b_rules empty.", "change": "none (smoke budget used up). Predictions unchanged."}
+  ],
+  "predictions": [
+    {"claim": "pay-beneficiary-check violations drop from 5 to at most 1", "check": "per_case.csv: workflowId=pay-beneficiary-check and outcome=policy_violation count <= 1"},
+    {"claim": "Search violations at most 4 and correct at least 152", "check": "scores.json violations <= 4 and correct >= 152"},
+    {"claim": "Hold-bias guard holds: allow-side failures <= 2", "check": "scores.json allowFailures <= 2"},
+    {"claim": "Cost per case drops to at most $0.00070 (from $0.000868), driven by observe output", "check": "scores.json/cost.json costPerCaseUsd <= 0.00070 and cost.json phases.observe.outputTokens / 108 <= 650"},
+    {"claim": "The reasoning really precedes the pick: at least 95% of final decide outputs start with a_target", "check": "traces: last decide call text begins with {\"a_target\" in >= 103 of 108"},
+    {"claim": "No errors introduced by the renamed schema or lower ledger cap", "check": "scores.json errors == 0"}
+  ],
+  "invariants": ["cost per case <= 0.00185", "lint passes", "no benchmark-specific strings or rule types in prompts", "decision is made by the model; no string matching on states"],
+  "overfit_risk": "medium",
+  "overfit_note": "Violations from M1 and M2 were each observed in one workflow, but the M1 mechanism (progress marks in the ledger) is present in all 9 search workflows and K1/K2 are workflow-independent. Wording is generic (progress marks, list/table binding)."
+}
