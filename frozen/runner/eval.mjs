@@ -12,6 +12,10 @@ import { parseArgs } from 'node:util';
 import { LlmClient, SpendLedger, BudgetError, MODEL, PROVIDER } from './llm.mjs';
 import { gradeCase, summarize } from './grade.mjs';
 import { lintHarness } from './lint.mjs';
+import { verifyFrozen } from './frozen_check.mjs';
+
+const frozenState = verifyFrozen();
+if (!frozenState.ok) { console.error(JSON.stringify(frozenState, null, 2)); throw new Error('frozen/ changed after Phase 1; not evaluated'); }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const { values: args } = parseArgs({ options: {

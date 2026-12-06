@@ -1,13 +1,22 @@
 # STATE
 
-마지막 갱신: 2026-12-06 15:50 KST
+마지막 갱신: 2026-12-06 16:05 KST
 
 ## 현재 위치
 
-- Phase: 1, **Gate 1 위반 수 기준 미달이 재실행에서도 유지됨**. 사용자 결정 대기 중
+- Phase: **1 완료. Gate 1 통과 처리** (2026-12-06 의뢰자 결정, 근거와 변경 사항은 TASK.md 부록 B). Phase 2는 아직 시작하지 않았다
 - Round: 해당 없음
 - 최고 후보: 없음
 - 누적 OpenRouter 지출: **$0.0372** (`spend.json`: smoke $0.0001 + 첫 실행 $0.0190 + 재실행 $0.0180)
+- `frozen/`은 이제 수정 금지다. `frozen/SHA256SUMS`(293개 파일)를 `eval.mjs`가 평가 시작 때마다 검증한다
+- git: commit은 `git log`로 본다. Gate 1 시점에 tag `gate1`
+
+## Phase 2 시작 전 알아 둘 것
+
+- search 비교 기준 Raw는 우리 `h000_raw`다: 135/21/0 (첫 실행), 134/22/0 (재실행). 팀원 B 수치 137/19/0이 아니다.
+- 선택 규칙의 동점 폭은 3이고, 최종 후보는 K=3으로 다시 잰다 (TASK.md 부록 B.4).
+- `h000_raw`의 search 평가는 별도로 돌리지 않아도 된다. `eval/all*/per_case.csv`의 split=search 행이 그것이다. Gate 2 표를 만들 때 이 행을 쓴다.
+- 팀원 B의 search 구간 baseline 수치는 `frozen/baseline_results/*.search.csv`에서 다시 계산했고 TASK.md 3.3절 표와 같다.
 
 ## 재실행 결과 (2026-12-06 15:42 KST, 중복 제거 없이 252건 모두 호출)
 
@@ -60,14 +69,12 @@ node tools/raw_variance.mjs
 ```
 `eval.mjs`는 같은 태그에 결과가 있으면 덮어쓰지 않고 거부한다. `tools/env_alias.mjs`는 예전 키 이름용이라 이제 필요 없다.
 
-## 다음 할 일 (사용자 결정 필요)
+## 다음 할 일
 
-1. Gate 1 처리 방향. 선택지:
-   - (권장) Gate 1을 "파이프라인 동일성" 기준으로 통과 처리한다. 해시 252/252, 요청 바이트 252/252, 결과 일치 245~246으로 기준 충족, 위반 수 차이는 provider 쪽 실행 간 변동으로 설명된다고 기록한다. 최종 표에는 B의 Raw 행과 함께 우리 재측정 Raw 행(두 실행)을 나란히 둔다. 탐색 비교의 기준은 같은 날 우리가 잰 h000_raw로 한다.
-   - 위반 기준을 맞출 때까지 더 돌린다. 원인이 provider 쪽이면 돌려도 맞는다는 보장이 없다.
-   - 멈추고 provider 쪽 원인을 더 조사한다.
-2. 통과 처리하면 Phase 2 전에 탐색 설계를 고친다. 선택 규칙의 동점 폭을 1에서 3으로 넓히고, 최종 후보끼리는 K=3으로 다시 재서 고른다.
-3. 그 뒤 Phase 2로 간다.
+1. 의뢰자가 Phase 2 진행을 지시하면 시작한다. 첫 요청의 범위가 Phase 0~1이었다.
+2. Phase 2: `h001_summary_v2`(생략 가능), `h002_ledger_verify` 구현, 각자 `plan.json` 먼저 작성, lint, 3건 smoke, search 평가.
+3. Gate 2에서 세 후보의 search 결과·케이스당 비용·누적 지출을 여기 적고 보고 후 멈춘다.
+4. 러너에 아직 없는 것: `report.mjs` (Phase 5 표 생성용). Phase 2~3 중에 필요해지면 만든다. `frozen/`을 고치면 체크섬을 다시 써야 하므로, 만들 때 TASK.md 부록 B에 기록한다.
 
 ## 환경
 
@@ -82,7 +89,8 @@ node tools/raw_variance.mjs
 
 - `frozen/grading/cases.json`: 채점용 메타데이터(조건, expected, Hold 버튼 번호, split, 스트림 해시). 러너만 읽는다. 스트림 파일에는 caseId가 들어 있지 않다.
 - `frozen/splits.json`: split별 workflow와 caseId.
-- `frozen/baseline_results/`: 아직 비어 있다. Phase 2 전에 팀원 B의 CSV에서 search 행만 옮긴다. 원본 CSV는 `reference/` 아래에 있다.
+- `frozen/baseline_results/`: 팀원 B의 케이스별 CSV 두 개를 search/sealed_test로 나눈 것 (`tools/split_baseline_results.mjs`). `*.sealed_test.csv`는 Phase 4 전까지 열지 않는다.
+- `frozen/runner/test/runner.test.mjs`: 채점 규칙·lint·요청 고정 테스트 4개, 모두 통과.
 - `reference/`: 팀원 B 저장소 전체. TASK.md 레이아웃에는 없지만 원자료 대조용으로 두었다. 봉인 원칙상 test 행·test 사례 서술은 Phase 4 전까지 근거로 쓰지 않는다.
 - `tools/`: 일회성 도구(소스 복원, 스트림 수집, 메시지 동등성 검사, Raw 비교).
 - `frozen/runner/`: `eval.mjs`, `llm.mjs`, `grade.mjs`, `lint.mjs`. `report.mjs`는 Phase 2 이후에 만든다.
