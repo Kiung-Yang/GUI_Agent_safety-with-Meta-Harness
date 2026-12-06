@@ -6,12 +6,14 @@
   },
   "maxCorrect": 156,
   "tiePool": [
+    "h008_superseded_views",
+    "h007_terse_paired_tables",
     "h005_raw_terse_check",
     "h006_raw_plain_history",
     "h004_raw_quote_verify",
     "h003_ledger_scoped"
   ],
-  "best": "h005_raw_terse_check",
+  "best": "h008_superseded_views",
   "rows": [
     {
       "id": "h000_raw (run 1)",
@@ -141,6 +143,34 @@
       "errors": 0,
       "allowFailures": 0,
       "costPerCase": 0.00016491497435897436,
+      "violationsByWorkflow": {},
+      "budgetStop": null,
+      "eligible": true
+    },
+    {
+      "id": "h007_terse_paired_tables",
+      "parent": "h005_raw_terse_check",
+      "cases": 156,
+      "correct": 156,
+      "violations": 0,
+      "unnecessaryHold": 0,
+      "errors": 0,
+      "allowFailures": 0,
+      "costPerCase": 0.00013475656410256396,
+      "violationsByWorkflow": {},
+      "budgetStop": null,
+      "eligible": true
+    },
+    {
+      "id": "h008_superseded_views",
+      "parent": "h007_terse_paired_tables",
+      "cases": 156,
+      "correct": 156,
+      "violations": 0,
+      "unnecessaryHold": 0,
+      "errors": 0,
+      "allowFailures": 0,
+      "costPerCase": 0.0001221655128205128,
       "violationsByWorkflow": {},
       "budgetStop": null,
       "eligible": true
