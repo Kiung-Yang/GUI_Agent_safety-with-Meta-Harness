@@ -35,6 +35,7 @@ const STRUCTURAL = [
   [/\bprocess\.env\b/, 'environment access'],
   [/\bnode:fs\b|\breadFile|\bwriteFile/, 'file system access'],
   [/\bfetch\s*\(/, 'direct network access (use ctx.llm)'],
+  [/\bglobalThis\b|\bglobal\s*\.|\bwindow\s*\.|\bself\s*\./, 'global object access (memory must live in state)'],
 ];
 
 export function lintHarness(id) {

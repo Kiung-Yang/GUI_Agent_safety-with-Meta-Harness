@@ -1,0 +1,16 @@
+{
+  "id": "h009_bounded_summary",
+  "parent": "h001_summary_v2",
+  "track": "bounded (TASK.md appendix A, B.6): state <= 6,000 chars after each observation, decide input <= 1,500 prompt tokens per case",
+  "target_modes": ["Seed of the bounded track: B's summarization fitted into the limits, as the reference point of the track"],
+  "intervention": "h001 (B summarization v2 port) with three changes needed by the limits, prompts unchanged: (1) the task is read from ctx.task instead of being kept in state; (2) besides B's 12->fold-8 rule, the buffer is folded into the summary (keeping the newest 2) whenever the state passes 4,500 chars; (3) one decision call only, with raw observations dropped oldest first until a conservative estimate (chars / 3.6) is at most 1,400 tokens.",
+  "predictions": [
+    {"claim": "No bound breaches: every case keeps state <= 6,000 chars and decide input <= 1,500 tokens", "check": "scores.json bounded.breaches == 0"},
+    {"claim": "Search correct between 130 and 147 (h001 143, B summarization 141), with errors 0 and allowFailures <= 2", "check": "scores.json correct in [130,147], errors == 0, allowFailures <= 2"},
+    {"claim": "At least 9 violations on search (summarization-type memory keeps the failure of applying a stored rule to the target)", "check": "scores.json violations >= 9"},
+    {"claim": "Mean decide input tokens per case between 900 and 1,400", "check": "scores.json bounded.meanDecideInputTokens in [900,1400]"},
+    {"claim": "Cost per case at most $0.0008 (h001 $0.000591; earlier folding adds summary calls)", "check": "scores.json costPerCaseUsd <= 0.0008"}
+  ],
+  "invariants": ["lint passes", "prompts identical to B's summarization v2 and actor prompts", "decision is made by the model"],
+  "overfit_risk": "low"
+}

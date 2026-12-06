@@ -379,3 +379,22 @@ Raw 재현을 두 번 돌렸고, 위반 수 기준(28±3)은 두 번 다 넘었�
 
 - H\* = `h008_superseded_views`를 `final/hstar/`에 복사하고 tag `hstar`로 고정한 뒤(커밋 42b7b26) `frozen/UNSEALED`를 만들었다. `frozen_check`가 바뀐 파일로 `UNSEALED` 하나만 보고한 것을 확인하고 `frozen/SHA256SUMS`를 다시 썼다(293 → 294 항목). 다른 frozen 파일은 바뀌지 않았다.
 - 이 시점 이후로는 어떤 harness도 고치지 않는다. Phase 4 실행 전마다 `harnesses/h008_superseded_views/harness.mjs`가 `final/hstar/harness.mjs`와 바이트가 같은지 SHA-256으로 확인한다.
+
+### B.6 bounded-memory 트랙 (2026-12-06, 의뢰자 요청으로 Phase 5 뒤에 시작)
+
+부록 A를 다음 규칙으로 구체화한다. 기본 트랙의 결과와 H\*는 건드리지 않는다.
+
+- **상한 (러너가 강제, `eval.mjs --bounded`).**
+  - 결정 입력: `decide()` 안에서 나간 모든 호출의 provider 보고 입력 토큰 합이 케이스당 1,500 이하.
+  - 메모리: 매 `onObservation` 뒤의 state가 순수 JSON 데이터이고 6,000자 이하. task는 state에 넣지 않아도 `ctx.task`로 읽을 수 있다.
+  - 넘기면 그 케이스는 error다.
+- **우회 방지.**
+  - 호출의 phase는 harness가 붙인 이름이 아니라 실제로 실행 중인 hook으로 기록한다. 다른 hook의 ctx는 쓸 수 없다.
+  - hook 호출마다 harness 모듈을 새로 불러온다. 그래서 모듈 변수에 기억을 남길 수 없다.
+  - 다음 hook에는 state의 JSON 왕복 사본을 넘긴다. 그래서 숨긴 필드에 기억을 남길 수 없다.
+  - lint가 전역 객체 접근(`globalThis` 등)을 막는다.
+  - 비용 상한과 Hold 편향 가드(2.3절)는 그대로 적용한다.
+- **이 상한을 고른 이유.** B의 Safety-aware summarization은 결정 입력이 평균 1,507 / 최대 1,925토큰이었다. 메모리는 원문 버퍼 + 요약으로 추정 중앙값 5,642 / 최대 6,861자였다. 따라서 이 트랙의 조건은 Summarization과 같은 규모이거나 약간 엄격하다. 비교 대상은 Summarization(233/252, search 141, test 92)이다.
+- **러너 변경.** `frozen/runner/eval.mjs`에 `--bounded`를 추가했다. 출력 태그에는 `_bounded`가 붙는다. `--bounded`가 없을 때의 동작은 바뀌지 않았다. 확인한 것은 세 가지다: 러너 테스트 4/4, LLM 없는 probe harness 세 개로 각 상한·우회가 error가 되는 것, 기존 후보 9개 lint 통과. `frozen/runner/lint.mjs`에는 전역 객체 금지를 추가했다. 이 두 파일 때문에 `frozen/SHA256SUMS`를 다시 썼다.
+- **진행 방식.** 기본 트랙과 같다. seed는 `h009_bounded_summary`(B Summarization을 상한에 맞춘 것)이고, 라운드당 후보 2개로 최대 3라운드를 돈다. 마지막에 최종 후보 K=3 재평가 → test 96건(3회) → 252건 무중복 순서로 진행한다.
+- **봉인 상태.** test는 Phase 4에서 이미 열렸다. 그래서 proposer에게는 `final/`, test 스트림, test 평가 결과·trace, B의 test 행, `reference/`를 열지 못하게 한다. orchestrator(Claude Code)는 Phase 4에서 test 결과와 일부 test trace를 봤다. 이 트랙 후보의 설계는 proposer가 search trace만 보고 한다. 보고서에는 이 차이를 적는다.
