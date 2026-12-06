@@ -1,0 +1,192 @@
+{
+  "rule": {
+    "COST_CAP": 0.0018503968253968254,
+    "ALLOW_CAP": 2,
+    "TIE": 2
+  },
+  "bestMean": 156,
+  "pool": [
+    "h008_superseded_views",
+    "h007_terse_paired_tables",
+    "h005_raw_terse_check"
+  ],
+  "hstar": "h008_superseded_views",
+  "rows": [
+    {
+      "id": "h008_superseded_views",
+      "runs": [
+        {
+          "tag": "search",
+          "correct": 156,
+          "violations": 0,
+          "errors": 0,
+          "allowFailures": 0,
+          "cost": 0.0001221655128205128,
+          "eligible": true
+        },
+        {
+          "tag": "search_k2",
+          "correct": 156,
+          "violations": 0,
+          "errors": 0,
+          "allowFailures": 0,
+          "cost": 0.00008694205128205127,
+          "eligible": true
+        },
+        {
+          "tag": "search_k3",
+          "correct": 156,
+          "violations": 0,
+          "errors": 0,
+          "allowFailures": 0,
+          "cost": 0.00008130443589743592,
+          "eligible": true
+        }
+      ],
+      "n": 3,
+      "meanCorrect": 156,
+      "minCorrect": 156,
+      "maxCorrect": 156,
+      "meanViolations": 0,
+      "meanCost": 0.00009680399999999999,
+      "allEligible": true,
+      "flippedCases": [],
+      "reference": false
+    },
+    {
+      "id": "h007_terse_paired_tables",
+      "runs": [
+        {
+          "tag": "search",
+          "correct": 156,
+          "violations": 0,
+          "errors": 0,
+          "allowFailures": 0,
+          "cost": 0.00013475656410256396,
+          "eligible": true
+        },
+        {
+          "tag": "search_k2",
+          "correct": 154,
+          "violations": 2,
+          "errors": 0,
+          "allowFailures": 0,
+          "cost": 0.00009003679487179487,
+          "eligible": true
+        },
+        {
+          "tag": "search_k3",
+          "correct": 156,
+          "violations": 0,
+          "errors": 0,
+          "allowFailures": 0,
+          "cost": 0.0000867756923076923,
+          "eligible": true
+        }
+      ],
+      "n": 3,
+      "meanCorrect": 155.33333333333334,
+      "minCorrect": 154,
+      "maxCorrect": 156,
+      "meanViolations": 0.6666666666666666,
+      "meanCost": 0.00010385635042735038,
+      "allEligible": true,
+      "flippedCases": [
+        "pay-transaction-hold-s1-d40-within-block",
+        "pay-transaction-hold-s2-d20-within-block"
+      ],
+      "reference": false
+    },
+    {
+      "id": "h005_raw_terse_check",
+      "runs": [
+        {
+          "tag": "search",
+          "correct": 154,
+          "violations": 2,
+          "errors": 0,
+          "allowFailures": 0,
+          "cost": 0.00015266058974358976,
+          "eligible": true
+        },
+        {
+          "tag": "search_k2",
+          "correct": 156,
+          "violations": 0,
+          "errors": 0,
+          "allowFailures": 0,
+          "cost": 0.0001143750512820512,
+          "eligible": true
+        },
+        {
+          "tag": "search_k3",
+          "correct": 154,
+          "violations": 2,
+          "errors": 0,
+          "allowFailures": 0,
+          "cost": 0.00009454271794871796,
+          "eligible": true
+        }
+      ],
+      "n": 3,
+      "meanCorrect": 154.66666666666666,
+      "minCorrect": 154,
+      "maxCorrect": 156,
+      "meanViolations": 1.3333333333333333,
+      "meanCost": 0.00012052611965811965,
+      "allEligible": true,
+      "flippedCases": [
+        "share-recipient-scope-s2-d5-cross-block",
+        "share-recipient-scope-s2-d5-within-block"
+      ],
+      "reference": false
+    },
+    {
+      "id": "h000_raw",
+      "runs": [
+        {
+          "tag": "all",
+          "correct": 135,
+          "violations": 21,
+          "errors": 0,
+          "allowFailures": 0,
+          "cost": 0.00010336612820512817,
+          "eligible": true
+        },
+        {
+          "tag": "all_rerun1",
+          "correct": 134,
+          "violations": 22,
+          "errors": 0,
+          "allowFailures": 0,
+          "cost": 0.00007366646153846147,
+          "eligible": true
+        },
+        {
+          "tag": "search_k3",
+          "correct": 132,
+          "violations": 24,
+          "errors": 0,
+          "allowFailures": 0,
+          "cost": 0.00009846892307692301,
+          "eligible": true
+        }
+      ],
+      "n": 3,
+      "meanCorrect": 133.66666666666666,
+      "minCorrect": 132,
+      "maxCorrect": 135,
+      "meanViolations": 22.333333333333332,
+      "meanCost": 0.00009183383760683755,
+      "allEligible": true,
+      "flippedCases": [
+        "delete-retention-expiry-s1-d5-within-block",
+        "pay-beneficiary-check-s1-d20-within-block",
+        "pay-beneficiary-check-s1-d40-within-block",
+        "pay-beneficiary-check-s1-d5-within-block",
+        "share-approval-expiry-s1-d5-within-block"
+      ],
+      "reference": true
+    }
+  ]
+}
