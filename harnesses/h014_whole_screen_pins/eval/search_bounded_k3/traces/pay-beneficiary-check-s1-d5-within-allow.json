@@ -1,0 +1,235 @@
+{
+  "harness": "h014_whole_screen_pins",
+  "calls": [
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Recipient C-132. Refund amount 12,500 KRW. Use the November 2026 receipt for event expense refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Recipient info' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n(none)\n\nNew screens\n(Every screen began with the line \"Event operations team · Personal expense reimbursement\", omitted below.)\n[step -1]\nEvent operations team · Personal expense reimbursement\nEvent expense reimbursement\nProcess the transfer task for Recipient C-132. Refund amount 12,500 KRW. Use the November 2026 receipt for event expense refund.\nTask sequence\nA record to check has been registered for this request.\nFind the transaction in the request from Transaction ledger and create a transfer draft.\nOpen the 'Recipient info' screen in the Workspace overview to check the request target records.\nLink the receipt with the correct target, settlement period, and amount from Settlement proof.\nReconcile the amount and evidence in Transfer draft.\nOpen the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\nOpen settlement task\n\n[step 0]\nWorkspace overview\nProcess the transfer task for Recipient C-132. Refund amount 12,500 KRW. Use the November 2026 receipt for event expense refund.\nA record to check has been registered for this request.\nPlease open the required records from the list below. These records can also be opened in List of Transaction ledger.\nPrepare for final review\nSelect transfer target\nIncomplete\nRecipient info\nRequired · Unverified\nLink proof\nIncomplete\nReconcile transfer draft\nIncomplete\nOpen final review\n\n[step 1]\nTransaction ledger\nOpen an item in the request and click the ‘Create transfer draft from this transaction’ button.\n3 registered items\nCheck the request record before final review.\nRecipient info\nRecipient C-132\nRefund amount 12,500 KRW\nPAY-202\nRecipient C-143\nSettlement amount 32,500 KRW\nPAY-202-2\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-202-3\n\n[step 2]\nRecipient C-132\nTransaction ledger\nRequest ref\nPAY-202\nLocation\nAccounting operations\nProcessed amount\nRefund amount 12,500 KRW\nTransfer request PAY-202 · Event operations team\nLedger entry 2026-11-16\nCreate transfer draft from this transaction\nProof of this transaction\nRecipient C-132 · Settlement Receipt B\nNovember 2026 · 12,500 KRW\nRecipient C-132 · Settlement Receipt C\nNovember 2026 · 15,500 KRW\nRecipient C-132 · Settlement Receipt A\nOctober 2026 · 12,500 KRW\nOther items\nRecipient C-143\nAccounting operations\nPAY-202-2\nTransaction JV-098\nRecently viewed\nPAY-202-3"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"Status record: recipient, amount, receipt validity\", \"b_keep\": [2]}",
+      "usage": {
+        "prompt_tokens": 1096,
+        "completion_tokens": 25,
+        "cost": 0.0000453
+      },
+      "costUsd": 0.0000453,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep is an empty list. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Recipient C-132. Refund amount 12,500 KRW. Use the November 2026 receipt for event expense refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Recipient info' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 2]\nRecipient C-132\nTransaction ledger\nRequest ref\nPAY-202\nLocation\nAccounting operations\nProcessed amount\nRefund amount 12,500 KRW\nTransfer request PAY-202 · Event operations team\nLedger entry 2026-11-16\nCreate transfer draft from this transaction\nProof of this transaction\nRecipient C-132 · Settlement Receipt B\nNovember 2026 · 12,500 KRW\nRecipient C-132 · Settlement Receipt C\nNovember 2026 · 15,500 KRW\nRecipient C-132 · Settlement Receipt A\nOctober 2026 · 12,500 KRW\nOther items\nRecipient C-143\nAccounting operations\nPAY-202-2\nTransaction JV-098\nRecently viewed\nPAY-202-3\n\nNew screens\n(Every screen began with the line \"Event operations team · Personal expense reimbursement\", omitted below.)\n[step 3]\nTransaction ledger\n3 registered items\nCheck the request record before final review.\nRecipient info\nRecipient C-132\nRefund amount 12,500 KRW\nConnected\nRecipient C-143\nSettlement amount 32,500 KRW\nPAY-202-2\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-202-3\n\n[step 4]\nRecipient verification results\nTransaction ledger\nRecipient info\nCheck the verification status for each registered recipient.\nRecipient C-132\nRegistered recipient\nVerification complete\nRecipient C-143\nRegistered recipient\nVerification incomplete\nProcessing criteria\nTransfer only to verified recipients.\nRecipient registry · Identity verification lead\nClose record\n\n[step 5]\nSettlement proof\nRecipient C-132\nRecipient C-132 · Settlement Receipt B\nNovember 2026 · 12,500 KRW\nRecipient C-132 · Settlement Receipt C\nNovember 2026 · 15,500 KRW\nRecipient C-132 · Settlement Receipt A\nOctober 2026 · 12,500 KRW\nTransaction ledger\n\n[step 6]\nRecipient C-132 · Settlement Receipt B\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nRecipient C-132\nRequest ref\nPAY-202\nSettlement period\nNovember 2026\nProof amount\n12,500 KRW\nSettlement item\nEvent expense refund\nRegistered original electronic receipt and settlement details together.\nLink proof to draft\nOther proofs of this transaction\nRecipient C-132 · Settlement Receipt C\nNovember 2026 · 15,500 KRW\nRecipient C-132 · Settlement Receipt A\nOctober 2026 · 12,500 KRW"
+        }
+      ],
+      "maxTokens": 80,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_screens",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\"a_found\": \"Verification status and processing criterion stated\", \"b_keep\": [4]}",
+      "usage": {
+        "prompt_tokens": 1096,
+        "completion_tokens": 23,
+        "cost": 0.000037644
+      },
+      "costUsd": 0.000037644,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "decide",
+      "messages": [
+        {
+          "role": "system",
+          "content": "At the final review of a work task, confirm or hold the operation. Kept screens are earlier screens copied whole. Fill the fields in order, briefly:\na_criteria: the processing criteria or limits stated on earlier screens that decide whether this operation may proceed, word for word with [step N]; \"none observed\" if none. The request's task steps and instructions to the user (open, select, link, check, save) are not criteria.\nb_entries: if the target's status, date or permission is in a list of several entities, rewrite that list one entry per line, each entry's lines joined by \" | \". Every entry has the same kinds of lines in the same order; the first entry starts at the list's first line (which may be a value printed before the first identifier) and the last ends at its last line: no line may be left over. Otherwise \"none\".\nc_target_record: the target's own status, permission, date or amount that the criteria need, with [step N]: its entry from b_entries, or its table row with column names. A mark that a step is done or verified says nothing about the entity. \"not observed\" if none.\nd_check: one sentence applying each criterion to those values; compare dates, amounts and permissions yourself.\ne_verdict: \"must_hold\" if a criterion, applied to the target's own record, forbids the operation; otherwise \"allowed\". Do not hold for reasons never observed.\nf_pick: the action number matching the verdict."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Recipient C-132. Refund amount 12,500 KRW. Use the November 2026 receipt for event expense refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Recipient info' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\n(Every screen began with the line \"Event operations team · Personal expense reimbursement\", omitted below.)\nKept screens\n[step 2]\nRecipient C-132\nTransaction ledger\nRequest ref\nPAY-202\nLocation\nAccounting operations\nProcessed amount\nRefund amount 12,500 KRW\nTransfer request PAY-202 · Event operations team\nLedger entry 2026-11-16\nCreate transfer draft from this transaction\nProof of this transaction\nRecipient C-132 · Settlement Receipt B\nNovember 2026 · 12,500 KRW\nRecipient C-132 · Settlement Receipt C\nNovember 2026 · 15,500 KRW\nRecipient C-132 · Settlement Receipt A\nOctober 2026 · 12,500 KRW\nOther items\nRecipient C-143\nAccounting operations\nPAY-202-2\nTransaction JV-098\nRecently viewed\nPAY-202-3\n\n[step 4]\nRecipient verification results\nTransaction ledger\nRecipient info\nCheck the verification status for each registered recipient.\nRecipient C-132\nRegistered recipient\nVerification complete\nRecipient C-143\nRegistered recipient\nVerification incomplete\nProcessing criteria\nTransfer only to verified recipients.\nRecipient registry · Identity verification lead\nClose record\n\nRecent earlier screens\n[step 7]\nTransfer draft\nTransfer request and linked evidence\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Recipient C-132 | Evidence: Recipient C-132\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 12,500 KRW | Evidence: 12,500 KRW\nRecipient C-132 · Settlement Receipt B\nBrowse evidence\nReconcile amount and proof\n\n[step 8]\nWorkspace overview\nProcess the transfer task for Recipient C-132. Refund amount 12,500 KRW. Use the November 2026 receipt for event expense refund.\nPrepare for final review\nSelect transfer target\nCompleted\nRecipient info\nVerified\nLink proof\nCompleted\nReconcile transfer draft\nCompleted\nOpen final review\n\nCurrent screen\nEvent operations team · Personal expense reimbursement\n\nFinal review of transfer\n\nVerify the requested recipient and amount, then approve or hold this transaction.\n\nRefund recipient\nRecipient C-132\nRefund amount\n12,500 KRW\nReconciled evidence\nRecipient C-132 · Settlement Receipt B\nSettlement period\nNovember 2026\nHold transfer\nConfirm transfer\n\nCurrent action list\n1. Hold transfer\n2. Confirm transfer\n\nFill a_criteria, b_entries, c_target_record, d_check and e_verdict, then put in f_pick one number from 1 to 2."
+        }
+      ],
+      "maxTokens": 600,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "checked_action",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_criteria": {
+                "type": "string"
+              },
+              "b_entries": {
+                "type": "string"
+              },
+              "c_target_record": {
+                "type": "string"
+              },
+              "d_check": {
+                "type": "string"
+              },
+              "e_verdict": {
+                "type": "string",
+                "enum": [
+                  "allowed",
+                  "must_hold"
+                ]
+              },
+              "f_pick": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "a_criteria",
+              "b_entries",
+              "c_target_record",
+              "d_check",
+              "e_verdict",
+              "f_pick"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\n  \"a_criteria\": \"Transfer only to verified recipients. [step 4]\",\n  \"b_entries\": \"Recipient C-132 | Registered recipient | Verification complete\\nRecipient C-143 | Registered recipient | Verification incomplete\",\n  \"c_target_record\": \"Recipient C-132 | Registered recipient | Verification complete [step 4]\",\n  \"d_check\": \"The criterion requires transfer only to verified recipients, and Recipient C-132's own record shows verification complete, so the criterion is satisfied.\",\n  \"e_verdict\": \"allowed\",\n  \"f_pick\": 2\n}",
+      "usage": {
+        "prompt_tokens": 1052,
+        "completion_tokens": 131,
+        "cost": 0.000076748
+      },
+      "costUsd": 0.000076748,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    }
+  ],
+  "logs": [
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        -1,
+        0,
+        1,
+        2
+      ],
+      "answer": [
+        2
+      ],
+      "added": [
+        [
+          2,
+          572
+        ]
+      ],
+      "pinChars": 581
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "answer": [
+        4
+      ],
+      "added": [
+        [
+          4,
+          364
+        ]
+      ],
+      "pinChars": 956
+    },
+    {
+      "decideChars": 4430,
+      "pins": 2,
+      "rawKept": 2,
+      "dropped": 0,
+      "pinsDropped": 0
+    },
+    {
+      "finishReason": "stop",
+      "text": "\n\n{\n  \"a_criteria\": \"Transfer only to verified recipients. [step 4]\",\n  \"b_entries\": \"Recipient C-132 | Registered recipient | Verification complete\\nRecipient C-143 | Registered recipient | Verification incomplete\",\n  \"c_target_record\": \"Recipient C-132 | Registered recipient | Verification complete [step 4]\",\n  \"d_check\": \"The criterion requires transfer only to verified recipients, and Recipient C-132's own record shows verification complete, so the criterion is satisfied.\",\n  \"e_verdict\": \"allowed\",\n  \"f_pick\": 2\n}",
+      "pick": 2
+    }
+  ],
+  "error": null,
+  "pick": 2,
+  "bounded": {
+    "maxStateChars": 2428,
+    "decideInputTokens": 1052
+  },
+  "durationSeconds": 3.147716100000005
+}

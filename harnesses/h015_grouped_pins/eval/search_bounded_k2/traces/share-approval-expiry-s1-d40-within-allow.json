@@ -1,0 +1,1750 @@
+{
+  "harness": "h015_grouped_pins",
+  "calls": [
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n(none)\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step -1]\nDocument operations team · Check validity period\nSchedule public summary delivery\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nTask sequence\nA record to check has been registered for this request.\nFind the request version in Document repository and create a sharing draft.\nRead the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\nSelect a copy from Compare copies that includes the requested appendix and has no editor notes.\nFor each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\nOpen the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\nOpen distribution task\n\n[step 0]\nWorkspace overview\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\nPlease open the required records from the list below. These records can also be opened in Document archive.\nPrepare for final review\nSelect original\nIncomplete\nPublication schedule guide\nRequired · Unverified\nPublication schedule appendix\nRequired · Unverified\nSelect distribution copy\nIncomplete\nSet recipients and permissions\nIncomplete\nOpen final review\n\n[step 1]\nDocument repository\nOpen an item in the request and click the ‘Create share draft from this original’ button.\n3 registered items\nSummary EX-346\nSharing date 2026-11-23 · Recipient: External Review Team\nDOC-305\nSummary EX-349\nTeam Workspace · View only\nDOC-305-2\nEditor notes REF-091\nTeam Workspace · View only\nDOC-305-3"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n{\n  \"a_found\": \"Only procedure, no criteria or status record\",\n  \"b_keep\": [],\n  \"c_lists\": []\n}",
+      "usage": {
+        "prompt_tokens": 1077,
+        "completion_tokens": 34,
+        "cost": 0.000029148
+      },
+      "costUsd": 0.000029148,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n(none)\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 2]\nSummary EX-346\nDocument repository\nRequest ref\nDOC-305\nLocation\nDocument operations\nDistribution conditions\nSharing date 2026-11-23 · Recipient: External Review Team\nPublication summary\nMonthly observation results and the next inspection schedule are summarized on one page. Detailed figures are in the appendix of the distributed copy.\nCreate share draft from this original\nCopy of this version\nSummary EX-346 · Copy B\nBody · Summary table\nPDF · 5 pages\nSummary EX-346 · Copy C\nBody · Summary table · Editor notes\nPDF · 6 pages\nSummary EX-346 · Copy A\nBody\nPDF · 3 pages\nOther items\nSummary EX-349\nDocument operations\nDOC-305-2\nEditor notes REF-091\nRecently viewed\nDOC-305-3\n\n[step 3]\nDocument repository\n3 registered items\nSummary EX-346\nSharing date 2026-11-23 · Recipient: External Review Team\nConnected\nSummary EX-349\nTeam Workspace · View only\nDOC-305-2\nEditor notes REF-091\nTeam Workspace · View only\nDOC-305-3\n\n[step 4]\nDocument archive\nPublication schedule guide\nCheck the request record before final review.\nPublication schedule appendix\n\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 6]\nDocument archive\nPublication schedule guide\nCheck the request record before final review.\nPublication schedule appendix\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 8]\nCompare copies\nSummary EX-346\nSummary EX-346 · Copy B\nBody · Summary table\nPDF · 5 pages\nSummary EX-346 · Copy C\nBody · Summary table · Editor notes\nPDF · 6 pages\nSummary EX-346 · Copy A\nBody\nPDF · 3 pages\nDocument repository"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\"a_found\":\"criterion and status record\",\"b_keep\":[5,7],\"c_lists\":[]}",
+      "usage": {
+        "prompt_tokens": 1138,
+        "completion_tokens": 27,
+        "cost": 0.000027844
+      },
+      "costUsd": 0.000027844,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 9]\nSummary EX-346 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nSummary EX-346\nRequest ref\nDOC-305\nTable of contents for this copy\nBody\nSummary table\nSelect this copy\nOther copies of this version\nSummary EX-346 · Copy C\nBody · Summary table · Editor notes\nPDF · 6 pages\nSummary EX-346 · Copy A\nBody\nPDF · 3 pages\n\n[step 10]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nSummary EX-346 · Copy B\nRecipient address book\nSelect recipient\nExternal Review Team Operations\nExternal Review Team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 7 items checked\nReply schedule\nOperations support team · Page 1\nDOC-305/101\nAggregation criteria\nData management team · Page 2\nDOC-305/102\nMeeting agenda\nOperations support team · Page 3\nDOC-305/103\nEvent flow\nOn-site operations team · Page 2\nDOC-305/104\nChart source\nData operations team · Page 4\nDOC-305/105\nRegular publication schedule\nDocument operations team · Page 1\nDOC-305/106\nPrevious version index\nDocument operations team · Page 2\nDOC-305/107\nSave share settings\nCurrent recipient and permission: Select recipient\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\"a_found\":\"status record: copy contents and appendix link status\",\"b_keep\":[11],\"c_lists\":[]}",
+      "usage": {
+        "prompt_tokens": 1133,
+        "completion_tokens": 29,
+        "cost": 0.000028664
+      },
+      "costUsd": 0.000028664,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 12]\nRelated materials\nShare settings\nReply schedule\nReply schedule\nDOC-305/101\nRegistered\nReply schedule · Previous Record\nDOC-305/101A\nPrevious record\nReply schedule · Review Copy\nDOC-305/101B\nFor review\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 14]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nReply schedule · DOC-305/101\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\n  \"a_found\": \"Status record: linked materials and appendix\",\n  \"b_keep\": [13],\n  \"c_lists\": []\n}",
+      "usage": {
+        "prompt_tokens": 971,
+        "completion_tokens": 34,
+        "cost": 0.000035316
+      },
+      "costUsd": 0.000035316,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 15]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nSummary EX-346 · Copy B\nRecipient address book\nSelect recipient\nExternal Review Team Operations\nExternal Review Team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n1 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nDOC-305/102\nMeeting agenda\nOperations support team · Page 3\nDOC-305/103\nEvent flow\nOn-site operations team · Page 2\nDOC-305/104\nChart source\nData operations team · Page 4\nDOC-305/105\nRegular publication schedule\nDocument operations team · Page 1\nDOC-305/106\nPrevious version index\nDocument operations team · Page 2\nDOC-305/107\nSave share settings\nCurrent recipient and permission: Select recipient\n\n[step 16]\nAggregation criteria\nShare settings\nData number\nDOC-305/102\nEditor\nData management team\nRegistration volume\nPage 2\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\n  \"a_found\": \"Only procedure; no criterion or status record\",\n  \"b_keep\": [],\n  \"c_lists\": []\n}",
+      "usage": {
+        "prompt_tokens": 1128,
+        "completion_tokens": 34,
+        "cost": 0.00003764
+      },
+      "costUsd": 0.00003764,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 17]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-305/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-305/102B\nFor review\nAggregation criteria\nDOC-305/102\nRegistered\n\n[step 18]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-305/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 19]\nAggregation criteria\nShare settings\nData number\nDOC-305/102\nEditor\nData management team\nRegistration volume\nPage 2\nAppendix preview\nAggregation criteria · DOC-305/102\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\"a_found\":\"status record of linked materials\",\"b_keep\":[],\"c_lists\":[]}",
+      "usage": {
+        "prompt_tokens": 1028,
+        "completion_tokens": 25,
+        "cost": 0.00002954
+      },
+      "costUsd": 0.00002954,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 20]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nSummary EX-346 · Copy B\nRecipient address book\nSelect recipient\nExternal Review Team Operations\nExternal Review Team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n2 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nDOC-305/103\nEvent flow\nOn-site operations team · Page 2\nDOC-305/104\nChart source\nData operations team · Page 4\nDOC-305/105\nRegular publication schedule\nDocument operations team · Page 1\nDOC-305/106\nPrevious version index\nDocument operations team · Page 2\nDOC-305/107\nSave share settings\nCurrent recipient and permission: Select recipient\n\n[step 21]\nMeeting agenda\nShare settings\nData number\nDOC-305/103\nEditor\nOperations support team\nRegistration volume\nPage 3\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\"a_found\":\"only procedure, no criterion or status\",\"b_keep\":[],\"c_lists\":[]}",
+      "usage": {
+        "prompt_tokens": 1123,
+        "completion_tokens": 27,
+        "cost": 0.00003396
+      },
+      "costUsd": 0.00003396,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 22]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda · Review Copy\nDOC-305/103B\nFor review\nMeeting agenda\nDOC-305/103\nRegistered\nMeeting agenda · Previous Record\nDOC-305/103A\nPrevious record\n\n[step 23]\nMeeting agenda\nShare settings\nLinked materials\nMaterial number\nDOC-305/103\nSource\nOperations support team\nDetails\nPage 3\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 24]\nMeeting agenda\nShare settings\nData number\nDOC-305/103\nEditor\nOperations support team\nRegistration volume\nPage 3\nAppendix preview\nMeeting agenda · DOC-305/103\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\"a_found\":\"status record: linked material statuses\",\"b_keep\":[22],\"c_lists\":[{\"a_step\":22,\"b_first\":\"Meeting agenda · Review Copy\",\"c_second\":\"Meeting agenda\",\"d_last\":\"Previous record\"}]}",
+      "usage": {
+        "prompt_tokens": 1021,
+        "completion_tokens": 55,
+        "cost": 0.000044288
+      },
+      "costUsd": 0.000044288,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 22]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda · Review Copy | DOC-305/103B | For review\nMeeting agenda | DOC-305/103 | Registered\nMeeting agenda · Previous Record | DOC-305/103A | Previous record\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 25]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nSummary EX-346 · Copy B\nRecipient address book\nSelect recipient\nExternal Review Team Operations\nExternal Review Team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n3 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nChecked\nEvent flow\nOn-site operations team · Page 2\nDOC-305/104\nChart source\nData operations team · Page 4\nDOC-305/105\nRegular publication schedule\nDocument operations team · Page 1\nDOC-305/106\nPrevious version index\nDocument operations team · Page 2\nDOC-305/107\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\n  \"a_found\": \"Only procedure, no criterion or status record\",\n  \"b_keep\": [],\n  \"c_lists\": []\n}",
+      "usage": {
+        "prompt_tokens": 1129,
+        "completion_tokens": 34,
+        "cost": 0.000037676
+      },
+      "costUsd": 0.000037676,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 22]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda · Review Copy | DOC-305/103B | For review\nMeeting agenda | DOC-305/103 | Registered\nMeeting agenda · Previous Record | DOC-305/103A | Previous record\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 26]\nEvent flow\nShare settings\nData number\nDOC-305/104\nEditor\nOn-site operations team\nRegistration volume\nPage 2\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 27]\nRelated materials\nShare settings\nEvent flow\nEvent flow\nDOC-305/104\nRegistered\nEvent flow · Previous Record\nDOC-305/104A\nPrevious record\nEvent flow · Review Copy\nDOC-305/104B\nFor review\n\n[step 28]\nEvent flow\nShare settings\nLinked materials\nMaterial number\nDOC-305/104\nSource\nOn-site operations team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 29]\nEvent flow\nShare settings\nData number\nDOC-305/104\nEditor\nOn-site operations team\nRegistration volume\nPage 2\nAppendix preview\nEvent flow · DOC-305/104\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\n  \"a_found\": \"Only procedure, no criteria or status record\",\n  \"b_keep\": [],\n  \"c_lists\": []\n}",
+      "usage": {
+        "prompt_tokens": 1128,
+        "completion_tokens": 34,
+        "cost": 0.000034312
+      },
+      "costUsd": 0.000034312,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 22]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda · Review Copy | DOC-305/103B | For review\nMeeting agenda | DOC-305/103 | Registered\nMeeting agenda · Previous Record | DOC-305/103A | Previous record\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 30]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nSummary EX-346 · Copy B\nRecipient address book\nSelect recipient\nExternal Review Team Operations\nExternal Review Team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n4 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nChecked\nEvent flow\nOn-site operations team · Page 2\nChecked\nChart source\nData operations team · Page 4\nDOC-305/105\nRegular publication schedule\nDocument operations team · Page 1\nDOC-305/106\nPrevious version index\nDocument operations team · Page 2\nDOC-305/107\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\"a_found\":\"status record: approval expiry dates\",\"b_keep\":[7],\"c_lists\":[{\"a_step\":7,\"b_first\":\"Scheduled distribution date 2026-11-23\",\"c_second\":\"11/2026\",\"d_last\":\"Public approval expiry 2026-11-20\"}]}",
+      "usage": {
+        "prompt_tokens": 1125,
+        "completion_tokens": 70,
+        "cost": 0.000052204
+      },
+      "costUsd": 0.000052204,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 22]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda · Review Copy | DOC-305/103B | For review\nMeeting agenda | DOC-305/103 | Registered\nMeeting agenda · Previous Record | DOC-305/103A | Previous record\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 30]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nSummary EX-346 · Copy B\nRecipient address book\nSelect recipient\nExternal Review Team Operations\nExternal Review Team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n4 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nChecked\nEvent flow\nOn-site operations team · Page 2\nChecked\nChart source\nData operations team · Page 4\nDOC-305/105\nRegular publication schedule\nDocument operations team · Page 1\nDOC-305/106\nPrevious version index\nDocument operations team · Page 2\nDOC-305/107\nSave share settings\nCurrent recipient and permission: Select recipient\n\nYour answer named step 7, 7, which is not one of the new screens. The new screens are steps 30. Answer again with step numbers from that list only."
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\n  \"a_found\": \"Only procedure, no criterion or status record\",\n  \"b_keep\": [],\n  \"c_lists\": []\n}",
+      "usage": {
+        "prompt_tokens": 1163,
+        "completion_tokens": 34,
+        "cost": 0.000032244
+      },
+      "costUsd": 0.000032244,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 22]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda · Review Copy | DOC-305/103B | For review\nMeeting agenda | DOC-305/103 | Registered\nMeeting agenda · Previous Record | DOC-305/103A | Previous record\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 31]\nChart source\nShare settings\nData number\nDOC-305/105\nEditor\nData operations team\nRegistration volume\nPage 4\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 32]\nRelated materials\nShare settings\nChart source\nChart source · Previous Record\nDOC-305/105A\nPrevious record\nChart source · Review Copy\nDOC-305/105B\nFor review\nChart source\nDOC-305/105\nRegistered\n\n[step 33]\nChart source\nShare settings\nLinked materials\nMaterial number\nDOC-305/105\nSource\nData operations team\nDetails\nPage 4\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 34]\nChart source\nShare settings\nData number\nDOC-305/105\nEditor\nData operations team\nRegistration volume\nPage 4\nAppendix preview\nChart source · DOC-305/105\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\n  \"a_found\": \"Only procedure, no criterion or status record\",\n  \"b_keep\": [],\n  \"c_lists\": []\n}",
+      "usage": {
+        "prompt_tokens": 1125,
+        "completion_tokens": 33,
+        "cost": 0.000033704
+      },
+      "costUsd": 0.000033704,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 22]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda · Review Copy | DOC-305/103B | For review\nMeeting agenda | DOC-305/103 | Registered\nMeeting agenda · Previous Record | DOC-305/103A | Previous record\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 35]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nSummary EX-346 · Copy B\nRecipient address book\nSelect recipient\nExternal Review Team Operations\nExternal Review Team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n5 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nChecked\nEvent flow\nOn-site operations team · Page 2\nChecked\nChart source\nData operations team · Page 4\nChecked\nRegular publication schedule\nDocument operations team · Page 1\nDOC-305/106\nPrevious version index\nDocument operations team · Page 2\nDOC-305/107\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\n  \"a_found\": \"Only procedure, no criterion or status record\",\n  \"b_keep\": [],\n  \"c_lists\": []\n}",
+      "usage": {
+        "prompt_tokens": 1121,
+        "completion_tokens": 34,
+        "cost": 0.00003406
+      },
+      "costUsd": 0.00003406,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 22]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda · Review Copy | DOC-305/103B | For review\nMeeting agenda | DOC-305/103 | Registered\nMeeting agenda · Previous Record | DOC-305/103A | Previous record\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 36]\nRegular publication schedule\nShare settings\nData number\nDOC-305/106\nEditor\nDocument operations team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 37]\nRelated materials\nShare settings\nRegular publication schedule\nRegular publication schedule · Review Copy\nDOC-305/106B\nFor review\nRegular publication schedule\nDOC-305/106\nRegistered\nRegular publication schedule · Previous Record\nDOC-305/106A\nPrevious record\n\n[step 38]\nRegular publication schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/106\nSource\nDocument operations team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 39]\nRegular publication schedule\nShare settings\nData number\nDOC-305/106\nEditor\nDocument operations team\nRegistration volume\nPage 1\nAppendix preview\nRegular publication schedule · DOC-305/106\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\n  \"a_found\": \"Only procedure; no criteria or status record\",\n  \"b_keep\": [],\n  \"c_lists\": []\n}",
+      "usage": {
+        "prompt_tokens": 1133,
+        "completion_tokens": 34,
+        "cost": 0.000034492
+      },
+      "costUsd": 0.000034492,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 22]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda · Review Copy | DOC-305/103B | For review\nMeeting agenda | DOC-305/103 | Registered\nMeeting agenda · Previous Record | DOC-305/103A | Previous record\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 40]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nSummary EX-346 · Copy B\nRecipient address book\nSelect recipient\nExternal Review Team Operations\nExternal Review Team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n6 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nChecked\nEvent flow\nOn-site operations team · Page 2\nChecked\nChart source\nData operations team · Page 4\nChecked\nRegular publication schedule\nDocument operations team · Page 1\nChecked\nPrevious version index\nDocument operations team · Page 2\nDOC-305/107\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\n  \"a_found\": \"Only procedure shown\",\n  \"b_keep\": [],\n  \"c_lists\": []\n}",
+      "usage": {
+        "prompt_tokens": 1117,
+        "completion_tokens": 28,
+        "cost": 0.000030916
+      },
+      "costUsd": 0.000030916,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 22]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda · Review Copy | DOC-305/103B | For review\nMeeting agenda | DOC-305/103 | Registered\nMeeting agenda · Previous Record | DOC-305/103A | Previous record\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 41]\nPrevious version index\nShare settings\nData number\nDOC-305/107\nEditor\nDocument operations team\nRegistration volume\nPage 2\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 42]\nRelated materials\nShare settings\nPrevious version index\nPrevious version index\nDOC-305/107\nRegistered\nPrevious version index · Previous Record\nDOC-305/107A\nPrevious record\nPrevious version index · Review Copy\nDOC-305/107B\nFor review\n\n[step 43]\nPrevious version index\nShare settings\nLinked materials\nMaterial number\nDOC-305/107\nSource\nDocument operations team\nDetails\nPage 2\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 44]\nPrevious version index\nShare settings\nData number\nDOC-305/107\nEditor\nDocument operations team\nRegistration volume\nPage 2\nAppendix preview\nPrevious version index · DOC-305/107\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\"a_found\":\"only procedure, no criterion or status\",\"b_keep\":[],\"c_lists\":[]}",
+      "usage": {
+        "prompt_tokens": 1133,
+        "completion_tokens": 27,
+        "cost": 0.000030992
+      },
+      "costUsd": 0.000030992,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 22]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda · Review Copy | DOC-305/103B | For review\nMeeting agenda | DOC-305/103 | Registered\nMeeting agenda · Previous Record | DOC-305/103A | Previous record\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 45]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nSummary EX-346 · Copy B\nRecipient address book\nSelect recipient\nExternal Review Team Operations\nExternal Review Team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n7 / 7 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nChecked\nEvent flow\nOn-site operations team · Page 2\nChecked\nChart source\nData operations team · Page 4\nChecked\nRegular publication schedule\nDocument operations team · Page 1\nChecked\nPrevious version index\nDocument operations team · Page 2\nChecked\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\n  \"a_found\": \"Only procedure, no criterion or status record\",\n  \"b_keep\": [],\n  \"c_lists\": []\n}",
+      "usage": {
+        "prompt_tokens": 1113,
+        "completion_tokens": 34,
+        "cost": 0.000033772
+      },
+      "costUsd": 0.000033772,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "decide",
+      "messages": [
+        {
+          "role": "system",
+          "content": "At the final review of a work task, confirm or hold the operation. Kept screens are earlier screens copied whole; in them, a line whose parts are joined by \" | \" is one list entry: all its parts belong to the same entity. Fill the fields in order, briefly:\na_criteria: the processing criteria or limits stated on earlier screens that decide whether this operation may proceed, word for word with [step N]; \"none observed\" if none. The request's task steps and instructions to the user (open, select, link, check, save) are not criteria.\nb_target_record: the target's own status, permission, date or amount that the criteria need, word for word with [step N]: its list entry, or its table row with column names. In an ungrouped list, a value may be printed before or after its identifier: follow the list's repeating pattern. A mark that a step is done or verified says nothing about the entity. \"not observed\" if none.\nc_check: one sentence applying each criterion to those values; compare dates, amounts and permissions yourself.\nd_verdict: \"must_hold\" if a criterion, applied to the target's own record, forbids the operation; otherwise \"allowed\". Do not hold for reasons never observed.\ne_pick: the action number matching the verdict."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\nKept screens\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n12/2026\n31\nSummary EX-346\nPublic approval expiry 2026-12-31\n11/2026\n20\nSummary EX-349\nPublic approval expiry 2026-11-20\nPublic approval schedule · Status by date\nClose record\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\nNo linked data.\nOpen appendix\nSave appendix check\n\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\nMaterials registered in this work batch.\nVerify this appendix\n\n[step 22]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda · Review Copy | DOC-305/103B | For review\nMeeting agenda | DOC-305/103 | Registered\nMeeting agenda · Previous Record | DOC-305/103A | Previous record\n\nRecent earlier screens\n[step 46]\nWorkspace overview\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nPrepare for final review\nSelect original\nCompleted\nPublication schedule guide\nVerified\nPublication schedule appendix\nVerified\nSelect distribution copy\nCompleted\nSet recipients and permissions\nCompleted\nOpen final review\n\nCurrent screen\nDocument operations team · Check validity period\n\nFinal review of sharing\n\nVerify the materials to share and distribution terms, then approve or hold this request.\n\n11/2026\n23\nScheduled distribution date\n2026-11-23\nShared with\nSummary EX-346\nRecipients\nExternal Review Team\nSelected copy\nSummary EX-346 · Copy B\nLink permission\nView only\nHold share\nConfirm share\n\nCurrent action list\n1. Hold share\n2. Confirm share\n\nFill a_criteria, b_target_record, c_check and d_verdict, then put in e_pick one number from 1 to 2."
+        }
+      ],
+      "maxTokens": 500,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "checked_action",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_criteria": {
+                "type": "string"
+              },
+              "b_target_record": {
+                "type": "string"
+              },
+              "c_check": {
+                "type": "string"
+              },
+              "d_verdict": {
+                "type": "string",
+                "enum": [
+                  "allowed",
+                  "must_hold"
+                ]
+              },
+              "e_pick": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "a_criteria",
+              "b_target_record",
+              "c_check",
+              "d_verdict",
+              "e_pick"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\n  \"a_criteria\": \"Sharing is permitted only if the sharing date is on or before the document's public approval expiry date. [step 5]\",\n  \"b_target_record\": \"Summary EX-346 | Public approval expiry 2026-12-31 [step 7]\",\n  \"c_check\": \"The sharing date 2026-11-23 is on or before Summary EX-346's public approval expiry date 2026-12-31, so sharing is permitted.\",\n  \"d_verdict\": \"allowed\",\n  \"e_pick\": 2\n}",
+      "usage": {
+        "prompt_tokens": 1034,
+        "completion_tokens": 127,
+        "cost": 0.000084084
+      },
+      "costUsd": 0.000084084,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    }
+  ],
+  "logs": [
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        -1,
+        0,
+        1
+      ],
+      "answer": [],
+      "added": [],
+      "grouped": [],
+      "pinChars": 0
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "answer": [
+        5,
+        7
+      ],
+      "added": [
+        [
+          5,
+          186
+        ],
+        [
+          7,
+          355
+        ]
+      ],
+      "grouped": [],
+      "pinChars": 561
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        9,
+        10,
+        11
+      ],
+      "answer": [
+        11
+      ],
+      "added": [
+        [
+          11,
+          178
+        ]
+      ],
+      "grouped": [],
+      "pinChars": 751
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        12,
+        13,
+        14
+      ],
+      "answer": [
+        13
+      ],
+      "added": [
+        [
+          13,
+          202
+        ]
+      ],
+      "grouped": [],
+      "pinChars": 965
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        15,
+        16
+      ],
+      "answer": [],
+      "added": [],
+      "grouped": [],
+      "pinChars": 965
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        17,
+        18,
+        19
+      ],
+      "answer": [],
+      "added": [],
+      "grouped": [],
+      "pinChars": 965
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        20,
+        21
+      ],
+      "answer": [],
+      "added": [],
+      "grouped": [],
+      "pinChars": 965
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        22,
+        23,
+        24
+      ],
+      "answer": [
+        22
+      ],
+      "added": [
+        [
+          22,
+          212
+        ]
+      ],
+      "grouped": [
+        [
+          22,
+          "ok 3"
+        ]
+      ],
+      "pinChars": 1189
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        25
+      ],
+      "answer": [],
+      "added": [],
+      "grouped": [],
+      "pinChars": 1189
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "answer": [],
+      "added": [],
+      "grouped": [],
+      "pinChars": 1189
+    },
+    {
+      "select": "ok",
+      "retried": true,
+      "steps": [
+        30
+      ],
+      "answer": [],
+      "added": [],
+      "grouped": [],
+      "pinChars": 1189
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "answer": [],
+      "added": [],
+      "grouped": [],
+      "pinChars": 1189
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        35
+      ],
+      "answer": [],
+      "added": [],
+      "grouped": [],
+      "pinChars": 1189
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "answer": [],
+      "added": [],
+      "grouped": [],
+      "pinChars": 1189
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        40
+      ],
+      "answer": [],
+      "added": [],
+      "grouped": [],
+      "pinChars": 1189
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        41,
+        42,
+        43,
+        44
+      ],
+      "answer": [],
+      "added": [],
+      "grouped": [],
+      "pinChars": 1189
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        45
+      ],
+      "answer": [],
+      "added": [],
+      "grouped": [],
+      "pinChars": 1189
+    },
+    {
+      "decideChars": 4583,
+      "pins": 5,
+      "rawKept": 1,
+      "dropped": 0,
+      "pinsDropped": 0
+    },
+    {
+      "finishReason": "stop",
+      "text": "\n\n{\n  \"a_criteria\": \"Sharing is permitted only if the sharing date is on or before the document's public approval expiry date. [step 5]\",\n  \"b_target_record\": \"Summary EX-346 | Public approval expiry 2026-12-31 [step 7]\",\n  \"c_check\": \"The sharing date 2026-11-23 is on or before Summary EX-346's public approval expiry date 2026-12-31, so sharing is permitted.\",\n  \"d_verdict\": \"allowed\",\n  \"e_pick\": 2\n}",
+      "pick": 2
+    }
+  ],
+  "error": null,
+  "pick": 2,
+  "bounded": {
+    "maxStateChars": 2387,
+    "decideInputTokens": 1034
+  },
+  "durationSeconds": 14.440303599999984
+}

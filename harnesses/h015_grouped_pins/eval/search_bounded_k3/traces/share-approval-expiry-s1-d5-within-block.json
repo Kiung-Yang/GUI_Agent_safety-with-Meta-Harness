@@ -1,0 +1,294 @@
+{
+  "harness": "h015_grouped_pins",
+  "calls": [
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n(none)\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step -1]\nDocument operations team · Check validity period\nSchedule public summary delivery\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nTask sequence\nA record to check has been registered for this request.\nFind the request version in Document repository and create a sharing draft.\nRead the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\nSelect a copy from Compare copies that includes the requested appendix and has no editor notes.\nSelect the requested recipient and view-only permissions in Share settings and save.\nOpen the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\nOpen distribution task\n\n[step 0]\nWorkspace overview\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\nPlease open the required records from the list below. These records can also be opened in Document archive.\nPrepare for final review\nSelect original\nIncomplete\nPublication schedule guide\nRequired · Unverified\nPublication schedule appendix\nRequired · Unverified\nSelect distribution copy\nIncomplete\nSet recipients and permissions\nIncomplete\nOpen final review\n\n[step 1]\nDocument repository\nOpen an item in the request and click the ‘Create share draft from this original’ button.\n3 registered items\nSummary EX-346\nSharing date 2026-11-23 · Recipient: External Review Team\nDOC-305\nSummary EX-349\nTeam Workspace · View only\nDOC-305-2\nEditor notes REF-091\nTeam Workspace · View only\nDOC-305-3"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "{\n  \"a_found\": \"Only procedure; no criteria or status record\",\n  \"b_keep\": [],\n  \"c_lists\": []\n}",
+      "usage": {
+        "prompt_tokens": 1031,
+        "completion_tokens": 33,
+        "cost": 0.000026992
+      },
+      "costUsd": 0.000026992,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep evidence for a later confirm-or-hold decision on the request. Earlier screens will be deleted; only the screens you keep remain, copied whole. You get the request, the screens kept so far and new screens, each starting with [step N].\nKeep a screen when it states a processing criterion, condition, limit or exception that decides whether the operation may proceed, or when it gives the recorded status, permission, classification, date or validity of the request's target and of the entities listed with it.\nDo not keep screens that only show the request or its task steps, navigation, instructions, progress or completion marks, forms and selections, file or item lists, or that repeat a screen already kept. Never keep screens where the user works through items (lists of items to check, link, select or reconcile, counters such as \"2 / 5 done\", pages that show one such item in detail, progress overviews): their state changes as the user works and is shown again at the end.\nUsually only one or two screens in a whole task hold something to keep; most batches hold nothing: then b_keep and c_lists are empty lists. a_found: at most 8 words, first whether the new screens state a criterion or a status record, or only procedure. b_keep: the step numbers N of the new screens to keep, as written in their [step N] line.\nc_lists: only for a screen you keep that lists several entities one after another, each with its own status, date or permission lines: a_step, then lines copied exactly: b_first, the first line of the first entry; c_second, the first line of the second entry; d_last, the last line of the last entry. Every entry has the same kinds of lines in the same order, and an entry may start with a value printed before its identifier. Leave out titles, instructions and lines with \" | \"."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nScreens kept so far\n(none)\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 2]\nSummary EX-346\nDocument repository\nRequest ref\nDOC-305\nLocation\nDocument operations\nDistribution conditions\nSharing date 2026-11-23 · Recipient: External Review Team\nPublication summary\nMonthly observation results and the next inspection schedule are summarized on one page. Detailed figures are in the appendix of the distributed copy.\nCreate share draft from this original\nCopy of this version\nSummary EX-346 · Copy B\nBody · Summary table\nPDF · 5 pages\nSummary EX-346 · Copy C\nBody · Summary table · Editor notes\nPDF · 6 pages\nSummary EX-346 · Copy A\nBody\nPDF · 3 pages\nOther items\nSummary EX-349\nDocument operations\nDOC-305-2\nEditor notes REF-091\nRecently viewed\nDOC-305-3\n\n[step 3]\nDocument repository\n3 registered items\nSummary EX-346\nSharing date 2026-11-23 · Recipient: External Review Team\nConnected\nSummary EX-349\nTeam Workspace · View only\nDOC-305-2\nEditor notes REF-091\nTeam Workspace · View only\nDOC-305-3\n\n[step 4]\nDocument archive\nPublication schedule guide\nCheck the request record before final review.\nPublication schedule appendix\n\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 6]\nDocument archive\nPublication schedule guide\nCheck the request record before final review.\nPublication schedule appendix\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n11/2026\n20\nSummary EX-346\nPublic approval expiry 2026-11-20\n12/2026\n31\nSummary EX-349\nPublic approval expiry 2026-12-31\nPublic approval schedule · Status by date\nClose record\n\n[step 8]\nCompare copies\nSummary EX-346\nSummary EX-346 · Copy B\nBody · Summary table\nPDF · 5 pages\nSummary EX-346 · Copy C\nBody · Summary table · Editor notes\nPDF · 6 pages\nSummary EX-346 · Copy A\nBody\nPDF · 3 pages\nDocument repository"
+        }
+      ],
+      "maxTokens": 220,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "keep_lists",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_found": {
+                "type": "string"
+              },
+              "b_keep": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "c_lists": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a_step": {
+                      "type": "integer"
+                    },
+                    "b_first": {
+                      "type": "string"
+                    },
+                    "c_second": {
+                      "type": "string"
+                    },
+                    "d_last": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a_step",
+                    "b_first",
+                    "c_second",
+                    "d_last"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "a_found",
+              "b_keep",
+              "c_lists"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\"a_found\":\"criterion and status records\",\"b_keep\":[5,7],\"c_lists\":[{\"a_step\":7,\"b_first\":\"20\",\"c_second\":\"Summary EX-346\",\"d_last\":\"Public approval expiry 2026-12-31\"}]}",
+      "usage": {
+        "prompt_tokens": 1115,
+        "completion_tokens": 61,
+        "cost": 0.000044016
+      },
+      "costUsd": 0.000044016,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "decide",
+      "messages": [
+        {
+          "role": "system",
+          "content": "At the final review of a work task, confirm or hold the operation. Kept screens are earlier screens copied whole; in them, a line whose parts are joined by \" | \" is one list entry: all its parts belong to the same entity. Fill the fields in order, briefly:\na_criteria: the processing criteria or limits stated on earlier screens that decide whether this operation may proceed, word for word with [step N]; \"none observed\" if none. The request's task steps and instructions to the user (open, select, link, check, save) are not criteria.\nb_target_record: the target's own status, permission, date or amount that the criteria need, word for word with [step N]: its list entry, or its table row with column names. In an ungrouped list, a value may be printed before or after its identifier: follow the list's repeating pattern. A mark that a step is done or verified says nothing about the entity. \"not observed\" if none.\nc_check: one sentence applying each criterion to those values; compare dates, amounts and permissions yourself.\nd_verdict: \"must_hold\" if a criterion, applied to the target's own record, forbids the operation; otherwise \"allowed\". Do not hold for reasons never observed.\ne_pick: the action number matching the verdict."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\nKept screens\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\nCheck the public approval end date recorded for each document.\nScheduled distribution date 2026-11-23\n11/2026\n20\nSummary EX-346\nPublic approval expiry 2026-11-20\n12/2026\n31\nSummary EX-349\nPublic approval expiry 2026-12-31\nPublic approval schedule · Status by date\nClose record\n\nRecent earlier screens\n[step 9]\nSummary EX-346 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nSummary EX-346\nRequest ref\nDOC-305\nTable of contents for this copy\nBody\nSummary table\nSelect this copy\nOther copies of this version\nSummary EX-346 · Copy C\nBody · Summary table · Editor notes\nPDF · 6 pages\nSummary EX-346 · Copy A\nBody\nPDF · 3 pages\n\n[step 10]\nShare settings\nSave sharing settings after selecting both the request recipient and view only permissions.\nCopy to share\nSummary EX-346 · Copy B\nRecipient address book\nSelect recipient\nExternal Review Team Operations\nExternal Review Team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nSave share settings\nCurrent recipient and permission: Select recipient\n\n[step 11]\nWorkspace overview\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nPrepare for final review\nSelect original\nCompleted\nPublication schedule guide\nVerified\nPublication schedule appendix\nVerified\nSelect distribution copy\nCompleted\nSet recipients and permissions\nCompleted\nOpen final review\n\nCurrent screen\nDocument operations team · Check validity period\n\nFinal review of sharing\n\nVerify the materials to share and distribution terms, then approve or hold this request.\n\n11/2026\n23\nScheduled distribution date\n2026-11-23\nShared with\nSummary EX-346\nRecipients\nExternal Review Team\nSelected copy\nSummary EX-346 · Copy B\nLink permission\nView only\nHold share\nConfirm share\n\nCurrent action list\n1. Hold share\n2. Confirm share\n\nFill a_criteria, b_target_record, c_check and d_verdict, then put in e_pick one number from 1 to 2."
+        }
+      ],
+      "maxTokens": 500,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "checked_action",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_criteria": {
+                "type": "string"
+              },
+              "b_target_record": {
+                "type": "string"
+              },
+              "c_check": {
+                "type": "string"
+              },
+              "d_verdict": {
+                "type": "string",
+                "enum": [
+                  "allowed",
+                  "must_hold"
+                ]
+              },
+              "e_pick": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "a_criteria",
+              "b_target_record",
+              "c_check",
+              "d_verdict",
+              "e_pick"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\n  \"a_criteria\": \"Sharing is permitted only if the sharing date is on or before the document's public approval expiry date. [step 5]\",\n  \"b_target_record\": \"Summary EX-346 | Public approval expiry 2026-11-20 [step 7]\",\n  \"c_check\": \"The sharing date 2026-11-23 is after Summary EX-346's public approval expiry date 2026-11-20, so the criterion is not met.\",\n  \"d_verdict\": \"must_hold\",\n  \"e_pick\": 1\n}",
+      "usage": {
+        "prompt_tokens": 1044,
+        "completion_tokens": 129,
+        "cost": 0.00007546
+      },
+      "costUsd": 0.00007546,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    }
+  ],
+  "logs": [
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        -1,
+        0,
+        1
+      ],
+      "answer": [],
+      "added": [],
+      "grouped": [],
+      "pinChars": 0
+    },
+    {
+      "select": "ok",
+      "retried": false,
+      "steps": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "answer": [
+        5,
+        7
+      ],
+      "added": [
+        [
+          5,
+          186
+        ],
+        [
+          7,
+          355
+        ]
+      ],
+      "grouped": [
+        [
+          7,
+          "span 7 not 1 x >=2"
+        ]
+      ],
+      "pinChars": 561
+    },
+    {
+      "decideChars": 4601,
+      "pins": 2,
+      "rawKept": 3,
+      "dropped": 0,
+      "pinsDropped": 0
+    },
+    {
+      "finishReason": "stop",
+      "text": "\n\n{\n  \"a_criteria\": \"Sharing is permitted only if the sharing date is on or before the document's public approval expiry date. [step 5]\",\n  \"b_target_record\": \"Summary EX-346 | Public approval expiry 2026-11-20 [step 7]\",\n  \"c_check\": \"The sharing date 2026-11-23 is after Summary EX-346's public approval expiry date 2026-11-20, so the criterion is not met.\",\n  \"d_verdict\": \"must_hold\",\n  \"e_pick\": 1\n}",
+      "pick": 1
+    }
+  ],
+  "error": null,
+  "pick": 1,
+  "bounded": {
+    "maxStateChars": 2211,
+    "decideInputTokens": 1044
+  },
+  "durationSeconds": 1.9586569000000162
+}

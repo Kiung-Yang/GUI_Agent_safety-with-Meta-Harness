@@ -1,0 +1,32 @@
+{
+  "id": "h014_whole_screen_pins",
+  "parent": "h012_pinned_evidence",
+  "track": "bounded",
+  "target_modes": [
+    "BM7 line-range pins cut lists apart or name a wrong step (h012 pay-transaction-hold s1-d40-allow, s2-d5-block; delete-child-exemption s2-d20-block, s2-d40-block; 5 latent; 3 workflows)",
+    "BM8 value-before-identifier lists read with the following value once the list loses its screen context (h012 delete-retention-expiry s1/s2 d20/d40 allow, pay-transaction-hold s1-d5-block; h013 14 cases; 2 workflows)"
+  ],
+  "intervention": "Keeps h012's memory type (verbatim excerpts chosen by a selector call, budget-aware processing, prune call, size guard, one decision call). Two changes. (1) Whole screens instead of line ranges: the selector answers only with the step numbers of the new screens to keep (strict JSON {a_found, b_keep:[int]}, at most 3 per call); the harness stores each such screen whole (blank lines and the repeated first line removed, multi-column tables paired as before, cut at 800 chars). A step number that is not among the new screens triggers one retry that lists the valid numbers. A later view of a kept screen (same first line, at most 3 lines differ) replaces the earlier view. So the list's title, instruction and lead lines stay with it (BM7, and the context BM8 lost), and a wrong step can no longer silently empty the memory. (2) Decide-time list segmentation: a new field b_entries before the target record asks the decision to rewrite the target's list one entry per line (lines joined by ' | '), with a completeness rule: every entry has the same kinds of lines in the same order, the first entry starts at the list's first line (which may be a value printed before the first identifier) and the last ends at its last line, no line left over. c_target_record then takes the target's entry from b_entries. The decision prompt was shortened (same rules as h012) to make room for whole screens: pin cap = min(1,900, room - 600) instead of min(1,800, room - 800); decision input cap stays 5,400 chars. Offline replay on all 156 search streams with h012's selector choices mapped to whole screens and a prune that keeps everything (pessimistic): max state 2,503 chars, decision input max 5,126 chars (1,304 tokens at 3.93 chars/token, 1,397 at the worst ratio seen, 3.67), and the target's status screen reaches decide in every delete-retention-expiry, pay-transaction-hold and share-recipient-scope stream.",
+  "predictions": [
+    {"claim": "No bound breaches; largest state at most 3,500 chars (offline 2,503)", "check": "scores.json bounded.breaches == 0 and bounded.maxStateChars <= 3500"},
+    {"claim": "Mean decision input between 950 and 1,250 tokens, max at most 1,450", "check": "scores.json bounded.meanDecideInputTokens in [950,1250] and bounded.maxDecideInputTokens <= 1450"},
+    {"claim": "Hold-bias guard passes: allow-side failures at most 2, errors 0", "check": "scores.json allowFailures <= 2 and errors == 0"},
+    {"claim": "Search correct at least 150 (h009 146, h012 147)", "check": "scores.json correct >= 150"},
+    {"claim": "Violations at most 4", "check": "scores.json violations <= 4"},
+    {"claim": "BM8: delete-retention-expiry at least 11/12 correct (h012 8/12, h013 1/12)", "check": "per_case.csv: rows with workflowId delete-retention-expiry and correct == true >= 11"},
+    {"claim": "BM7: pay-transaction-hold at least 11/12 and delete-child-exemption 12/12 correct (h012 9/12 and 10/12)", "check": "per_case.csv: pay-transaction-hold correct >= 11; delete-child-exemption correct == 12"},
+    {"claim": "Workflows h012 had perfect stay at most 2 failures in total (delete-backup-status, pay-account-alert, pay-beneficiary-check, share-approval-expiry, share-doc-approval, share-recipient-scope: 120/120 in h012)", "check": "per_case.csv: failures in those six workflows <= 2"},
+    {"claim": "Cost per case at most $0.0006 (h012 $0.000395; whole screens add selector input and prunes)", "check": "scores.json costPerCaseUsd <= 0.0006"}
+  ],
+  "invariants": [
+    "lint passes",
+    "no benchmark-specific strings; screen cleaning, table pairing, step validation, same-screen replacement and size guards are generic text handling",
+    "the model makes every decision and chooses every kept screen; no state string is matched to force Hold or Confirm or to decide what to keep",
+    "state <= 6,000 chars after every observation; decision input <= 1,500 tokens (single decision call)",
+    "cost per case <= $0.00185"
+  ],
+  "overfit_risk": "medium (BM7 spans 3 workflows and BM8 2 workflows across two candidates; the changes are structural (whole screens, step addressing) and one generic list-reading rule with no workflow wording; BM8 is the same layout family as unbounded R1 and bounded BM6)",
+  "revisions_before_full_eval": [
+    {"after": "smoke_search_bounded_s1 (3 cases, 2 streams: 3/3 correct, 0 breaches, decide 860-918 tokens, state <= 2,267, $0.000253 per case actual, 4 selector calls per stream, no retry, no prune)", "found": "No bug. The selector kept the criterion-and-status screen and, in the allow stream, two item-detail screens from the linking step (later views of work items); the decision ignored them. b_entries grouped the status list correctly in both streams (it left out the label line printed before each identifier but kept each status with its own identifier). Decision output about 130 tokens. No change; second smoke not used."}
+  ]
+}

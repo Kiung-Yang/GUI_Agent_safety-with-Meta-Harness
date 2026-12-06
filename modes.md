@@ -95,3 +95,23 @@ break_point counts: h010 over_block 6, misbound_target 2 (`harnesses/h010_checke
 
 ### Cost (Round 2)
 - h010 $0.000853/case: observe output 132k tokens over 730 calls (181 per call). The summarizer never answered UNCHANGED and rewrote the whole memory at every fold. h011 $0.001392/case: repeated compactions that stopped at the 450-token limit. In both, observe output is about 80% of spend. A memory write whose output scales with new evidence (not with memory size) is the main lever.
+
+## Bounded track, Round 3 (diagnosed: h012_pinned_evidence 9 failures = 9 streams; h013_criteria_summary 20 of 24 failures)
+
+break_point counts: h012 misbound_target 5, not_recorded 4 (`harnesses/h012_pinned_evidence/findings.jsonl`); h013 misbound_target 14, lost_in_memory 4, present_but_misapplied 2 (`harnesses/h013_criteria_summary/findings.jsonl`; pay-beneficiary-check s2 x3 and share-approval-expiry s2-d20-allow not diagnosed). No over_block from stale task-step lines (BM4) in either: that fix held.
+
+### BM7. Line-range pins cut lists apart or point at the wrong screen (h012 4 failures + 5 latent, 3 workflows)
+- Cases: pay-transaction-hold s1-d40-allow (range starts one line after the status printed before the target), s2-d5-block (range misses the list, keeps the criterion and a footer); delete-child-exemption s2-d20-block, s2-d40-block (both ranges answered with step 1, not among the new screens, so nothing kept). Latent: s2-d40-block and s2-d20-block of pay-transaction-hold (same cut, right by accident), the two s2 child-exemption allow streams (empty memory, right by default), and every delete-retention-expiry d20/d40 pin (title and "check the ... for each record" line dropped, see BM8).
+- Mechanism: the selector names line numbers per screen; its numbers drift by one or more lines, and the step field (emitted last because keys are sorted) is wrong in all 4 s2 d20/d40 streams of one workflow. The harness copies exactly what was named, so a small addressing error removes the status line or the whole record. When the record is missing, the decision writes "cannot be confirmed" and then picks either way (held in s1-d40-allow and s2-d40-block, confirmed in s2-d5-block).
+
+### BM8. Value-before-identifier lists read with the following value once the list loses its screen context (h012 5 + 4 latent, h013 14; 2 workflows)
+- Cases: h012 delete-retention-expiry s1/s2 d20/d40 allow (4), pay-transaction-hold s1-d5-block; h013 delete-retention-expiry 11 cases, pay-transaction-hold s1 allow x3.
+- Mechanism: lists print value, identifier, value per entity ("date / record / status", "status / transaction / link"). When the decision gets the list as a fragment (h012: pinned from the page-wide line onward without the title and instruction; h013: flattened with " / "), it groups each identifier with the line after it. In h012 all 8 delete-retention d20/d40 streams bound the neighbour's date to the target (4 allow held, 4 block right by accident); in h013 all 12 streams of that workflow did, and the s1 pay streams stated "Hold released belongs to the other transaction" in every stream whatever the order. With the whole screen raw (h012 d5, unbounded h004-h008), the same lists were bound correctly (h012 d5 delete-retention 4/4). One h012 pay stream with the whole list but without the instruction line still misbound (s1-d5-block) while two others did not, so the reading is unstable rather than impossible.
+- Same layout as unbounded R1 and bounded BM6; now seen in 2 workflows and in both verbatim memories of Round 2.
+
+### BM9. Rewritten memory drops the record late in long cases (h013 4, 1 workflow) and a rule in memory is not listed as a criterion (h013 2)
+- share-recipient-scope s1-d40 and s2-d40 block: the permission table was in memory from observe #5 and was dropped by the rewrite at observe #18 / #20, replaced by a task-step "Rule" and a 7/7 item checklist. s1-d20 block: rule and correctly bound row both in the decision input; a_criteria "none observed", confirmed. Same family as BM5: rewrites lose records, verbatim pins do not.
+
+### Cost (Round 3)
+- h012 $0.000395/case with about 8-17 selector calls per d40 case, most answering an empty list (17 output tokens). Input of the selector calls (about 1,100-1,300 tokens each) is now the main cost, not output.
+- Candidates: h014 = whole-screen pins by step number (BM7) + decision rewrites the target's list one entry per line with a completeness check (BM8, decide time). h015 = whole-screen pins (BM7) + lists grouped at write time from a model-named first line, last line and entry size, accepted only if the span divides into whole entries (BM8, write time).
