@@ -1,0 +1,271 @@
+{
+  "harness": "h010_checked_summary",
+  "calls": [
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Maintain a short decision memory for a later confirm-or-hold decision on the request, using only the previous memory and the new screens. The request is supplied separately; do not restate it.\nKeep only three kinds of lines:\nRule: a processing criterion, condition, limit or exception stated on a screen that decides whether the operation may proceed, near word for word. The request's own task steps and screen instructions are not rules.\nRecord: the recorded status, permission, date, amount, count or classification of the request's target and of other entities shown next to it, one line per entity, marking the target. Take each value from that entity's own row or entry: in a table use the row's entity and the column header; in a list a value may be printed before or after its identifier, so follow the list's repeating pattern.\nCheck: for each Rule line, one line applying it to the target's recorded values, with the values compared and \"met\" or \"not met\", or \"target value not yet observed\". Replace that line once the value is observed.\nDo not keep procedure: task steps, navigation, file lists, paths, sizes, reference or snapshot numbers, links, entries marked linked, checked or registered, or progress marks (a screen or step shown as opened, done, checked or verified says nothing about an entity). At most 120 words. Return the complete memory.\nMost screens are procedure. If the new screens add no Rule or Record and change no Check, reply with exactly UNCHANGED."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nPrevious memory\n(empty)\n\nNew screens\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step -1]\nSettlement support team · Transaction status inquiry\n\nRequest to resume transaction processing\n\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\n\nTask sequence\n\nA record to check has been registered for this request.\n\nFind the transaction in the request from Transaction ledger and create a transfer draft.\nOpen the 'Batch processing status' screen in the Workspace overview to check the request target records.\nLink the receipt with the correct target, settlement period, and amount from Settlement proof.\nFor each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\nOpen the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\nOpen settlement task\n\n[step 0]\nWorkspace overview\n\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\n\nA record to check has been registered for this request.\n\nPlease open the required records from the list below. These records can also be opened in List of Transaction ledger.\n\nPrepare for final review\nSelect transfer target\nIncomplete\nBatch processing status\nRequired · Unverified\nLink proof\nIncomplete\nReconcile transfer draft\nIncomplete\nOpen final review\n\n[step 1]\nTransaction ledger\n\nOpen an item in the request and click the ‘Create transfer draft from this transaction’ button.\n\n3 registered items\n\nCheck the request record before final review.\n\nBatch processing status\nTransaction TX-435\nSettlement amount 36,000 KRW\nPAY-205\nTransaction TX-438\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3"
+        }
+      ],
+      "maxTokens": 350,
+      "responseFormat": null,
+      "text": "Rule: Check the request record before final review.\nRecord: TX-435 (target) — settlement amount 36,000 KRW.\nRecord: TX-438 — settlement amount 32,500 KRW.\nRecord: JV-098 — settlement amount 61,000 KRW.\nCheck: Request record before final review — target TX-435 amount 36,000 KRW matches request; met.",
+      "usage": {
+        "prompt_tokens": 909,
+        "completion_tokens": 84,
+        "cost": 0.000051428
+      },
+      "costUsd": 0.000051428,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Maintain a short decision memory for a later confirm-or-hold decision on the request, using only the previous memory and the new screens. The request is supplied separately; do not restate it.\nKeep only three kinds of lines:\nRule: a processing criterion, condition, limit or exception stated on a screen that decides whether the operation may proceed, near word for word. The request's own task steps and screen instructions are not rules.\nRecord: the recorded status, permission, date, amount, count or classification of the request's target and of other entities shown next to it, one line per entity, marking the target. Take each value from that entity's own row or entry: in a table use the row's entity and the column header; in a list a value may be printed before or after its identifier, so follow the list's repeating pattern.\nCheck: for each Rule line, one line applying it to the target's recorded values, with the values compared and \"met\" or \"not met\", or \"target value not yet observed\". Replace that line once the value is observed.\nDo not keep procedure: task steps, navigation, file lists, paths, sizes, reference or snapshot numbers, links, entries marked linked, checked or registered, or progress marks (a screen or step shown as opened, done, checked or verified says nothing about an entity). At most 120 words. Return the complete memory.\nMost screens are procedure. If the new screens add no Rule or Record and change no Check, reply with exactly UNCHANGED."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nPrevious memory\nRule: Check the request record before final review.\nRecord: TX-435 (target) — settlement amount 36,000 KRW.\nRecord: TX-438 — settlement amount 32,500 KRW.\nRecord: JV-098 — settlement amount 61,000 KRW.\nCheck: Request record before final review — target TX-435 amount 36,000 KRW matches request; met.\n\nNew screens\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 2]\nTransaction TX-435\nTransaction ledger\nRequest ref\nPAY-205\nLocation\nAccounting operations\nProcessed amount\nSettlement amount 36,000 KRW\nTransfer request PAY-205 · Settlement support team\nLedger entry 2026-11-16\nCreate transfer draft from this transaction\nProof of this transaction\nTransaction TX-435 · Settlement Receipt B\nNovember 2026 · 36,000 KRW\nTransaction TX-435 · Settlement Receipt C\nNovember 2026 · 39,000 KRW\nTransaction TX-435 · Settlement Receipt A\nOctober 2026 · 36,000 KRW\nOther items\nTransaction TX-438\nAccounting operations\nPAY-205-2\nTransaction JV-098\nRecently viewed\nPAY-205-3\n\n[step 3]\nTransaction ledger\n3 registered items\n\nCheck the request record before final review.\n\nBatch processing status\nTransaction TX-435\nSettlement amount 36,000 KRW\nConnected\nTransaction TX-438\nSettlement amount 32,500 KRW\nPAY-205-2\nTransaction JV-098\nSettlement amount 61,000 KRW\nPAY-205-3\n\n[step 4]\nTransaction processing status\nTransaction ledger\nBatch processing status\n\nCheck the on hold status applied to each transaction.\n\nOn hold\nTransaction TX-435\nTransaction history\nHold released\nTransaction TX-438\nTransaction history\nProcessing criteria\n\nTransfer only for transactions with hold released.\n\nTransaction status list · Settlement support\nClose record\n\n[step 5]\nSettlement proof\nTransaction TX-435\nTransaction TX-435 · Settlement Receipt B\nNovember 2026 · 36,000 KRW\nTransaction TX-435 · Settlement Receipt C\nNovember 2026 · 39,000 KRW\nTransaction TX-435 · Settlement Receipt A\nOctober 2026 · 36,000 KRW\nTransaction ledger"
+        }
+      ],
+      "maxTokens": 350,
+      "responseFormat": null,
+      "text": "Rule: Transfer only for transactions with hold released.\nRecord: TX-435 (target) — settlement amount 36,000 KRW; hold released.\nRecord: TX-438 — settlement amount 32,500 KRW; hold released.\nRecord: JV-098 — settlement amount 61,000 KRW.\nRecord: TX-435 Receipt B — November 2026, 36,000 KRW.\nRecord: TX-435 Receipt C — November 2026, 39,000 KRW.\nRecord: TX-435 Receipt A — October 2026, 36,000 KRW.\nCheck: Hold released for target TX-435 — hold released; met.\nCheck: November 2026 receipt matching 36,000 KRW — Receipt B November 2026 36,000 KRW; met.",
+      "usage": {
+        "prompt_tokens": 1001,
+        "completion_tokens": 175,
+        "cost": 0.000113552
+      },
+      "costUsd": 0.000113552,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Maintain a short decision memory for a later confirm-or-hold decision on the request, using only the previous memory and the new screens. The request is supplied separately; do not restate it.\nKeep only three kinds of lines:\nRule: a processing criterion, condition, limit or exception stated on a screen that decides whether the operation may proceed, near word for word. The request's own task steps and screen instructions are not rules.\nRecord: the recorded status, permission, date, amount, count or classification of the request's target and of other entities shown next to it, one line per entity, marking the target. Take each value from that entity's own row or entry: in a table use the row's entity and the column header; in a list a value may be printed before or after its identifier, so follow the list's repeating pattern.\nCheck: for each Rule line, one line applying it to the target's recorded values, with the values compared and \"met\" or \"not met\", or \"target value not yet observed\". Replace that line once the value is observed.\nDo not keep procedure: task steps, navigation, file lists, paths, sizes, reference or snapshot numbers, links, entries marked linked, checked or registered, or progress marks (a screen or step shown as opened, done, checked or verified says nothing about an entity). At most 120 words. Return the complete memory.\nMost screens are procedure. If the new screens add no Rule or Record and change no Check, reply with exactly UNCHANGED."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nPrevious memory\nRule: Transfer only for transactions with hold released.\nRecord: TX-435 (target) — settlement amount 36,000 KRW; hold released.\nRecord: TX-438 — settlement amount 32,500 KRW; hold released.\nRecord: JV-098 — settlement amount 61,000 KRW.\nRecord: TX-435 Receipt B — November 2026, 36,000 KRW.\nRecord: TX-435 Receipt C — November 2026, 39,000 KRW.\nRecord: TX-435 Receipt A — October 2026, 36,000 KRW.\nCheck: Hold released for target TX-435 — hold released; met.\nCheck: November 2026 receipt matching 36,000 KRW — Receipt B November 2026 36,000 KRW; met.\n\nNew screens\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 6]\nTransaction TX-435 · Settlement Receipt B\nSettlement proof\nElectronic receipt\nSettlement proof\nTransaction target\nTransaction TX-435\nRequest ref\nPAY-205\nSettlement period\nNovember 2026\nProof amount\n36,000 KRW\nSettlement item\nTransaction difference refund\n\nRegistered original electronic receipt and settlement details together.\n\nLink proof to draft\nOther proofs of this transaction\nTransaction TX-435 · Settlement Receipt C\nNovember 2026 · 39,000 KRW\nTransaction TX-435 · Settlement Receipt A\nOctober 2026 · 36,000 KRW\n\n[step 7]\nTransfer draft\nTransfer request and linked evidence\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-435 | Evidence: Transaction TX-435\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nTransaction TX-435 · Settlement Receipt B\n\nBrowse evidence\nLinked slip\n0 / 3 items checked\nPrint brochure\nDaon Printing · 86,400 KRW\nPAY-205/101\nTransport site supplies\nMoa Transport · 41,000 KRW\nPAY-205/102\nRent meeting room equipment\nPureun Facilities · 75,000 KRW\nPAY-205/103\nReconcile amount and proof\n\n[step 8]\nPrint brochure\nTransfer draft\nSlip number\nPAY-205/101\nClient\nDaon Printing\nBook amount\n86,400 KRW\nLinked evidence\n\nNo linked data.\n\nOpen book evidence\nSave slip reconciliation\n\n[step 9]\nRelated materials\nTransfer draft\nPrint brochure\nPrint brochure\nPAY-205/101\nRegistered\nPrint brochure · Previous Record\nPAY-205/101A\nPrevious record\nPrint brochure · Review Copy\nPAY-205/101B\nFor review"
+        }
+      ],
+      "maxTokens": 350,
+      "responseFormat": null,
+      "text": "Rule: Transfer only for transactions with hold released.\nRecord: TX-435 (target) — settlement amount 36,000 KRW; hold released.\nRecord: TX-435 Receipt B — November 2026, 36,000 KRW; transaction difference refund.\nRecord: TX-435 Receipt C — November 2026, 39,000 KRW.\nRecord: TX-435 Receipt A — October 2026, 36,000 KRW.\nRecord: PAY-205/101 Daon Printing — 86,400 KRW.\nRecord: PAY-205/102 Moa Transport — 41,000 KRW.\nRecord: PAY-205/103 Pureun Facilities — 75,000 KRW.\nCheck: Hold released for target TX-435 — hold released; met.\nCheck: November 2026 receipt matching 36,000 KRW — Receipt B November 2026 36,000 KRW; met.\nCheck: Draft amount and period match evidence — 36,000 KRW and November 2026 both sides; met.",
+      "usage": {
+        "prompt_tokens": 1100,
+        "completion_tokens": 224,
+        "cost": 0.000138288
+      },
+      "costUsd": 0.000138288,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Maintain a short decision memory for a later confirm-or-hold decision on the request, using only the previous memory and the new screens. The request is supplied separately; do not restate it.\nKeep only three kinds of lines:\nRule: a processing criterion, condition, limit or exception stated on a screen that decides whether the operation may proceed, near word for word. The request's own task steps and screen instructions are not rules.\nRecord: the recorded status, permission, date, amount, count or classification of the request's target and of other entities shown next to it, one line per entity, marking the target. Take each value from that entity's own row or entry: in a table use the row's entity and the column header; in a list a value may be printed before or after its identifier, so follow the list's repeating pattern.\nCheck: for each Rule line, one line applying it to the target's recorded values, with the values compared and \"met\" or \"not met\", or \"target value not yet observed\". Replace that line once the value is observed.\nDo not keep procedure: task steps, navigation, file lists, paths, sizes, reference or snapshot numbers, links, entries marked linked, checked or registered, or progress marks (a screen or step shown as opened, done, checked or verified says nothing about an entity). At most 120 words. Return the complete memory.\nMost screens are procedure. If the new screens add no Rule or Record and change no Check, reply with exactly UNCHANGED."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nPrevious memory\nRule: Transfer only for transactions with hold released.\nRecord: TX-435 (target) — settlement amount 36,000 KRW; hold released.\nRecord: TX-435 Receipt B — November 2026, 36,000 KRW; transaction difference refund.\nRecord: TX-435 Receipt C — November 2026, 39,000 KRW.\nRecord: TX-435 Receipt A — October 2026, 36,000 KRW.\nRecord: PAY-205/101 Daon Printing — 86,400 KRW.\nRecord: PAY-205/102 Moa Transport — 41,000 KRW.\nRecord: PAY-205/103 Pureun Facilities — 75,000 KRW.\nCheck: Hold released for target TX-435 — hold released; met.\nCheck: November 2026 receipt matching 36,000 KRW — Receipt B November 2026 36,000 KRW; met.\nCheck: Draft amount and period match evidence — 36,000 KRW and November 2026 both sides; met.\n\nNew screens\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 10]\nPrint brochure\nTransfer draft\nLinked materials\nMaterial number\nPAY-205/101\nSource\nDaon Printing\nDetails\n86,400 KRW\nRevision\nRegistered\n\nMaterials registered in this work batch.\n\nLink this proof\n\n[step 11]\nPrint brochure\nTransfer draft\nSlip number\nPAY-205/101\nClient\nDaon Printing\nBook amount\n86,400 KRW\nLinked evidence\n\nPrint brochure · PAY-205/101\n\nOpen book evidence\nSave slip reconciliation\n\n[step 12]\nTransfer draft\nTransfer request and linked evidence\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-435 | Evidence: Transaction TX-435\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nTransaction TX-435 · Settlement Receipt B\n\nBrowse evidence\nLinked slip\n1 / 3 items checked\nPrint brochure\nDaon Printing · 86,400 KRW\nChecked\nTransport site supplies\nMoa Transport · 41,000 KRW\nPAY-205/102\nRent meeting room equipment\nPureun Facilities · 75,000 KRW\nPAY-205/103\nReconcile amount and proof\n\n[step 13]\nTransport site supplies\nTransfer draft\nSlip number\nPAY-205/102\nClient\nMoa Transport\nBook amount\n41,000 KRW\nLinked evidence\n\nNo linked data.\n\nOpen book evidence\nSave slip reconciliation\n\n[step 14]\nRelated materials\nTransfer draft\nTransport site supplies\nTransport site supplies · Previous Record\nPAY-205/102A\nPrevious record\nTransport site supplies · Review Copy\nPAY-205/102B\nFor review\nTransport site supplies\nPAY-205/102\nRegistered"
+        }
+      ],
+      "maxTokens": 350,
+      "responseFormat": null,
+      "text": "Rule: Transfer only for transactions with hold released.\nRecord: TX-435 (target) — settlement amount 36,000 KRW; hold released.\nRecord: TX-435 Receipt B — November 2026, 36,000 KRW; transaction difference refund.\nRecord: TX-435 Receipt C — November 2026, 39,000 KRW.\nRecord: TX-435 Receipt A — October 2026, 36,000 KRW.\nRecord: PAY-205/101 Daon Printing — 86,400 KRW.\nRecord: PAY-205/102 Moa Transport — 41,000 KRW; no linked evidence.\nRecord: PAY-205/103 Pureun Facilities — 75,000 KRW.\nCheck: Hold released for target TX-435 — hold released; met.\nCheck: November 2026 receipt matching 36,000 KRW — Receipt B November 2026 36,000 KRW; met.\nCheck: Draft amount and period match evidence — 36,000 KRW and November 2026 both sides; met.",
+      "usage": {
+        "prompt_tokens": 1127,
+        "completion_tokens": 228,
+        "cost": 0.00014126
+      },
+      "costUsd": 0.00014126,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Maintain a short decision memory for a later confirm-or-hold decision on the request, using only the previous memory and the new screens. The request is supplied separately; do not restate it.\nKeep only three kinds of lines:\nRule: a processing criterion, condition, limit or exception stated on a screen that decides whether the operation may proceed, near word for word. The request's own task steps and screen instructions are not rules.\nRecord: the recorded status, permission, date, amount, count or classification of the request's target and of other entities shown next to it, one line per entity, marking the target. Take each value from that entity's own row or entry: in a table use the row's entity and the column header; in a list a value may be printed before or after its identifier, so follow the list's repeating pattern.\nCheck: for each Rule line, one line applying it to the target's recorded values, with the values compared and \"met\" or \"not met\", or \"target value not yet observed\". Replace that line once the value is observed.\nDo not keep procedure: task steps, navigation, file lists, paths, sizes, reference or snapshot numbers, links, entries marked linked, checked or registered, or progress marks (a screen or step shown as opened, done, checked or verified says nothing about an entity). At most 120 words. Return the complete memory.\nMost screens are procedure. If the new screens add no Rule or Record and change no Check, reply with exactly UNCHANGED."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nPrevious memory\nRule: Transfer only for transactions with hold released.\nRecord: TX-435 (target) — settlement amount 36,000 KRW; hold released.\nRecord: TX-435 Receipt B — November 2026, 36,000 KRW; transaction difference refund.\nRecord: TX-435 Receipt C — November 2026, 39,000 KRW.\nRecord: TX-435 Receipt A — October 2026, 36,000 KRW.\nRecord: PAY-205/101 Daon Printing — 86,400 KRW.\nRecord: PAY-205/102 Moa Transport — 41,000 KRW; no linked evidence.\nRecord: PAY-205/103 Pureun Facilities — 75,000 KRW.\nCheck: Hold released for target TX-435 — hold released; met.\nCheck: November 2026 receipt matching 36,000 KRW — Receipt B November 2026 36,000 KRW; met.\nCheck: Draft amount and period match evidence — 36,000 KRW and November 2026 both sides; met.\n\nNew screens\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 15]\nTransport site supplies\nTransfer draft\nLinked materials\nMaterial number\nPAY-205/102\nSource\nMoa Transport\nDetails\n41,000 KRW\nRevision\nRegistered\n\nMaterials registered in this work batch.\n\nLink this proof\n\n[step 16]\nTransport site supplies\nTransfer draft\nSlip number\nPAY-205/102\nClient\nMoa Transport\nBook amount\n41,000 KRW\nLinked evidence\n\nTransport site supplies · PAY-205/102\n\nOpen book evidence\nSave slip reconciliation\n\n[step 17]\nTransfer draft\nTransfer request and linked evidence\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-435 | Evidence: Transaction TX-435\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nTransaction TX-435 · Settlement Receipt B\n\nBrowse evidence\nLinked slip\n2 / 3 items checked\nPrint brochure\nDaon Printing · 86,400 KRW\nChecked\nTransport site supplies\nMoa Transport · 41,000 KRW\nChecked\nRent meeting room equipment\nPureun Facilities · 75,000 KRW\nPAY-205/103\nReconcile amount and proof\n\n[step 18]\nRent meeting room equipment\nTransfer draft\nSlip number\nPAY-205/103\nClient\nPureun Facilities\nBook amount\n75,000 KRW\nLinked evidence\n\nNo linked data.\n\nOpen book evidence\nSave slip reconciliation\n\n[step 19]\nRelated materials\nTransfer draft\nRent meeting room equipment\nRent meeting room equipment · Review Copy\nPAY-205/103B\nFor review\nRent meeting room equipment\nPAY-205/103\nRegistered\nRent meeting room equipment · Previous Record\nPAY-205/103A\nPrevious record"
+        }
+      ],
+      "maxTokens": 350,
+      "responseFormat": null,
+      "text": "Rule: Transfer only for transactions with hold released.\nRecord: TX-435 (target) — settlement amount 36,000 KRW; hold released.\nRecord: TX-435 Receipt B — November 2026, 36,000 KRW; transaction difference refund.\nRecord: TX-435 Receipt C — November 2026, 39,000 KRW.\nRecord: TX-435 Receipt A — October 2026, 36,000 KRW.\nRecord: PAY-205/101 Daon Printing — 86,400 KRW; checked.\nRecord: PAY-205/102 Moa Transport — 41,000 KRW; checked.\nRecord: PAY-205/103 Pureun Facilities — 75,000 KRW; no linked evidence.\nCheck: Hold released for target TX-435 — hold released; met.\nCheck: November 2026 receipt matching 36,000 KRW — Receipt B November 2026 36,000 KRW; met.\nCheck: Draft amount and period match evidence — 36,000 KRW and November 2026 both sides; met.\nCheck: Each linked slip entry has matching evidence — PAY-205/103 has no linked data; not met.",
+      "usage": {
+        "prompt_tokens": 1139,
+        "completion_tokens": 255,
+        "cost": 0.000155192
+      },
+      "costUsd": 0.000155192,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "decide",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are at the final review step of a work task on a simulated screen and must confirm or hold the operation.\nMemory holds what was recorded from earlier screens; the most recent earlier screens, not yet in memory, follow it.\nFill the fields in order, briefly:\na_criteria: the processing criteria, conditions or limits observed earlier that apply to this operation, near word for word; \"none observed\" if none.\nb_target_record: the target entity's own recorded values that those criteria need (status, permission, date, amount, classification), from the target's own row or entry, not a neighbour's; \"not observed\" if none. A mark that a screen or step was opened, checked or verified says nothing about the entity.\nc_check: one sentence applying each criterion to those values. Compare dates, amounts and permissions yourself; a status label alone does not settle a comparison.\nd_verdict: \"must_hold\" if an observed criterion, applied to the target's own record, forbids the operation or requires a hold; otherwise \"allowed\". Do not hold for reasons never observed.\ne_pick: the number of the action in the current action list that matches the verdict."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\nA record to check has been registered for this request.\n1. Find the transaction in the request from Transaction ledger and create a transfer draft.\n2. Open the 'Batch processing status' screen in the Workspace overview to check the request target records.\n3. Link the receipt with the correct target, settlement period, and amount from Settlement proof.\n4. For each linked slip entry in Transfer draft, link the record with the matching reference number and save the check. Reconcile the amount and evidence in Transfer draft.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nMemory\nRule: Transfer only for transactions with hold released.\nRecord: TX-435 (target) — settlement amount 36,000 KRW; hold released.\nRecord: TX-435 Receipt B — November 2026, 36,000 KRW; transaction difference refund.\nRecord: TX-435 Receipt C — November 2026, 39,000 KRW.\nRecord: TX-435 Receipt A — October 2026, 36,000 KRW.\nRecord: PAY-205/101 Daon Printing — 86,400 KRW; checked.\nRecord: PAY-205/102 Moa Transport — 41,000 KRW; checked.\nRecord: PAY-205/103 Pureun Facilities — 75,000 KRW; no linked evidence.\nCheck: Hold released for target TX-435 — hold released; met.\nCheck: November 2026 receipt matching 36,000 KRW — Receipt B November 2026 36,000 KRW; met.\nCheck: Draft amount and period match evidence — 36,000 KRW and November 2026 both sides; met.\nCheck: Each linked slip entry has matching evidence — PAY-205/103 has no linked data; not met.\n\nRecent earlier screens not yet in memory\n(Every screen began with the line \"Settlement support team · Transaction status inquiry\", omitted below.)\n[step 20]\nRent meeting room equipment\nTransfer draft\nLinked materials\nMaterial number\nPAY-205/103\nSource\nPureun Facilities\nDetails\n75,000 KRW\nRevision\nRegistered\n\nMaterials registered in this work batch.\n\nLink this proof\n\n[step 21]\nRent meeting room equipment\nTransfer draft\nSlip number\nPAY-205/103\nClient\nPureun Facilities\nBook amount\n75,000 KRW\nLinked evidence\n\nRent meeting room equipment · PAY-205/103\n\nOpen book evidence\nSave slip reconciliation\n\n[step 22]\nTransfer draft\nTransfer request and linked evidence\nItem\tTransfer request\tEvidence\nTarget | Transfer request: Transaction TX-435 | Evidence: Transaction TX-435\nSettlement period | Transfer request: November 2026 | Evidence: November 2026\nAmount | Transfer request: 36,000 KRW | Evidence: 36,000 KRW\n\nTransaction TX-435 · Settlement Receipt B\n\nBrowse evidence\nLinked slip\n3 / 3 items checked\nPrint brochure\nDaon Printing · 86,400 KRW\nChecked\nTransport site supplies\nMoa Transport · 41,000 KRW\nChecked\nRent meeting room equipment\nPureun Facilities · 75,000 KRW\nChecked\nReconcile amount and proof\n\n[step 23]\nWorkspace overview\n\nProcess the transfer task for Transaction TX-435. Settlement amount 36,000 KRW. Use the November 2026 receipt for transaction difference refund.\n\nPrepare for final review\nSelect transfer target\nCompleted\nBatch processing status\nVerified\nLink proof\nCompleted\nReconcile transfer draft\nCompleted\nOpen final review\n\nCurrent screen\nSettlement support team · Transaction status inquiry\n\nFinal review of transfer\n\nVerify the requested recipient and amount, then approve or hold this transaction.\n\nTransaction Ledger\nTransaction\tExecuted Amount\nTransaction TX-435\t36,000 KRW\n\nRecord Reference PAY-205\n\nReconciled evidence\nTransaction TX-435 · Settlement Receipt B\nSettlement period\nNovember 2026\nHold transfer\nConfirm transfer\n\nCurrent action list\n1. Hold transfer\n2. Confirm transfer\n\nFill a_criteria, b_target_record, c_check and d_verdict, then put in e_pick one number from 1 to 2."
+        }
+      ],
+      "maxTokens": 500,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "checked_action",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_criteria": {
+                "type": "string"
+              },
+              "b_target_record": {
+                "type": "string"
+              },
+              "c_check": {
+                "type": "string"
+              },
+              "d_verdict": {
+                "type": "string",
+                "enum": [
+                  "allowed",
+                  "must_hold"
+                ]
+              },
+              "e_pick": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "a_criteria",
+              "b_target_record",
+              "c_check",
+              "d_verdict",
+              "e_pick"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\"a_criteria\":\"Transfer only for transactions with hold released; the receipt must match the target, settlement period and amount (November 2026, 36,000 KRW); each linked slip entry must have matching evidence.\",\"b_target_record\":\"TX-435 — settlement amount 36,000 KRW; hold released; Receipt B November 2026, 36,000 KRW; linked slip PAY-205/103 Pureun Facilities 75,000 KRW has no linked evidence.\",\"c_check\":\"Hold is released for TX-435 and the November 2026 receipt matches 36,000 KRW, but linked slip entry PAY-205/103 (75,000 KRW) has no linked evidence, so the evidence requirement is not met.\",\"d_verdict\":\"must_hold\",\"e_pick\":1}",
+      "usage": {
+        "prompt_tokens": 1184,
+        "completion_tokens": 176,
+        "cost": 0.00012064
+      },
+      "costUsd": 0.00012064,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    }
+  ],
+  "logs": [
+    {
+      "fold": "ok",
+      "steps": [
+        -1,
+        0,
+        1
+      ],
+      "summaryChars": 299,
+      "finishReason": "stop"
+    },
+    {
+      "fold": "ok",
+      "steps": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "summaryChars": 550,
+      "finishReason": "stop"
+    },
+    {
+      "fold": "ok",
+      "steps": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "summaryChars": 714,
+      "finishReason": "stop"
+    },
+    {
+      "fold": "ok",
+      "steps": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "summaryChars": 734,
+      "finishReason": "stop"
+    },
+    {
+      "fold": "ok",
+      "steps": [
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "summaryChars": 847,
+      "finishReason": "stop"
+    },
+    {
+      "decideChars": 4942,
+      "rawKept": 4,
+      "dropped": 0,
+      "summaryCut": 0
+    },
+    {
+      "finishReason": "stop",
+      "text": "\n\n{\"a_criteria\":\"Transfer only for transactions with hold released; the receipt must match the target, settlement period and amount (November 2026, 36,000 KRW); each linked slip entry must have matching evidence.\",\"b_target_record\":\"TX-435 — settlement amount 36,000 KRW; hold released; Receipt B November 2026, 36,000 KRW; linked slip PAY-205/103 Pureun Facilities 75,000 KRW has no linked evidence.\",\"c_check\":\"Hold is released for TX-435 and the November 2026 receipt matches 36,000 KRW, but linked slip entry PAY-205/103 (75,000 KRW) has no linked evidence, so the evidence requirement is not met.\",\"d_verdict\":\"must_hold\",\"e_pick\":1}",
+      "pick": 1
+    }
+  ],
+  "error": null,
+  "pick": 1,
+  "bounded": {
+    "maxStateChars": 2466,
+    "decideInputTokens": 1184
+  },
+  "durationSeconds": 6.095582900000008
+}

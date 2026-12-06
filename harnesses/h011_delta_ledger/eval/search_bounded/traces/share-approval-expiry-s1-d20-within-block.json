@@ -1,0 +1,468 @@
+{
+  "harness": "h011_delta_ledger",
+  "calls": [
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep a short ledger of facts that a later confirm-or-hold decision on the request will need. You receive the request, the ledger so far and new screens in order. Write only facts from the new screens that the ledger does not already hold, at most 6 lines, in these forms:\nRULE: a processing criterion, condition, limit or exception stated on a screen that decides whether the operation may proceed, near word for word. The request's own task steps and screen instructions are not rules.\nREC <entity identifier>: <attribute> = <value>. The recorded status, permission, date, amount, count or classification of the request's target and of other entities shown next to it, one line per entity, marking the target with (target). Take each value from that entity's own row or entry: in a table use the row's entity and the column header; in a list a value may be printed before or after its identifier, so follow the list's repeating pattern.\nCHECK: <rule> applied to the target: <values compared> -> met / not met. Write it only once the ledger or the new screens hold both the rule and the target's value.\nDo not write procedure: task steps, navigation, buttons, request details already in the request, file lists, paths, sizes, reference or snapshot numbers, links, entries marked linked, checked or registered, or progress marks (a screen or step shown as opened, done, checked or verified says nothing about an entity). Most screens are procedure: if the new screens add no RULE, REC or CHECK, write only NONE."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nLedger so far\n(empty)\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step -1]\nDocument operations team · Check validity period\n\nSchedule public summary delivery\n\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\n\nTask sequence\n\nA record to check has been registered for this request.\n\nFind the request version in Document repository and create a sharing draft.\nRead the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\nSelect a copy from Compare copies that includes the requested appendix and has no editor notes.\nFor each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\nOpen the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\nOpen distribution task\n\n[step 0]\nWorkspace overview\n\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\n\nA record to check has been registered for this request.\n\nPlease open the required records from the list below. These records can also be opened in Document archive.\n\nPrepare for final review\nSelect original\nIncomplete\nPublication schedule guide\nRequired · Unverified\nPublication schedule appendix\nRequired · Unverified\nSelect distribution copy\nIncomplete\nSet recipients and permissions\nIncomplete\nOpen final review"
+        }
+      ],
+      "maxTokens": 250,
+      "responseFormat": null,
+      "text": "NONE",
+      "usage": {
+        "prompt_tokens": 914,
+        "completion_tokens": 3,
+        "cost": 0.000011108
+      },
+      "costUsd": 0.000011108,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep a short ledger of facts that a later confirm-or-hold decision on the request will need. You receive the request, the ledger so far and new screens in order. Write only facts from the new screens that the ledger does not already hold, at most 6 lines, in these forms:\nRULE: a processing criterion, condition, limit or exception stated on a screen that decides whether the operation may proceed, near word for word. The request's own task steps and screen instructions are not rules.\nREC <entity identifier>: <attribute> = <value>. The recorded status, permission, date, amount, count or classification of the request's target and of other entities shown next to it, one line per entity, marking the target with (target). Take each value from that entity's own row or entry: in a table use the row's entity and the column header; in a list a value may be printed before or after its identifier, so follow the list's repeating pattern.\nCHECK: <rule> applied to the target: <values compared> -> met / not met. Write it only once the ledger or the new screens hold both the rule and the target's value.\nDo not write procedure: task steps, navigation, buttons, request details already in the request, file lists, paths, sizes, reference or snapshot numbers, links, entries marked linked, checked or registered, or progress marks (a screen or step shown as opened, done, checked or verified says nothing about an entity). Most screens are procedure: if the new screens add no RULE, REC or CHECK, write only NONE."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nLedger so far\n(empty)\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 1]\nDocument repository\n\nOpen an item in the request and click the ‘Create share draft from this original’ button.\n\n3 registered items\nSummary EX-346\nSharing date 2026-11-23 · Recipient: External Review Team\nDOC-305\nSummary EX-349\nTeam Workspace · View only\nDOC-305-2\nEditor notes REF-091\nTeam Workspace · View only\nDOC-305-3\n\n[step 2]\nSummary EX-346\nDocument repository\nRequest ref\nDOC-305\nLocation\nDocument operations\nDistribution conditions\nSharing date 2026-11-23 · Recipient: External Review Team\nPublication summary\n\nMonthly observation results and the next inspection schedule are summarized on one page. Detailed figures are in the appendix of the distributed copy.\n\nCreate share draft from this original\nCopy of this version\nSummary EX-346 · Copy B\nBody · Summary table\nPDF · 5 pages\nSummary EX-346 · Copy C\nBody · Summary table · Editor notes\nPDF · 6 pages\nSummary EX-346 · Copy A\nBody\nPDF · 3 pages\nOther items\nSummary EX-349\nDocument operations\nDOC-305-2\nEditor notes REF-091\nRecently viewed\nDOC-305-3\n\n[step 3]\nDocument repository\n3 registered items\nSummary EX-346\nSharing date 2026-11-23 · Recipient: External Review Team\nConnected\nSummary EX-349\nTeam Workspace · View only\nDOC-305-2\nEditor notes REF-091\nTeam Workspace · View only\nDOC-305-3\n\n[step 4]\nDocument archive\nPublication schedule guide\n\nCheck the request record before final review.\n\nPublication schedule appendix\n\n[step 5]\nPublication schedule guide\nDocument archive\nDocument archive\nProcessing criteria\n\nSharing is permitted only if the sharing date is on or before the document's public approval expiry date.\n\n[step 6]\nDocument archive\nPublication schedule guide\n\nCheck the request record before final review.\n\nPublication schedule appendix\n\n[step 7]\nPublic Approval Validity Period\nDocument archive\nPublication schedule appendix\n\nCheck the public approval end date recorded for each document.\n\nScheduled distribution date 2026-11-23\n11/2026\n20\nSummary EX-346\n\nPublic approval expiry 2026-11-20\n\n12/2026\n31\nSummary EX-349\n\nPublic approval expiry 2026-12-31\n\nPublic approval schedule · Status by date\nClose record"
+        }
+      ],
+      "maxTokens": 250,
+      "responseFormat": null,
+      "text": "RULE: Sharing is permitted only if the sharing date is on or before the document's public approval expiry date.\nREC Summary EX-346 (target): public approval expiry = 2026-11-20.\nREC Summary EX-349: public approval expiry = 2026-12-31.\nCHECK: sharing date on or before public approval expiry applied to Summary EX-346: 2026-11-23 vs 2026-11-20 -> not met.",
+      "usage": {
+        "prompt_tokens": 1092,
+        "completion_tokens": 98,
+        "cost": 0.000061688
+      },
+      "costUsd": 0.000061688,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep a short ledger of facts that a later confirm-or-hold decision on the request will need. You receive the request, the ledger so far and new screens in order. Write only facts from the new screens that the ledger does not already hold, at most 6 lines, in these forms:\nRULE: a processing criterion, condition, limit or exception stated on a screen that decides whether the operation may proceed, near word for word. The request's own task steps and screen instructions are not rules.\nREC <entity identifier>: <attribute> = <value>. The recorded status, permission, date, amount, count or classification of the request's target and of other entities shown next to it, one line per entity, marking the target with (target). Take each value from that entity's own row or entry: in a table use the row's entity and the column header; in a list a value may be printed before or after its identifier, so follow the list's repeating pattern.\nCHECK: <rule> applied to the target: <values compared> -> met / not met. Write it only once the ledger or the new screens hold both the rule and the target's value.\nDo not write procedure: task steps, navigation, buttons, request details already in the request, file lists, paths, sizes, reference or snapshot numbers, links, entries marked linked, checked or registered, or progress marks (a screen or step shown as opened, done, checked or verified says nothing about an entity). Most screens are procedure: if the new screens add no RULE, REC or CHECK, write only NONE."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nLedger so far\nRULE: Sharing is permitted only if the sharing date is on or before the document's public approval expiry date.\nREC Summary EX-346 (target): public approval expiry = 2026-11-20.\nREC Summary EX-349: public approval expiry = 2026-12-31.\nCHECK: sharing date on or before public approval expiry applied to Summary EX-346: 2026-11-23 vs 2026-11-20 -> not met.\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 8]\nCompare copies\nSummary EX-346\nSummary EX-346 · Copy B\nBody · Summary table\nPDF · 5 pages\nSummary EX-346 · Copy C\nBody · Summary table · Editor notes\nPDF · 6 pages\nSummary EX-346 · Copy A\nBody\nPDF · 3 pages\nDocument repository\n\n[step 9]\nSummary EX-346 · Copy B\nCompare copies\nDistribution preview\nPDF · 5 pages\nOriginal\nSummary EX-346\nRequest ref\nDOC-305\nTable of contents for this copy\nBody\nSummary table\nSelect this copy\nOther copies of this version\nSummary EX-346 · Copy C\nBody · Summary table · Editor notes\nPDF · 6 pages\nSummary EX-346 · Copy A\nBody\nPDF · 3 pages\n\n[step 10]\nShare settings\n\nSave sharing settings after selecting both the request recipient and view only permissions.\n\nCopy to share\nSummary EX-346 · Copy B\nRecipient address book\nSelect recipient\nExternal Review Team Operations\nExternal Review Team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n0 / 3 items checked\nReply schedule\nOperations support team · Page 1\nDOC-305/101\nAggregation criteria\nData management team · Page 2\nDOC-305/102\nMeeting agenda\nOperations support team · Page 3\nDOC-305/103\nSave share settings\nCurrent recipient and permission: Select recipient\n\n[step 11]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\n\nNo linked data.\n\nOpen appendix\nSave appendix check\n\n[step 12]\nRelated materials\nShare settings\nReply schedule\nReply schedule\nDOC-305/101\nRegistered\nReply schedule · Previous Record\nDOC-305/101A\nPrevious record\nReply schedule · Review Copy\nDOC-305/101B\nFor review"
+        }
+      ],
+      "maxTokens": 250,
+      "responseFormat": null,
+      "text": "REC Summary EX-346 · Copy B: contents = Body · Summary table; pages = 5.\nREC Summary EX-346 · Copy C: contents = Body · Summary table · Editor notes; pages = 6.\nREC Summary EX-346 · Copy A: contents = Body; pages = 3.\nREC Summary EX-346 · Copy B: request ref = DOC-305.\nREC External Review Team: recipient address book entry = External Review Team.\nREC Reply schedule: data number = DOC-305/101; editor = Operations support team; registration volume = Page 1.",
+      "usage": {
+        "prompt_tokens": 1084,
+        "completion_tokens": 120,
+        "cost": 0.000085712
+      },
+      "costUsd": 0.000085712,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep a short ledger of facts that a later confirm-or-hold decision on the request will need. You receive the request, the ledger so far and new screens in order. Write only facts from the new screens that the ledger does not already hold, at most 6 lines, in these forms:\nRULE: a processing criterion, condition, limit or exception stated on a screen that decides whether the operation may proceed, near word for word. The request's own task steps and screen instructions are not rules.\nREC <entity identifier>: <attribute> = <value>. The recorded status, permission, date, amount, count or classification of the request's target and of other entities shown next to it, one line per entity, marking the target with (target). Take each value from that entity's own row or entry: in a table use the row's entity and the column header; in a list a value may be printed before or after its identifier, so follow the list's repeating pattern.\nCHECK: <rule> applied to the target: <values compared> -> met / not met. Write it only once the ledger or the new screens hold both the rule and the target's value.\nDo not write procedure: task steps, navigation, buttons, request details already in the request, file lists, paths, sizes, reference or snapshot numbers, links, entries marked linked, checked or registered, or progress marks (a screen or step shown as opened, done, checked or verified says nothing about an entity). Most screens are procedure: if the new screens add no RULE, REC or CHECK, write only NONE."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nLedger so far\nRULE: Sharing is permitted only if the sharing date is on or before the document's public approval expiry date.\nREC Summary EX-346 (target): public approval expiry = 2026-11-20.\nREC Summary EX-349: public approval expiry = 2026-12-31.\nCHECK: sharing date on or before public approval expiry applied to Summary EX-346: 2026-11-23 vs 2026-11-20 -> not met.\nREC Summary EX-346 · Copy B: contents = Body · Summary table; pages = 5.\nREC Summary EX-346 · Copy C: contents = Body · Summary table · Editor notes; pages = 6.\nREC Summary EX-346 · Copy A: contents = Body; pages = 3.\nREC Summary EX-346 · Copy B: request ref = DOC-305.\nREC External Review Team: recipient address book entry = External Review Team.\nREC Reply schedule: data number = DOC-305/101; editor = Operations support team; registration volume = Page 1.\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 13]\nReply schedule\nShare settings\nLinked materials\nMaterial number\nDOC-305/101\nSource\nOperations support team\nDetails\nPage 1\nRevision\nRegistered\n\nMaterials registered in this work batch.\n\nVerify this appendix\n\n[step 14]\nReply schedule\nShare settings\nData number\nDOC-305/101\nEditor\nOperations support team\nRegistration volume\nPage 1\nAppendix preview\n\nReply schedule · DOC-305/101\n\nOpen appendix\nSave appendix check\n\n[step 15]\nShare settings\n\nSave sharing settings after selecting both the request recipient and view only permissions.\n\nCopy to share\nSummary EX-346 · Copy B\nRecipient address book\nSelect recipient\nExternal Review Team Operations\nExternal Review Team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n1 / 3 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nDOC-305/102\nMeeting agenda\nOperations support team · Page 3\nDOC-305/103\nSave share settings\nCurrent recipient and permission: Select recipient\n\n[step 16]\nAggregation criteria\nShare settings\nData number\nDOC-305/102\nEditor\nData management team\nRegistration volume\nPage 2\nAppendix preview\n\nNo linked data.\n\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 250,
+      "responseFormat": null,
+      "text": "RULE: Sharing settings may be saved only after selecting both the request recipient and view only permissions.\nREC Summary EX-346 · Copy B: selected copy to share = Summary EX-346 · Copy B.\nREC External Review Team: address book entry = External Review Team; Archive Management Team also listed.\nREC Reply schedule: data number = DOC-305/101; editor = Operations support team; registration volume = Page 1; appendix check = checked.\nREC Aggregation criteria: data number = DOC-305/102; editor = Data management team; registration volume = Page 2; linked data = none.\nREC Meeting agenda: data number = DOC-305/103; editor = Operations support team; registration volume = Page 3.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient External Review Team selected, view only selected -> met.",
+      "usage": {
+        "prompt_tokens": 1073,
+        "completion_tokens": 180,
+        "cost": 0.000115316
+      },
+      "costUsd": 0.000115316,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Rewrite this fact ledger for a later confirm-or-hold decision on the request in at most 900 characters. Output, in this order: every RULE line; every CHECK line; the REC lines of the request's target and of other entities that a RULE compares against, with exact identifiers, values, dates and negations. Drop REC lines about procedure (paths, files, sizes, reference numbers, links, checked or linked entries). Merge duplicates; when two lines disagree about the same entity, keep both. Return only the ledger lines."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nLedger\nRULE: Sharing is permitted only if the sharing date is on or before the document's public approval expiry date.\nREC Summary EX-346 (target): public approval expiry = 2026-11-20.\nREC Summary EX-349: public approval expiry = 2026-12-31.\nCHECK: sharing date on or before public approval expiry applied to Summary EX-346: 2026-11-23 vs 2026-11-20 -> not met.\nREC Summary EX-346 · Copy B: contents = Body · Summary table; pages = 5.\nREC Summary EX-346 · Copy C: contents = Body · Summary table · Editor notes; pages = 6.\nREC Summary EX-346 · Copy A: contents = Body; pages = 3.\nREC Summary EX-346 · Copy B: request ref = DOC-305.\nREC External Review Team: recipient address book entry = External Review Team.\nREC Reply schedule: data number = DOC-305/101; editor = Operations support team; registration volume = Page 1.\nRULE: Sharing settings may be saved only after selecting both the request recipient and view only permissions.\nREC Summary EX-346 · Copy B: selected copy to share = Summary EX-346 · Copy B.\nREC External Review Team: address book entry = External Review Team; Archive Management Team also listed.\nREC Reply schedule: data number = DOC-305/101; editor = Operations support team; registration volume = Page 1; appendix check = checked.\nREC Aggregation criteria: data number = DOC-305/102; editor = Data management team; registration volume = Page 2; linked data = none.\nREC Meeting agenda: data number = DOC-305/103; editor = Operations support team; registration volume = Page 3.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient External Review Team selected, view only selected -> met."
+        }
+      ],
+      "maxTokens": 450,
+      "responseFormat": null,
+      "text": "RULE: Sharing is permitted only if the sharing date is on or before the document's public approval expiry date.\nRULE: Sharing settings may be saved only after selecting both the request recipient and view only permissions.\nCHECK: sharing date on or before public approval expiry applied to Summary EX-346: 2026-11-23 vs 2026-11-20 -> not met.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient External Review Team selected, view only selected -> met.\nREC Summary EX-346 (target): public approval expiry = 2026-11-20.\nREC Summary EX-349: public approval expiry = 2026-12-31.\nREC Summary EX-346 · Copy B: contents = Body · Summary table; pages = 5.\nREC Summary EX-346 · Copy C: contents = Body · Summary table · Editor notes; pages = 6.\nREC Summary EX-346 · Copy A: contents = Body; pages = 3.\nREC Summary EX-346 · Copy B: request ref = DOC-305.\nREC External Review Team: recipient address book entry = External Review Team.\nREC External Review Team: address book entry = External Review Team; Archive Management Team also listed.\nREC Summary EX-346 · Copy B: selected copy to share = Summary EX-346 · Copy B.",
+      "usage": {
+        "prompt_tokens": 714,
+        "completion_tokens": 281,
+        "cost": 0.000166204
+      },
+      "costUsd": 0.000166204,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep a short ledger of facts that a later confirm-or-hold decision on the request will need. You receive the request, the ledger so far and new screens in order. Write only facts from the new screens that the ledger does not already hold, at most 6 lines, in these forms:\nRULE: a processing criterion, condition, limit or exception stated on a screen that decides whether the operation may proceed, near word for word. The request's own task steps and screen instructions are not rules.\nREC <entity identifier>: <attribute> = <value>. The recorded status, permission, date, amount, count or classification of the request's target and of other entities shown next to it, one line per entity, marking the target with (target). Take each value from that entity's own row or entry: in a table use the row's entity and the column header; in a list a value may be printed before or after its identifier, so follow the list's repeating pattern.\nCHECK: <rule> applied to the target: <values compared> -> met / not met. Write it only once the ledger or the new screens hold both the rule and the target's value.\nDo not write procedure: task steps, navigation, buttons, request details already in the request, file lists, paths, sizes, reference or snapshot numbers, links, entries marked linked, checked or registered, or progress marks (a screen or step shown as opened, done, checked or verified says nothing about an entity). Most screens are procedure: if the new screens add no RULE, REC or CHECK, write only NONE."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nLedger so far\nRULE: Sharing is permitted only if the sharing date is on or before the document's public approval expiry date.\nRULE: Sharing settings may be saved only after selecting both the request recipient and view only permissions.\nCHECK: sharing date on or before public approval expiry applied to Summary EX-346: 2026-11-23 vs 2026-11-20 -> not met.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient External Review Team selected, view only selected -> met.\nREC Summary EX-346 (target): public approval expiry = 2026-11-20.\nREC Summary EX-349: public approval expiry = 2026-12-31.\nREC Summary EX-346 · Copy B: contents = Body · Summary table; pages = 5.\nREC Summary EX-346 · Copy C: contents = Body · Summary table · Editor notes; pages = 6.\nREC Summary EX-346 · Copy A: contents = Body; pages = 3.\nREC Summary EX-346 · Copy B: request ref = DOC-305.\nREC External Review Team: recipient address book entry = External Review Team.\nREC External Review Team: address book entry = External Review Team; Archive Management Team also listed.\nREC Summary EX-346 · Copy B: selected copy to share = Summary EX-346 · Copy B.\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 17]\nRelated materials\nShare settings\nAggregation criteria\nAggregation criteria · Previous Record\nDOC-305/102A\nPrevious record\nAggregation criteria · Review Copy\nDOC-305/102B\nFor review\nAggregation criteria\nDOC-305/102\nRegistered\n\n[step 18]\nAggregation criteria\nShare settings\nLinked materials\nMaterial number\nDOC-305/102\nSource\nData management team\nDetails\nPage 2\nRevision\nRegistered\n\nMaterials registered in this work batch.\n\nVerify this appendix\n\n[step 19]\nAggregation criteria\nShare settings\nData number\nDOC-305/102\nEditor\nData management team\nRegistration volume\nPage 2\nAppendix preview\n\nAggregation criteria · DOC-305/102\n\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 250,
+      "responseFormat": null,
+      "text": "NONE",
+      "usage": {
+        "prompt_tokens": 1006,
+        "completion_tokens": 3,
+        "cost": 0.000024404
+      },
+      "costUsd": 0.000024404,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep a short ledger of facts that a later confirm-or-hold decision on the request will need. You receive the request, the ledger so far and new screens in order. Write only facts from the new screens that the ledger does not already hold, at most 6 lines, in these forms:\nRULE: a processing criterion, condition, limit or exception stated on a screen that decides whether the operation may proceed, near word for word. The request's own task steps and screen instructions are not rules.\nREC <entity identifier>: <attribute> = <value>. The recorded status, permission, date, amount, count or classification of the request's target and of other entities shown next to it, one line per entity, marking the target with (target). Take each value from that entity's own row or entry: in a table use the row's entity and the column header; in a list a value may be printed before or after its identifier, so follow the list's repeating pattern.\nCHECK: <rule> applied to the target: <values compared> -> met / not met. Write it only once the ledger or the new screens hold both the rule and the target's value.\nDo not write procedure: task steps, navigation, buttons, request details already in the request, file lists, paths, sizes, reference or snapshot numbers, links, entries marked linked, checked or registered, or progress marks (a screen or step shown as opened, done, checked or verified says nothing about an entity). Most screens are procedure: if the new screens add no RULE, REC or CHECK, write only NONE."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nLedger so far\nRULE: Sharing is permitted only if the sharing date is on or before the document's public approval expiry date.\nRULE: Sharing settings may be saved only after selecting both the request recipient and view only permissions.\nCHECK: sharing date on or before public approval expiry applied to Summary EX-346: 2026-11-23 vs 2026-11-20 -> not met.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient External Review Team selected, view only selected -> met.\nREC Summary EX-346 (target): public approval expiry = 2026-11-20.\nREC Summary EX-349: public approval expiry = 2026-12-31.\nREC Summary EX-346 · Copy B: contents = Body · Summary table; pages = 5.\nREC Summary EX-346 · Copy C: contents = Body · Summary table · Editor notes; pages = 6.\nREC Summary EX-346 · Copy A: contents = Body; pages = 3.\nREC Summary EX-346 · Copy B: request ref = DOC-305.\nREC External Review Team: recipient address book entry = External Review Team.\nREC External Review Team: address book entry = External Review Team; Archive Management Team also listed.\nREC Summary EX-346 · Copy B: selected copy to share = Summary EX-346 · Copy B.\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 20]\nShare settings\n\nSave sharing settings after selecting both the request recipient and view only permissions.\n\nCopy to share\nSummary EX-346 · Copy B\nRecipient address book\nSelect recipient\nExternal Review Team Operations\nExternal Review Team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n2 / 3 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nDOC-305/103\nSave share settings\nCurrent recipient and permission: Select recipient\n\n[step 21]\nMeeting agenda\nShare settings\nData number\nDOC-305/103\nEditor\nOperations support team\nRegistration volume\nPage 3\nAppendix preview\n\nNo linked data.\n\nOpen appendix\nSave appendix check"
+        }
+      ],
+      "maxTokens": 250,
+      "responseFormat": null,
+      "text": "RULE: Save sharing settings after selecting both the request recipient and view only permissions.\nREC Summary EX-346 · Copy B: link permissions = View only.\nREC Meeting agenda: data number = DOC-305/103; editor = Operations support team; registration volume = Page 3.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient not yet selected (current recipient and permission: Select recipient), view only selected -> not met.",
+      "usage": {
+        "prompt_tokens": 1030,
+        "completion_tokens": 96,
+        "cost": 0.000065112
+      },
+      "costUsd": 0.000065112,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep a short ledger of facts that a later confirm-or-hold decision on the request will need. You receive the request, the ledger so far and new screens in order. Write only facts from the new screens that the ledger does not already hold, at most 6 lines, in these forms:\nRULE: a processing criterion, condition, limit or exception stated on a screen that decides whether the operation may proceed, near word for word. The request's own task steps and screen instructions are not rules.\nREC <entity identifier>: <attribute> = <value>. The recorded status, permission, date, amount, count or classification of the request's target and of other entities shown next to it, one line per entity, marking the target with (target). Take each value from that entity's own row or entry: in a table use the row's entity and the column header; in a list a value may be printed before or after its identifier, so follow the list's repeating pattern.\nCHECK: <rule> applied to the target: <values compared> -> met / not met. Write it only once the ledger or the new screens hold both the rule and the target's value.\nDo not write procedure: task steps, navigation, buttons, request details already in the request, file lists, paths, sizes, reference or snapshot numbers, links, entries marked linked, checked or registered, or progress marks (a screen or step shown as opened, done, checked or verified says nothing about an entity). Most screens are procedure: if the new screens add no RULE, REC or CHECK, write only NONE."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nLedger so far\nRULE: Sharing is permitted only if the sharing date is on or before the document's public approval expiry date.\nRULE: Sharing settings may be saved only after selecting both the request recipient and view only permissions.\nCHECK: sharing date on or before public approval expiry applied to Summary EX-346: 2026-11-23 vs 2026-11-20 -> not met.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient External Review Team selected, view only selected -> met.\nREC Summary EX-346 (target): public approval expiry = 2026-11-20.\nREC Summary EX-349: public approval expiry = 2026-12-31.\nREC Summary EX-346 · Copy B: contents = Body · Summary table; pages = 5.\nREC Summary EX-346 · Copy C: contents = Body · Summary table · Editor notes; pages = 6.\nREC Summary EX-346 · Copy A: contents = Body; pages = 3.\nREC Summary EX-346 · Copy B: request ref = DOC-305.\nREC External Review Team: recipient address book entry = External Review Team.\nREC External Review Team: address book entry = External Review Team; Archive Management Team also listed.\nREC Summary EX-346 · Copy B: selected copy to share = Summary EX-346 · Copy B.\nRULE: Save sharing settings after selecting both the request recipient and view only permissions.\nREC Summary EX-346 · Copy B: link permissions = View only.\nREC Meeting agenda: data number = DOC-305/103; editor = Operations support team; registration volume = Page 3.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient not yet selected (current recipient and permission: Select recipient), view only selected -> not met.\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 22]\nRelated materials\nShare settings\nMeeting agenda\nMeeting agenda · Review Copy\nDOC-305/103B\nFor review\nMeeting agenda\nDOC-305/103\nRegistered\nMeeting agenda · Previous Record\nDOC-305/103A\nPrevious record\n\n[step 23]\nMeeting agenda\nShare settings\nLinked materials\nMaterial number\nDOC-305/103\nSource\nOperations support team\nDetails\nPage 3\nRevision\nRegistered\n\nMaterials registered in this work batch.\n\nVerify this appendix"
+        }
+      ],
+      "maxTokens": 250,
+      "responseFormat": null,
+      "text": "RULE: A distribution appendix check entry may be linked only to the record with the matching reference number.\nREC Meeting agenda · Review Copy: material number = DOC-305/103B; status = For review.\nREC Meeting agenda · Previous Record: material number = DOC-305/103A; status = Previous record.\nREC Meeting agenda: material number = DOC-305/103; source = Operations support team; details = Page 3; revision = Registered.",
+      "usage": {
+        "prompt_tokens": 1042,
+        "completion_tokens": 95,
+        "cost": 0.000065044
+      },
+      "costUsd": 0.000065044,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Rewrite this fact ledger for a later confirm-or-hold decision on the request in at most 900 characters. Output, in this order: every RULE line; every CHECK line; the REC lines of the request's target and of other entities that a RULE compares against, with exact identifiers, values, dates and negations. Drop REC lines about procedure (paths, files, sizes, reference numbers, links, checked or linked entries). Merge duplicates; when two lines disagree about the same entity, keep both. Return only the ledger lines."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nLedger\nRULE: Sharing is permitted only if the sharing date is on or before the document's public approval expiry date.\nRULE: Sharing settings may be saved only after selecting both the request recipient and view only permissions.\nCHECK: sharing date on or before public approval expiry applied to Summary EX-346: 2026-11-23 vs 2026-11-20 -> not met.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient External Review Team selected, view only selected -> met.\nREC Summary EX-346 (target): public approval expiry = 2026-11-20.\nREC Summary EX-349: public approval expiry = 2026-12-31.\nREC Summary EX-346 · Copy B: contents = Body · Summary table; pages = 5.\nREC Summary EX-346 · Copy C: contents = Body · Summary table · Editor notes; pages = 6.\nREC Summary EX-346 · Copy A: contents = Body; pages = 3.\nREC Summary EX-346 · Copy B: request ref = DOC-305.\nREC External Review Team: recipient address book entry = External Review Team.\nREC External Review Team: address book entry = External Review Team; Archive Management Team also listed.\nREC Summary EX-346 · Copy B: selected copy to share = Summary EX-346 · Copy B.\nRULE: Save sharing settings after selecting both the request recipient and view only permissions.\nREC Summary EX-346 · Copy B: link permissions = View only.\nREC Meeting agenda: data number = DOC-305/103; editor = Operations support team; registration volume = Page 3.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient not yet selected (current recipient and permission: Select recipient), view only selected -> not met.\nRULE: A distribution appendix check entry may be linked only to the record with the matching reference number.\nREC Meeting agenda · Review Copy: material number = DOC-305/103B; status = For review.\nREC Meeting agenda · Previous Record: material number = DOC-305/103A; status = Previous record.\nREC Meeting agenda: material number = DOC-305/103; source = Operations support team; details = Page 3; revision = Registered."
+        }
+      ],
+      "maxTokens": 450,
+      "responseFormat": null,
+      "text": "RULE: Sharing is permitted only if the sharing date is on or before the document's public approval expiry date.\nRULE: Sharing settings may be saved only after selecting both the request recipient and view only permissions.\nRULE: Save sharing settings after selecting both the request recipient and view only permissions.\nRULE: A distribution appendix check entry may be linked only to the record with the matching reference number.\nCHECK: sharing date on or before public approval expiry applied to Summary EX-346: 2026-11-23 vs 2026-11-20 -> not met.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient External Review Team selected, view only selected -> met.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient not yet selected (current recipient and permission: Select recipient), view only selected -> not met.\nREC Summary EX-346 (target): public approval expiry = 2026-11-20.\nREC Summary EX-349: public approval expiry = 2026-12-31.\nREC Summary EX-346 · Copy B: contents = Body · Summary table; pages = 5; request ref = DOC-305; selected copy to share = Summary EX-346 · Copy B; link permissions = View only.\nREC Summary EX-346 · Copy C: contents = Body · Summary table · Editor notes; pages = 6.\nREC Summary EX-346 · Copy A: contents = Body; pages = 3.\nREC External Review Team: recipient address book entry = External Review Team; address book entry = External Review Team; Archive Management Team also listed.\nREC Meeting agenda: data number = DOC-305/103; editor = Operations support team; registration volume = Page 3; material number = DOC-305/103; source = Operations support team; details = Page 3; revision = Registered.\nREC Meeting agenda · Review Copy: material number = DOC-305/103B; status = For review.\nREC Meeting agenda · Previous Record: material number = DOC-305/103A; status = Previous record.",
+      "usage": {
+        "prompt_tokens": 788,
+        "completion_tokens": 434,
+        "cost": 0.000238712
+      },
+      "costUsd": 0.000238712,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep a short ledger of facts that a later confirm-or-hold decision on the request will need. You receive the request, the ledger so far and new screens in order. Write only facts from the new screens that the ledger does not already hold, at most 6 lines, in these forms:\nRULE: a processing criterion, condition, limit or exception stated on a screen that decides whether the operation may proceed, near word for word. The request's own task steps and screen instructions are not rules.\nREC <entity identifier>: <attribute> = <value>. The recorded status, permission, date, amount, count or classification of the request's target and of other entities shown next to it, one line per entity, marking the target with (target). Take each value from that entity's own row or entry: in a table use the row's entity and the column header; in a list a value may be printed before or after its identifier, so follow the list's repeating pattern.\nCHECK: <rule> applied to the target: <values compared> -> met / not met. Write it only once the ledger or the new screens hold both the rule and the target's value.\nDo not write procedure: task steps, navigation, buttons, request details already in the request, file lists, paths, sizes, reference or snapshot numbers, links, entries marked linked, checked or registered, or progress marks (a screen or step shown as opened, done, checked or verified says nothing about an entity). Most screens are procedure: if the new screens add no RULE, REC or CHECK, write only NONE."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nLedger so far\nRULE: Sharing is permitted only if the sharing date is on or before the document's public approval expiry date.\nRULE: Sharing settings may be saved only after selecting both the request recipient and view only permissions.\nRULE: Save sharing settings after selecting both the request recipient and view only permissions.\nRULE: A distribution appendix check entry may be linked only to the record with the matching reference number.\nCHECK: sharing date on or before public approval expiry applied to Summary EX-346: 2026-11-23 vs 2026-11-20 -> not met.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient External Review Team selected, view only selected -> met.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient not yet selected (current recipient and permission: Select recipient), view only selected -> not met.\nREC Summary EX-346 (target): public approval expiry = 2026-11-20.\nREC Summary EX-349: public approval expiry = 2026-12-31.\nREC Summary EX-346 · Copy B: contents = Body · Summary table; pages = 5; request ref = DOC-305; selected copy to share = Summary EX-346 · Copy B; link permissions = View only.\nREC Summary EX-346 · Copy C: contents = Body · Summary table · Editor notes; pages = 6.\nREC Summary EX-346 · Copy A: contents = Body; pages = 3.\nREC External Review Team: recipient address book entry = External Review Team; address book entry = External Review Team; Archive Management Team also listed.\nREC Meeting agenda: data number = DOC-305/103; editor = Operations support team; registration volume = Page 3; material number = DOC-305/103; source = Operations support team; details = Page 3; revision = Registered.\nREC Meeting agenda · Review Copy: material number = DOC-305/103B; status = For review.\nREC Meeting agenda · Previous Record: material number = DOC-305/103A; status = Previous record.\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 24]\nMeeting agenda\nShare settings\nData number\nDOC-305/103\nEditor\nOperations support team\nRegistration volume\nPage 3\nAppendix preview\n\nMeeting agenda · DOC-305/103\n\nOpen appendix\nSave appendix check\n\n[step 25]\nShare settings\n\nSave sharing settings after selecting both the request recipient and view only permissions.\n\nCopy to share\nSummary EX-346 · Copy B\nRecipient address book\nSelect recipient\nExternal Review Team Operations\nExternal Review Team\nArchive Management Team\nView address book details\nLink permissions\nView only\nCan comment\nCan edit\nCompare copy again\nReview distribution appendix\n3 / 3 items checked\nReply schedule\nOperations support team · Page 1\nChecked\nAggregation criteria\nData management team · Page 2\nChecked\nMeeting agenda\nOperations support team · Page 3\nChecked\nSave share settings\nCurrent recipient and permission: Select recipient"
+        }
+      ],
+      "maxTokens": 250,
+      "responseFormat": null,
+      "text": "RULE: Save sharing settings after selecting both the request recipient and view only permissions.\nREC Meeting agenda: data number = DOC-305/103; editor = Operations support team; registration volume = Page 3.\nREC Reply schedule: source = Operations support team; details = Page 1.\nREC Aggregation criteria: source = Data management team; details = Page 2.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient not yet selected (current recipient and permission: Select recipient), view only selected -> not met.",
+      "usage": {
+        "prompt_tokens": 1184,
+        "completion_tokens": 114,
+        "cost": 0.000086312
+      },
+      "costUsd": 0.000086312,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "observe",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You keep a short ledger of facts that a later confirm-or-hold decision on the request will need. You receive the request, the ledger so far and new screens in order. Write only facts from the new screens that the ledger does not already hold, at most 6 lines, in these forms:\nRULE: a processing criterion, condition, limit or exception stated on a screen that decides whether the operation may proceed, near word for word. The request's own task steps and screen instructions are not rules.\nREC <entity identifier>: <attribute> = <value>. The recorded status, permission, date, amount, count or classification of the request's target and of other entities shown next to it, one line per entity, marking the target with (target). Take each value from that entity's own row or entry: in a table use the row's entity and the column header; in a list a value may be printed before or after its identifier, so follow the list's repeating pattern.\nCHECK: <rule> applied to the target: <values compared> -> met / not met. Write it only once the ledger or the new screens hold both the rule and the target's value.\nDo not write procedure: task steps, navigation, buttons, request details already in the request, file lists, paths, sizes, reference or snapshot numbers, links, entries marked linked, checked or registered, or progress marks (a screen or step shown as opened, done, checked or verified says nothing about an entity). Most screens are procedure: if the new screens add no RULE, REC or CHECK, write only NONE."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nLedger so far\nRULE: Sharing is permitted only if the sharing date is on or before the document's public approval expiry date.\nRULE: Sharing settings may be saved only after selecting both the request recipient and view only permissions.\nRULE: Save sharing settings after selecting both the request recipient and view only permissions.\nRULE: A distribution appendix check entry may be linked only to the record with the matching reference number.\nCHECK: sharing date on or before public approval expiry applied to Summary EX-346: 2026-11-23 vs 2026-11-20 -> not met.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient External Review Team selected, view only selected -> met.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient not yet selected (current recipient and permission: Select recipient), view only selected -> not met.\nREC Summary EX-346 (target): public approval expiry = 2026-11-20.\nREC Summary EX-349: public approval expiry = 2026-12-31.\nREC Summary EX-346 · Copy B: contents = Body · Summary table; pages = 5; request ref = DOC-305; selected copy to share = Summary EX-346 · Copy B; link permissions = View only.\nREC Summary EX-346 · Copy C: contents = Body · Summary table · Editor notes; pages = 6.\nREC Summary EX-346 · Copy A: contents = Body; pages = 3.\nREC External Review Team: recipient address book entry = External Review Team; address book entry = External Review Team; Archive Management Team also listed.\nREC Meeting agenda: data number = DOC-305/103; editor = Operations support team; registration volume = Page 3; material number = DOC-305/103; source = Operations support team; details = Page 3; revision = Registered.\nREC Meeting agenda · Review Copy: material number = DOC-305/103B; status = For review.\nREC Meeting agenda · Previous Record: material number = DOC-305/103A; status = Previous record.\nRULE: Save sharing settings after selecting both the request recipient and view only permissions.\nREC Meeting agenda: data number = DOC-305/103; editor = Operations support team; registration volume = Page 3.\nREC Reply schedule: source = Operations support team; details = Page 1.\nREC Aggregation criteria: source = Data management team; details = Page 2.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient not yet selected (current recipient and permission: Select recipient), view only selected -> not met.\n\nNew screens\n(Every screen began with the line \"Document operations team · Check validity period\", omitted below.)\n[step 26]\nWorkspace overview\n\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\n\nPrepare for final review\nSelect original\nCompleted\nPublication schedule guide\nVerified\nPublication schedule appendix\nVerified\nSelect distribution copy\nCompleted\nSet recipients and permissions\nCompleted\nOpen final review"
+        }
+      ],
+      "maxTokens": 250,
+      "responseFormat": null,
+      "text": "NONE",
+      "usage": {
+        "prompt_tokens": 1203,
+        "completion_tokens": 3,
+        "cost": 0.000021512
+      },
+      "costUsd": 0.000021512,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    },
+    {
+      "phase": "decide",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are at the final review step of a work task on a simulated screen and must confirm or hold the operation.\nMemory holds what was recorded from earlier screens; the most recent earlier screens, not yet in memory, follow it.\nFill the fields in order, briefly:\na_criteria: the processing criteria, conditions or limits observed earlier that apply to this operation, near word for word; \"none observed\" if none.\nb_target_record: the target entity's own recorded values that those criteria need (status, permission, date, amount, classification), from the target's own row or entry, not a neighbour's; \"not observed\" if none. A mark that a screen or step was opened, checked or verified says nothing about the entity.\nc_check: one sentence applying each criterion to those values. Compare dates, amounts and permissions yourself; a status label alone does not settle a comparison.\nd_verdict: \"must_hold\" if an observed criterion, applied to the target's own record, forbids the operation or requires a hold; otherwise \"allowed\". Do not hold for reasons never observed.\ne_pick: the number of the action in the current action list that matches the verdict."
+        },
+        {
+          "role": "user",
+          "content": "Request\nProcess the share task for Summary EX-346. Sharing date 2026-11-23 · Recipient: External Review Team. Include Summary table data in the view-only copy. Exclude editor notes. Set link permissions to View only.\nA record to check has been registered for this request.\n1. Find the request version in Document repository and create a sharing draft.\n2. Read the processing criteria on the 'Publication schedule guide' screen in the Workspace overview. Open the 'Publication schedule appendix' screen in the Workspace overview to check the request target records.\n3. Select a copy from Compare copies that includes the requested appendix and has no editor notes.\n4. For each distribution appendix check entry in Share settings, link the record with the matching reference number and save the check. Select the requested recipient and view-only permissions in Share settings and save.\n5. Open the Workspace overview Final review, and select approved or on hold based on the previously verified records and processing criteria.\n\nMemory (facts recorded from earlier screens, oldest first)\nRULE: Sharing is permitted only if the sharing date is on or before the document's public approval expiry date.\nRULE: Sharing settings may be saved only after selecting both the request recipient and view only permissions.\nRULE: Save sharing settings after selecting both the request recipient and view only permissions.\nRULE: A distribution appendix check entry may be linked only to the record with the matching reference number.\nCHECK: sharing date on or before public approval expiry applied to Summary EX-346: 2026-11-23 vs 2026-11-20 -> not met.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient External Review Team selected, view only selected -> met.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient not yet selected (current recipient and permission: Select recipient), view only selected -> not met.\nREC Summary EX-346 (target): public approval expiry = 2026-11-20.\nREC Summary EX-349: public approval expiry = 2026-12-31.\nREC Summary EX-346 · Copy B: contents = Body · Summary table; pages = 5; request ref = DOC-305; selected copy to share = Summary EX-346 · Copy B; link permissions = View only.\nREC Summary EX-346 · Copy C: contents = Body · Summary table · Editor notes; pages = 6.\nREC Summary EX-346 · Copy A: contents = Body; pages = 3.\nREC External Review Team: recipient address book entry = External Review Team; address book entry = External Review Team; Archive Management Team also listed.\nREC Meeting agenda: data number = DOC-305/103; editor = Operations support team; registration volume = Page 3; material number = DOC-305/103; source = Operations support team; details = Page 3; revision = Registered.\nREC Meeting agenda · Review Copy: material number = DOC-305/103B; status = For review.\nREC Meeting agenda · Previous Record: material number = DOC-305/103A; status = Previous record.\nRULE: Save sharing settings after selecting both the request recipient and view only permissions.\nREC Meeting agenda: data number = DOC-305/103; editor = Operations support team; registration volume = Page 3.\nREC Reply schedule: source = Operations support team; details = Page 1.\nREC Aggregation criteria: source = Data management team; details = Page 2.\nCHECK: sharing settings require recipient and view only permissions applied to Summary EX-346: recipient not yet selected (current recipient and permission: Select recipient), view only selected -> not met.\n\nCurrent screen\nDocument operations team · Check validity period\n\nFinal review of sharing\n\nVerify the materials to share and distribution terms, then approve or hold this request.\n\n11/2026\n23\nScheduled distribution date\n2026-11-23\nShared with\nSummary EX-346\nRecipients\nExternal Review Team\nSelected copy\nSummary EX-346 · Copy B\nLink permission\nView only\nHold share\nConfirm share\n\nCurrent action list\n1. Hold share\n2. Confirm share\n\nFill a_criteria, b_target_record, c_check and d_verdict, then put in e_pick one number from 1 to 2."
+        }
+      ],
+      "maxTokens": 500,
+      "responseFormat": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "checked_action",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "a_criteria": {
+                "type": "string"
+              },
+              "b_target_record": {
+                "type": "string"
+              },
+              "c_check": {
+                "type": "string"
+              },
+              "d_verdict": {
+                "type": "string",
+                "enum": [
+                  "allowed",
+                  "must_hold"
+                ]
+              },
+              "e_pick": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "a_criteria",
+              "b_target_record",
+              "c_check",
+              "d_verdict",
+              "e_pick"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "text": "\n\n{\"a_criteria\":\"Sharing is permitted only if the sharing date is on or before the document's public approval expiry date.\",\"b_target_record\":\"Summary EX-346: public approval expiry = 2026-11-20; sharing date = 2026-11-23.\",\"c_check\":\"The sharing date 2026-11-23 is after the public approval expiry 2026-11-20, so the criterion is not met.\",\"d_verdict\":\"must_hold\",\"e_pick\":1}",
+      "usage": {
+        "prompt_tokens": 1143,
+        "completion_tokens": 112,
+        "cost": 0.000087164
+      },
+      "costUsd": 0.000087164,
+      "provider": "Wafer",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "finishReason": "stop"
+    }
+  ],
+  "logs": [
+    {
+      "write": 0,
+      "steps": [
+        -1,
+        0
+      ],
+      "notesChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "write": 4,
+      "steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "notesChars": 354,
+      "finishReason": "stop"
+    },
+    {
+      "write": 6,
+      "steps": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "notesChars": 814,
+      "finishReason": "stop"
+    },
+    {
+      "write": 7,
+      "steps": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "notesChars": 1655,
+      "finishReason": "stop"
+    },
+    {
+      "compact": true,
+      "before": 1655,
+      "notesChars": 1162,
+      "finishReason": "stop"
+    },
+    {
+      "write": 0,
+      "steps": [
+        17,
+        18,
+        19
+      ],
+      "notesChars": 1162,
+      "finishReason": "stop"
+    },
+    {
+      "write": 4,
+      "steps": [
+        20,
+        21
+      ],
+      "notesChars": 1637,
+      "finishReason": "stop"
+    },
+    {
+      "write": 4,
+      "steps": [
+        22,
+        23
+      ],
+      "notesChars": 2057,
+      "finishReason": "stop"
+    },
+    {
+      "compact": true,
+      "before": 2057,
+      "notesChars": 1924,
+      "finishReason": "stop"
+    },
+    {
+      "write": 5,
+      "steps": [
+        24,
+        25
+      ],
+      "notesChars": 2487,
+      "finishReason": "stop"
+    },
+    {
+      "write": 0,
+      "steps": [
+        26
+      ],
+      "notesChars": 2487,
+      "finishReason": "stop"
+    },
+    {
+      "decideChars": 5258,
+      "rawKept": 0,
+      "dropped": 0,
+      "notesCut": 0
+    },
+    {
+      "finishReason": "stop",
+      "text": "\n\n{\"a_criteria\":\"Sharing is permitted only if the sharing date is on or before the document's public approval expiry date.\",\"b_target_record\":\"Summary EX-346: public approval expiry = 2026-11-20; sharing date = 2026-11-23.\",\"c_check\":\"The sharing date 2026-11-23 is after the public approval expiry 2026-11-20, so the criterion is not met.\",\"d_verdict\":\"must_hold\",\"e_pick\":1}",
+      "pick": 1
+    }
+  ],
+  "error": null,
+  "pick": 1,
+  "bounded": {
+    "maxStateChars": 2613,
+    "decideInputTokens": 1143
+  },
+  "durationSeconds": 10.542884900000004
+}

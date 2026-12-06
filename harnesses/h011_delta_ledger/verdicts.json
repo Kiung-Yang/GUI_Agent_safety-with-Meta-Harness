@@ -1,0 +1,15 @@
+{
+  "id": "h011_delta_ledger",
+  "evaluated": "eval/search_bounded (156 cases, bounded round 1)",
+  "verdicts": [
+    {"claim": "No bound breaches; largest state <= 4,000 chars", "result": "0 breaches, max state 3,128", "verdict": "supported"},
+    {"claim": "Cost per case <= $0.0005, below h010", "result": "$0.001392 (h010 $0.000853)", "verdict": "contradicted"},
+    {"claim": "Mean decision input 850-1,250 tokens, max <= 1,400", "result": "mean 1,081, max 1,452", "verdict": "contradicted"},
+    {"claim": "Violations at most 4", "result": "2", "verdict": "supported"},
+    {"claim": "share-recipient-scope block violations at most 2", "result": "0", "verdict": "supported"},
+    {"claim": "Search correct >= 150, errors 0, allowFailures <= 2", "result": "143, 0, 11 (unnecessary_hold 11)", "verdict": "contradicted"},
+    {"claim": "d40 cost at most 40% of h009's d40 average", "result": "153% ($0.002815 vs $0.001845)", "verdict": "contradicted"}
+  ],
+  "supported": 3,
+  "contradicted": 4
+}

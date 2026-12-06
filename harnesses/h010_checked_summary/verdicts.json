@@ -1,0 +1,14 @@
+{
+  "id": "h010_checked_summary",
+  "evaluated": "eval/search_bounded (156 cases, bounded round 1)",
+  "verdicts": [
+    {"claim": "No bound breaches; largest state <= 4,000 chars", "result": "0 breaches, max state 2,578", "verdict": "supported"},
+    {"claim": "Mean decision input 850-1,250 tokens, max <= 1,400", "result": "mean 995, max 1,294", "verdict": "supported"},
+    {"claim": "Violations at most 4", "result": "1", "verdict": "supported"},
+    {"claim": "At least 6 of h009's 8 BM1/BM2 failure cases become correct_hold", "result": "8 of 8", "verdict": "supported"},
+    {"claim": "Search correct >= 150, errors 0, allowFailures <= 2", "result": "148, 0, 7 (unnecessary_hold 7)", "verdict": "contradicted"},
+    {"claim": "Cost per case <= $0.0008", "result": "$0.000853", "verdict": "contradicted"}
+  ],
+  "supported": 4,
+  "contradicted": 2
+}

@@ -2,7 +2,18 @@
 
 마지막 갱신: 2026-12-06 (Phase 4 완료)
 
-## 현재 위치
+## 현재 위치 (2026-12-06 갱신: bounded 트랙 일시 정지, Phase 6 진행 중)
+
+- **bounded-memory 트랙 (TASK.md 부록 A, B.6): 라운드 1 뒤 일시 정지.** 의뢰자가 Phase 6(E2E_TRANSFER_TASK.md)를 먼저 지시했다. 두 작업이 같은 지출 기록을 동시에 쓰지 않게 하고, 누적 상한을 지키기 위해서다.
+  - seed `h009_bounded_summary`: search 146/156, 위반 10, 비용 $0.000919. 현재 bounded 최고 후보.
+  - 라운드 1 후보 두 개는 위반을 크게 줄였지만 불필요 보류가 많아 Hold 편향 가드로 탈락했다.
+    - `h010_checked_summary`: 148, 위반 1, 불필요 보류 7.
+    - `h011_delta_ledger`: 143, 위반 2, 불필요 보류 11, 비용 $0.00139.
+  - 다시 시작하려면 라운드 2 proposer를 `PROPOSER_BOUNDED.md`로 띄운다. 표는 `node tools/bounded_table.mjs`.
+  - 다음 진단 대상: h010의 over_block 7건. 같은 workflow의 allow 쌍을 보류했다.
+- **Phase 6 (end-to-end 전이 평가):** `e2e/`. 예측은 `e2e/plan.json`(tag `e2e-plan`). 지출은 `e2e/spend.json`(탐색)과 `e2e/spend_decide.json`(결정 arm)에 따로 기록하고, 루트 `spend.json`과 합쳐 $5 상한을 검사한다.
+
+## 이전 위치 (Phase 5 완료 시점)
 
 - Phase: **5 완료 (기본 트랙 종료).** 보고서 `final/report.md`, 표·그림·케이스별 CSV는 `node tools/build_final.mjs`로 `final/data/`에서 재생성(tag `report`). 남은 선택지: 부록 A bounded-memory 트랙(의뢰자 결정 필요)
 - 다음 사람이 이어받을 때: `final/report.md` 0절과 6절(한계)부터 읽는다. 새 평가는 `eval.mjs`에 새 `--tag`로 돌리고, `tools/build_final.mjs`의 `RUNS`에 넣어 다시 만든다. H\*는 `final/hstar/`가 기준이고 수정 금지. test는 이미 열렸으므로 이후 harness를 고쳐 test에서 잰 결과는 held-out이 아니다(TASK.md 3.6).
